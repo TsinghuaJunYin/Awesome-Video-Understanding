@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper timeline</title><link rel="stylesheet" href="../style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main><h1 id="paper-timeline">Paper timeline</h1>
+<p><a href="../README.html">Paper catalogue</a> · <a href="development.html">Research development</a> · <a href="paper-notes.html">Paper analyses</a></p>
+<p>First submission, formal publication month, conference dates and online publication are recorded separately. The table retains source date precision and uses the catalogue's stated date basis.</p>
+<table>
+<thead>
+<tr>
+<th>Date and basis</th>
+<th>Work</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-03-18 · first submission</td>
+<td><a href="paper-notes.html#videoagent-videoagent-a-memory-augmented-multimodal-agent-for-video-understanding">VideoAgent</a></td>
+<td>Stores segment descriptions and cross-frame object states in temporal memory and an object database, respectively, which an LLM queries through tools.</td>
+</tr>
+<tr>
+<td>2024-11-20 · first submission</td>
+<td><a href="paper-notes.html#video-rag-video-rag-visually-aligned-retrieval-augmented-long-video-comprehension">Video-RAG</a></td>
+<td>Extracts OCR, ASR and object descriptions, retrieves with Contriever and FAISS, and supplies retrieved text alongside video frames.</td>
+</tr>
+<tr>
+<td>2025-01-10 · first submission</td>
+<td><a href="paper-notes.html#videorag-videorag-retrieval-augmented-generation-over-video-corpus">VideoRAG</a></td>
+<td>Retrieves videos from an external corpus before answering, learning separate frame selectors for retrieval and query-conditioned generation.</td>
+</tr>
+<tr>
+<td>2025-03-17 · first submission</td>
+<td><a href="paper-notes.html#videomind-videomind-a-chain-of-lora-agent-for-temporal-grounded-video-reasoning">VideoMind</a></td>
+<td>Switches planning, localization, verification and answering LoRA modules on a shared backbone, grounding answers in localized segments.</td>
+</tr>
+<tr>
+<td>2025-03-27 · first submission</td>
+<td><a href="paper-notes.html#video-r1-video-r1-reinforcing-video-reasoning-in-mllms">Video-R1</a></td>
+<td>Combines image-video SFT and RL with a temporal reward derived from accuracy differences between response groups using ordered and shuffled video.</td>
+</tr>
+<tr>
+<td>2025-06-12 · first submission</td>
+<td><a href="paper-notes.html#videoexplorer-videoexplorer-advancing-long-horizon-video-understanding-via-hierarchical-orchestration">VideoExplorer</a></td>
+<td>Collects evidence through verification-based temporal localization and multigranularity visual executors, training high-level decisions with preferences over complete planning trajectories.</td>
+</tr>
+<tr>
+<td>2025-08-13 · first submission</td>
+<td><a href="paper-notes.html#m3-agent-seeing-listening-remembering-and-reasoning-a-multimodal-agent-with-long-term-memory">M3-Agent</a></td>
+<td>Builds entity-centered audiovisual episodic and semantic graph memories during streaming, then retrieves iteratively with a trained controller.</td>
+</tr>
+<tr>
+<td>2025-09-28 · first submission</td>
+<td><a href="paper-notes.html#rewatch-r1-rewatch-r1-boosting-complex-video-reasoning-in-large-vision-language-models-through-agentic-data-synthesis">ReWatch-R1</a></td>
+<td>Synthesizes replay trajectories through simulated retrieval within detailed captions, jointly rewarding observation consistency, observation answerability and final correctness.</td>
+</tr>
+<tr>
+<td>2025-10 · publication month</td>
+<td><a href="paper-notes.html#retailaction-retailaction-dataset-for-multi-view-spatio-temporal-localization-of-human-object-interactions-in-retail">RetailAction</a></td>
+<td>Annotates take/put/touch interaction points and temporal intervals in synchronized overhead video pairs from 10 real retail stores, predicting both view-specific points and interval endpoints with a shared encoder and DETR head.</td>
+</tr>
+<tr>
+<td>2025-10-19 · first submission</td>
+<td><a href="paper-notes.html#v-reason-video-reasoning-without-training">V-Reason</a></td>
+<td>Keeps model weights fixed and optimizes value-cache increments at final-layer video positions, switching exploration/convergence objectives through EMA entropy. Lite further prunes low-norm visual KV.</td>
+</tr>
+<tr>
+<td>2025-11-24 · first submission</td>
+<td><a href="paper-notes.html#videochat-m1-videochat-m1-collaborative-policy-planning-for-video-understanding-via-multi-agent-reinforcement-learning">VideoChat-M1</a></td>
+<td>Trains collaborating agents jointly with MARL, allowing multiple strategies to communicate through shared memory and revise tool plans.</td>
+</tr>
+<tr>
+<td>2025-11-25 · first submission</td>
+<td><a href="paper-notes.html#longvt-longvt-incentivizing-thinking-with-long-videos-via-native-tool-calling">LongVT</a></td>
+<td>Uses native crop_video actions for dense local observations, learning global-to-local reasoning through SFT, GRPO and retraining on successful trajectories.</td>
+</tr>
+<tr>
+<td>2025-12-01 · first submission</td>
+<td><a href="paper-notes.html#streamgaze-streamgaze-gaze-guided-temporal-reasoning-and-proactive-understanding-in-streaming-videos">StreamGaze</a></td>
+<td>Aligns gaze trajectories with egocentric video to construct ten historical, current and proactive-reminder task types, testing gaze contributions to temporal understanding.</td>
+</tr>
+<tr>
+<td>2025-12-02 · first submission</td>
+<td><a href="paper-notes.html#worldmm-worldmm-dynamic-multimodal-memory-agent-for-long-video-reasoning">WorldMM</a></td>
+<td>Maintains multiscale episodic graphs, continually distilled semantic graphs and visual memory in parallel, with iterative selection of modality and temporal granularity.</td>
+</tr>
+<tr>
+<td>2026-01-08 · first submission</td>
+<td><a href="paper-notes.html#videoauto-r1-videoauto-r1-video-auto-reasoning-via-thinking-once-answering-twice">VideoAuto-R1</a></td>
+<td>Jointly trains direct and reasoning-based answers, then uses initial-answer confidence to decide whether to continue reasoning at inference.</td>
+</tr>
+<tr>
+<td>2026-01-11 · first submission</td>
+<td><a href="paper-notes.html#videodr-watching-reasoning-and-searching-a-video-deep-research-benchmark-on-open-web-for-agentic-video-reasoning">VideoDR</a></td>
+<td>Constructs questions requiring video clues and open-web evidence, comparing structured workflow and autonomous agentic approaches.</td>
+</tr>
+<tr>
+<td>2026-01-12 · first submission</td>
+<td><a href="paper-notes.html#videoloom-videoloom-a-video-large-language-model-for-joint-spatial-temporal-understanding">VideoLoom</a></td>
+<td>Uses LoomData and LoomBench to study joint temporal localization and spatial mask prediction.</td>
+</tr>
+<tr>
+<td>2026-02-08 · first submission</td>
+<td><a href="paper-notes.html#videotemp-o3-videotemp-o3-harmonizing-temporal-grounding-and-video-understanding-in-agentic-thinking-with-videos">VideoTemp-o3</a></td>
+<td>Unifies temporal localization and answering, supervising only final localization and final-answer turns during SFT. RL subtracts an extra 0.1 for intervals below 0.1 IoU to discourage arbitrary cropping.</td>
+</tr>
+<tr>
+<td>2026-02-20 · first submission</td>
+<td><a href="paper-notes.html#memstream-going-down-memory-lane-scaling-tokens-for-video-stream-understanding-with-dynamic-kv-cache-memory">MemStream</a></td>
+<td>Compares position-matched keys in adjacent frames before RoPE, retains high-change patches for sparse sliding-window attention, and fuses internal and external-encoder retrieval through RRF.</td>
+</tr>
+<tr>
+<td>2026-03-13 · first submission</td>
+<td><a href="paper-notes.html#thinkstream-thinking-in-streaming-video">ThinkStream</a></td>
+<td>Generates reasoning incrementally as video chunks arrive, choosing silence or answering while retaining reasoning tokens and progressively evicting old visual KV.</td>
+</tr>
+<tr>
+<td>2026-03-14 · first submission</td>
+<td><a href="paper-notes.html#a4vl-a-multi-agent-perception-action-alliance-for-efficient-long-video-reasoning">A4VL</a></td>
+<td>Selects an agent team using a small unlabeled question set, localizes event blocks from clues, conducts cross-review and progressively prunes low-scoring agents.</td>
+</tr>
+<tr>
+<td>2026-03-18 · first submission</td>
+<td><a href="paper-notes.html#symphony-symphony-a-cognitively-inspired-multi-agent-system-for-long-video-understanding">Symphony</a></td>
+<td>Assigns planning, localization, subtitles, visual inspection and reflection roles, using VLM relevance scores to organize evidence and recheck reasoning.</td>
+</tr>
+<tr>
+<td>2026-03-24 · first submission</td>
+<td><a href="paper-notes.html#eva-eva-efficient-reinforcement-learning-for-end-to-end-video-agent">EVA</a></td>
+<td>Starts from the question alone and plans frame intervals, counts and resolution, with SFT, KTO and GRPO training.</td>
+</tr>
+<tr>
+<td>2026-03-25 · first submission</td>
+<td><a href="paper-notes.html#lenswalk-lenswalk-agentic-video-understanding-by-planning-how-you-see-in-videos">LensWalk</a></td>
+<td>Lets a reasoner specify observation intervals and sampling density, gathering timestamped evidence through scanning, local focusing and cross-segment verification.</td>
+</tr>
+<tr>
+<td>2026-04-06 · first submission</td>
+<td><a href="paper-notes.html#svagent-svagent-storyline-guided-long-video-understanding-via-cross-modal-multi-agent-collaboration">SVAgent</a></td>
+<td>Uses storylines to guide hypotheses and dual-path DPP evidence selection. Visual and textual branches answer before a meta-decision agent resolves conflicts.</td>
+</tr>
+<tr>
+<td>2026-04-09 · first submission</td>
+<td><a href="paper-notes.html#tempo-small-vision-language-models-are-smart-compressors-for-long-video-understanding">Tempo</a></td>
+<td>Compresses clips and questions into learnable memory tokens with a small VLM for a 4B global decoder. One compression pass also produces Yes/No relevance scores for adaptive token allocation and prefix truncation.</td>
+</tr>
+<tr>
+<td>2026-04-22 · first submission</td>
+<td><a href="paper-notes.html#video-toc-video-toc-video-tree-of-cue-reasoning">Video-ToC</a></td>
+<td>Builds shot trees and traces answer-related leaves into hierarchical localization narratives. RL estimates need from 8 direct-answer trials and reapplies need weights after group normalization.</td>
+</tr>
+<tr>
+<td>2026-04-27 · first submission</td>
+<td><a href="paper-notes.html#spot-bench-dont-pause-every-prediction-matters-in-a-streaming-video">SPOT-Bench</a></td>
+<td>Matches semantically correct, temporally valid responses throughout complete videos, with one match per ground-truth slot. Ctrl-SPOT uses response state, short/long-term KV and idle summaries to reduce repetition.</td>
+</tr>
+<tr>
+<td>2026-05-08 · first submission</td>
+<td><a href="paper-notes.html#response-g1-response-g1-explicit-scene-graph-modeling-for-proactive-streaming-video-understanding">Response-G1</a></td>
+<td>Generates question-guided segment scene graphs, retrieves cosine top-K matches from mean-pooled linearized embeddings against a question-conditioned graph, and uses timestamped graph evidence for frame-level silence or answering.</td>
+</tr>
+<tr>
+<td>2026-05-08 · first submission</td>
+<td><a href="paper-notes.html#magic-video-magic-video-structured-memory-for-ultra-long-agentic-video-reasoning">MAGIC-Video</a></td>
+<td>Combines multigranularity captions, entities, triples and visual segments in an offline memory graph with six edge types, then uses cross-modal PPR retrieval and narrative-chain injection for multi-turn answers.</td>
+</tr>
+<tr>
+<td>2026-05-19 · first submission</td>
+<td><a href="paper-notes.html#paravt-paravt-taming-the-tool-prior-paradox-for-parallel-tool-use-in-agentic-video-reinforcement-learning">ParaVT</a></td>
+<td>Requests several temporal crops concurrently in one turn, using shared-weight subagents to return short summaries, with format anchoring and randomized preview-frame budgets.</td>
+</tr>
+<tr>
+<td>2026-05-21 · first submission</td>
+<td><a href="paper-notes.html#videoodyssey-videoodyssey-a-benchmark-for-ultra-long-context-and-omni-modal-video-understanding">VideoOdyssey</a></td>
+<td>Stratifies long-video difficulty by the duration of continuous evidence needed for an answer, evaluating visual and audiovisual tasks separately.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#agenticvs-agentic-video-summarization-via-self-reflecting-multimodal-understanding">AgenticVS</a></td>
+<td>Predicts importance after aligning video and image representations, verifies suspicious low scores, then recalibrates using global descriptions and CLIP.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#ego2web-ego2web-a-web-agent-benchmark-grounded-in-egocentric-videos">Ego2Web</a></td>
+<td>Connects egocentric temporal and object clues to real web operations, scoring video evidence, web screenshots and action trajectories jointly.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#graph-to-frame-graph-to-frame-rag-visual-space-knowledge-fusion-for-training-free-and-auditable-video-reasoning">Graph-to-Frame</a></td>
+<td>Builds an offline graph of event causality and scene functions, retrieves a compact subgraph, and renders it as one reasoning frame for the video model.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#vital-thinking-with-videos-multimodal-tool-augmented-reinforcement-learning-for-long-video-reasoning">VITAL</a></td>
+<td>Retrieves new frames through multi-turn video cropping, training localization, question answering and evidence-based answering with task-IoU scaling and difficulty weights.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#videoreasoner-incentivizing-versatile-video-reasoning-in-mllms-via-data-efficient-reinforcement-learning">VideoReasoner</a></td>
+<td>Jointly trains answers, relative temporal intervals and key elements. Inference combines localization and semantic keyframes, sampling key regions densely and other regions sparsely.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#videop2r-videop2r-video-understanding-from-perception-to-reasoning">VideoP2R</a></td>
+<td>Separates observation from think/answer outputs, computing perception and reasoning rewards and group advantages independently for their corresponding tokens.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#rler-reinforce-to-learn-elect-to-reason-a-dual-paradigm-for-video-reasoning">RLER</a></td>
+<td>Trains structured responses with frame citations, moderate length and reduced repetition, then combines candidate scores and frame-set agreement for voting and one self-check.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#earl-select-less-reason-more-prioritizing-evidence-purity-for-video-reasoning">EARL</a></td>
+<td>Locally resamples around selected keyframes and trains evidence selection through joint action, keyframe-set IoU and answer rewards.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#act2see-act2see-emergent-active-visual-perception-for-video-reasoning">Act2See</a></td>
+<td>Invokes real video-frame retrieval or conditional image generation within textual reasoning, adding new images before a second answering turn.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#cvbench-beyond-single-view-sufficiency-cvbench-for-cross-view-human-understanding">CVBench</a></td>
+<td>Uses human screening for single-view insufficiency and cross-view answerability, evaluating identity, contact, occlusion, actions and temporal order with four synchronized views.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#curve-curve-a-benchmark-for-cultural-and-multilingual-long-video-reasoning">CURVE</a></td>
+<td>Uses native experts from 18 regions to create cultural video questions and human reasoning rationales spanning sports, food, festivals, tourism, rituals and education.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#movierecapsqa-movierecapsqa-a-multimodal-open-ended-video-question-answering-benchmark">MovieRecapsQA</a></td>
+<td>Aligns atomic recap-narration facts with scenes from 60 films to create 8231 open questions, scoring factuality and relevance through fact sets, answer claims and dialogue.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#videohv-agent-think-then-verify-a-hypothesis-verification-multi-agent-framework-for-long-video-understanding">VideoHV-Agent</a></td>
+<td>Uses four prompted roles to convert options into testable hypotheses, refine discriminative clues, localize and describe evidence with VERIFIED/PARTIAL/NOT_VERIFIED feedback, and integrate or refine the answer.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#videoitg-videoitg-multimodal-video-understanding-with-instructed-temporal-grounding">VideoITG</a></td>
+<td>Uses VideoITG40K for instruction-relevant frame supervision, comparing generative classification, post-instruction anchors and full-attention pooling. Default variant C ranks candidates for downstream VideoLLMs.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#scenebench--scene-rag-seeing-the-scene-matters-revealing-forgetting-in-video-understanding-models-with-a-scene-aware-long-video-benchmark">SceneBench / Scene-RAG</a></td>
+<td>Requires complete scene evidence spanning minutes. Scene-RAG segments with TV-L1, stores InternVideo2 visual features and audio captions, and uses Qwen3-14B clue decomposition to retrieve scenes for MLLM answering.</td>
+</tr>
+<tr>
+<td>2026-06 · publication month</td>
+<td><a href="paper-notes.html#flexmem-scaling-the-long-video-understanding-of-multimodal-large-language-models-via-visual-memory-mechanism">FlexMem</a></td>
+<td>Separates contextual KV for encoding from locally salient KV for answering, compressing iteratively before historical retrieval. MemIndex uses selected layers, visual keys and the final question token for indexing.</td>
+</tr>
+<tr>
+<td>2026-06-04 · first submission</td>
+<td><a href="paper-notes.html#storyvideoqa-storyvideoqa-scaling-deep-video-understanding-with-a-large-scale-multi-genre-and-auto-generated-dataset">StoryVideoQA</a></td>
+<td>Uses StoryMindv2 collaboration to generate questions and answers. PlotTree organizes characters, dialogue and plot into hierarchical summaries for retrieval and answering.</td>
+</tr>
+<tr>
+<td>2026-06-05 · first submission</td>
+<td><a href="paper-notes.html#videoseg-o3-videoseg-o3-a-multi-turn-reinforcement-learning-framework-for-reasoning-video-object-segmentation">VideoSEG-O3</a></td>
+<td>Explores low-resolution temporal frames and high-resolution keyframes over multiple turns. SEG adds replay-mask pixel confidence to policy log probabilities alongside ground-truth segmentation loss.</td>
+</tr>
+<tr>
+<td>2026-06-05 · first submission</td>
+<td><a href="paper-notes.html#memdreamer-memdreamer-decoupling-perception-and-reasoning-for-long-video-understanding-via-hierarchical-graph-memory-and-agentic-retrieval-mechanism">MemDreamer</a></td>
+<td>Extracts macro-events through 10-minute windows, builds entity/micro-event graphs below and super-event/video-root hierarchies above, and lets the answerer navigate textual graphs through search and traversal.</td>
+</tr>
+<tr>
+<td>2026-07 · publication month</td>
+<td><a href="paper-notes.html#streammeco-streammeco-long-term-agent-memory-compression-for-efficient-streaming-video-understanding">StreamMeCo</a></td>
+<td>Compresses isolated and connected textual memory nodes separately, then reallocates retrieval slots through temporal decay.</td>
+</tr>
+<tr>
+<td>2026-07 · publication month</td>
+<td><a href="paper-notes.html#egagent-agentic-very-long-video-understanding">EGAgent</a></td>
+<td>Supports cross-day queries with timestamped entity-relation graphs. A planning agent reasons through graph, visual and speech-transcription tools.</td>
+</tr>
+<tr>
+<td>2026-07 · publication month</td>
+<td><a href="paper-notes.html#egomemory-egomemory-memory-augmented-personalized-retrieval-for-long-context-egocentric-video">EgoMemory</a></td>
+<td>Builds object-attribute memory from personal history and retrieves target segments using reference frames and reflective intent descriptions.</td>
+</tr>
+<tr>
+<td>2026-07 · publication month</td>
+<td><a href="paper-notes.html#streamingeval-streamingeval-a-unified-evaluation-framework-towards-realistic-streaming-video-understanding">StreamingEval</a></td>
+<td>Runs asynchronous frame delivery, encoding/memory updates and response processes, comparing FIFO-adapted offline models with native online mechanisms under byte-level history budgets.</td>
+</tr>
+<tr>
+<td>2026-07 · publication month</td>
+<td><a href="paper-notes.html#hermes-hermes-kv-cache-as-hierarchical-memory-for-efficient-streaming-video-understanding">HERMES</a></td>
+<td>Retains recent information in shallow layers, semantic information in deep layers and mixed information in middle layers, smoothing importance across layers and aggregating evicted tokens with delayed streaming RoPE recomputation.</td>
+</tr>
+<tr>
+<td>2026-08-07 · first submission</td>
+<td><a href="paper-notes.html#merit-keep-it-simple-multi-key-episodic-memory-retrieval-for-ultra-long-video-understanding">MERIT</a></td>
+<td>Extracts event, dialogue, object and summary keys from 30-second captions and retrieves by maximum key similarity. It filters neighboring captions by the question and defers relation composition until query time.</td>
+</tr>
+<tr>
+<td>2026-08-27 · first submission</td>
+<td><a href="paper-notes.html#trace-emotion-emotion-understanding-in-streaming-video-with-trajectory-aware-reliability">TRACE-Emotion</a></td>
+<td>Forms belief trajectories from fast audio prefixes, then uses risk/benefit prediction heads to choose commitment, waiting or slower multimodal reinterpretation.</td>
+</tr>
+<tr>
+<td>2026-09-11 · first submission</td>
+<td><a href="paper-notes.html#videoxagent-online-video-agent-harness-for-long-video-understanding">VideoXAgent</a></td>
+<td>Starts with a complete video file and a question, invoking visual, scripting and domain tools on demand under objective-observation and budget prompts.</td>
+</tr>
+<tr>
+<td>2026-09-14 · first submission</td>
+<td><a href="paper-notes.html#videoscout-videoscout-learning-agentic-active-exploration-with-adaptive-reasoning-pacing-for-long-video-understanding">VideoScout</a></td>
+<td>Models understanding as sequential evidence acquisition, choosing 1/2/4-fold playback, local replay or answering while retaining bounded textual memory across turns.</td>
+</tr>
+<tr>
+<td>2026-09-21 · first submission</td>
+<td><a href="paper-notes.html#agentic-video-understanding-survey-agentic-video-understanding-a-survey">Agentic Video Understanding Survey</a></td>
+<td>Organizes agentic research around context bottlenecks, sparse evidence, temporal causality and modality ambiguity, separating state representations, learning and supervision signals.</td>
+</tr>
+<tr>
+<td>2026-09-25 · first submission</td>
+<td><a href="paper-notes.html#trace-trace-temporal-audit-and-condition-aware-evaluation-of-streaming-video-understanding">TRACE</a></td>
+<td>Records legal evidence times, actual input and history processing, response triggers and run completion, interpreting streaming scores under their execution conditions.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#video-mtr-video-mtr-reinforced-multi-turn-reasoning-for-long-video-understanding">Video-MTR</a></td>
+<td>Trains a multi-turn frame-retrieval and answering policy with PPO, using objective gating to combine terminal correctness and frame-question relevance rewards.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#videokr-videokr-towards-knowledge--and-reasoning-intensive-video-understanding">VideoKR</a></td>
+<td>Builds 315537 knowledge-and-vision reasoning samples from 145K videos across 82 disciplines, splitting 201156 for SFT and 114381 for RL, with separate knowledge-intensive evaluation.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#videotrace-r1-videotrace-r1-long-video-based-retrieval-augmented-generation-via-reinforcement-learning">VideoTrace-R1</a></td>
+<td>Extracts entities, times and short causal trajectories from frames and subtitles with a fixed visual model, rewarding four reasoning-block types through temporal, entity, order and contiguous-subchain checks.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#video-in-the-loop-video-in-the-loop-span-grounded-long-video-qa-with-interleaved-reasoning">Video-in-the-Loop</a></td>
+<td>First localizes intervals globally, then resamples local frames from their union while preserving absolute timestamps, jointly training localization and answers with a curriculum.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#scivideobench-scivideobench-benchmarking-scientific-video-reasoning-in-large-multimodal-models">SciVideoBench</a></td>
+<td>Uses 241 JoVE experiment videos to construct 1000 ten-option questions across physics, chemistry, biology and medicine, testing concepts, hypotheses and quantitative reasoning.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#lingua-lingua-bridging-the-grounding-gap-in-videoqa-via-typed-memory-and-belief-state-reasoning">LINGUA</a></td>
+<td>Triggers frame selection through VideoMAE changes and YOLO objects, captions with Gemma3-4B, and selects scripts through episodic/semantic/procedural memory in a Belief–Action–Verification loop with Beta reliability updates.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#nkr-from-content-to-knowledge-lightning-fast-long-video-understanding-with-neural-knowledge-representations">NKR</a></td>
+<td>Synthesizes multiscale captions, segment QA and whole-video agent QA for each long video, fitting that video's knowledge into attachable LoRA parameters for text-only querying.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#eakv-eakv-an-entropy-driven-adaptive-kv-compression-framework-for-long-video-understanding">EAKV</a></td>
+<td>Computes attention entropy per layer/head before RoPE, allocates 30% of capacity uniformly and the remainder through normalized-entropy softmax, stabilizes importance asymmetrically, and merges top-K residuals into anchors.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#protokv-protokv-streaming-video-understanding-under-delayed-query-with-summary-state-memory">ProtoKV</a></td>
+<td>Preserves exact recent KV and summarizes distant history with fixed-capacity prototypes, maintaining key/value centers, spatial continuity, mass and PQ-residual histograms, then generates bounded pseudo-KV with log-mass weights.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#dscache-decouple-and-cache-kv-cache-construction-for-streaming-video-understanding">DSCache</a></td>
+<td>Buffers recent input features and stores older features in cumulative KV. Queries rebuild temporary KV from recent buffers and sinks before merging with history, reducing historical contamination of recent representations.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#e-vads-e-vads-an-e-commerce-short-videos-understanding-benchmark-for-mllms">E-VAds</a></td>
+<td>Aligns e-commerce video, ASR, OCR and product metadata by second, evaluating perception, cross-modal matching, marketing logic, consumer insight and rule labels, with multigranularity E-VAds-R1 scoring.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#medscope-medscope-incentivizing-think-with-videos-for-clinical-reasoning-via-coarse-to-fine-tool-calling">MedScope</a></td>
+<td>Alternates crop_video and get_frame tools. GA-GRPO supplements answer, format and final-tool localization rewards by modulating signed group-normalized advantages according to localization fidelity.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#omnivideo-r1-omnivideo-r1-reinforcing-audio-visual-reasoning-with-query-intention-and-modality-attention">OmniVideo-R1</a></td>
+<td>First trains query-based evidence acquisition using timestamp-caption consistency and evidence completeness, then rewards audiovisual answer scores that match or exceed both silent-video and audio-only scores.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#vidlada-vidlada-bidirectional-diffusion-large-language-models-for-efficient-video-understanding">VidLaDA</a></td>
+<td>Processes complete offline video with a bidirectional diffusion model. MARS-Cache refreshes context asynchronously by modality and layer depth, using local frame neighborhoods and global anchors during visual updates.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#ffr-find-fix-reason-context-repair-for-video-reasoning">FFR</a></td>
+<td>After a student's answer fails verification, a fixed larger teacher identifies missing dependencies and retrieves a minimal same-video evidence patch. GRPO updates use originally correct or patch-repaired trajectories.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#open-o3-video-open-o3-video-grounded-video-reasoning-with-explicit-spatio-temporal-evidence">Open-o3-Video</a></td>
+<td>Generates explicit reasoning with objects, boxes and timestamps. Sequence-level GSPO gradually tightens temporal proximity and rewards spatial boxes when timestamps match.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#video-o3-video-o3-native-interleaved-clue-seeking-for-long-video-multi-hop-reasoning">Video-o3</a></td>
+<td>Predicts temporal intervals and visual-token allocations through native multi-turn VideoCrop. Tool SFT uses task-separated attention for 10% of data, while VTGR trains DAPO with correctness, clue coverage and excess-turn penalties.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#rvas-rvas-referring-video-active-exploration-and-segmentation">RVAS</a></td>
+<td>Predicts exploration actions and segmentation from egocentric video before the target appears. LESA uses a lightweight state controller to switch one MLLM between planning and segmentation, with hierarchical history and action-change recalibration.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#cacr-cacr-reinforcing-temporal-answer-grounding-in-instructional-video-via-candidate-aware-causal-reasoning">CACR</a></td>
+<td>Instantiates VBCS with MutualSL to propose Top-5 video/subtitle candidates. GRPO trains reasoning followed by localization or rejection, returning the first valid interval in candidate order.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#videoseal-videoseal-mitigating-evidence-misalignment-in-agentic-long-video-understanding-by-decoupling-answer-authority">VideoSEAL</a></td>
+<td>Separates search planning from answering authority. A textual planner retrieves offline 16-second indexes, while a fixed visual inspector sees only current evidence and the original question, controlling sufficiency, stopping and final answers.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#video-salmonn-s-video-salmonn-s-memory-enhanced-streaming-audio-visual-llm">video-SALMONN-S</a></td>
+<td>Updates fast visual weights through current reconstruction and cross-block prediction, then prunes by similarity for fixed multimodal memory. It selects question/modality-specific answer KV while audio bypasses TTTMEM.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#chain-of-glimpse-chain-of-glimpse-search-guided-progressive-object-grounded-reasoning-for-video-understanding">Chain-of-Glimpse</a></td>
+<td>Expands reasoning into cross-frame object selection and verification. MCTS supplies evidence trajectories for SFT, followed by multi-turn policy training with answer/object rewards and candidate-trajectory selection at inference.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#holi-spatial-holi-spatial-evolving-video-streams-into-holistic-3d-spatial-intelligence">Holi-Spatial</a></td>
+<td>Recovers geometry from multiview video through SfM, depth models and per-scene 3DGS optimization, then combines category memory, SAM3 proposals, 3D denoising and VLM verification to create 2D/3D labels and spatial QA.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#prism-prism-training-free-video-anomaly-detection-via-intrinsic-statistical-modeling">PRISM</a></td>
+<td>Estimates covariance from class text and constructs semantic axes from whitened textual anomaly directions. Video features use normalization and normal-center subtraction before axis-probability aggregation and temporal smoothing.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#rpm-memory-as-dynamics-learning-reliability-guided-predictive-models-for-online-video-perception">RPM</a></td>
+<td>Predicts subsequent latent features from SAM2.1 tracklets using state-space dynamics, gates dense-prompt injection through confidence and aligned feature consistency, and spatially anchors reliable target locations.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#cg-coe-towards-trustworthy-video-anomaly-understanding-a-class-guided-chain-of-evaluation-metric-and-an-anomaly-focused-meta-benchmark">CG-CoE</a></td>
+<td>Decomposes anomaly-text evaluation into minimal events, strict evidence matching and bounded same-class matching, then computes event precision/recall through bipartite support. AEA/CVP assess metric validity and expression robustness.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#lrpo-linguistic-relative-policy-optimization-for-video-anomaly-reasoning">LRPO</a></td>
+<td>Samples anomaly explanations from a fixed learner and contrasts high/low-reward trajectories to derive textual advantages, modifying general experience through ADD/MODIFY/DELETE/KEEP alongside scene-specific experience.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#metaphorvu-metaphorvu-towards-metaphorical-video-understanding">MetaphorVU</a></td>
+<td>Benchmarks 860 metaphor videos. MetaphorBoost identifies visual keywords and performs multihop retrieval over a text-derived metaphor graph with 54,687 nodes and 200,268 edges to prompt explanations.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#ego3s-ego3s-select-strengthen-and-synchronize-for-efficient-egocentric-reasoning">Ego3S</a></td>
+<td>Selects training questions using correctness differences for full/no-visual and full/masked-interaction inputs, uses CLIP-selected interaction regions for object rewards, and refreshes the curriculum when fixed-probe reward variance stalls.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#frameoracle-frameoracle-learning-what-to-see-and-how-much-to-see-in-videos">FrameOracle</a></td>
+<td>Uses a lightweight query-frame fusion encoder with Rank/K heads to predict which frames and how many to inspect, encoding the candidate pool before sending selected original frames to the target VLM.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#holmes-prvr-revisiting-uncertainty-on-evidential-learning-for-partially-relevant-video-retrieval">Holmes-PRVR</a></td>
+<td>Uses Dirichlet evidence in frame/clip retrieval to distinguish query uncertainty and label concentration, with cross-scale aggregation and label calibration. Dustbin optimal transport accommodates unrelated clips.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#3d-rft-3d-rft-reinforcement-fine-tuning-for-video-based-3d-scene-understanding">3D-RFT</a></td>
+<td>Expresses video 3D detection, localization and spatial QA as structured text, initializing with SFT before verifiable GRPO rewards for format, 3D IoU, detection F1 and numerical/multiple-choice correctness.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#3dpov-3dpov-improving-3d-understanding-via-patch-ordering-on-videos">3DPoV</a></td>
+<td>Uses CoTrackerV3 trajectories and visibility to align a framewise student with a first-frame EMA teacher, learning cross-view dense representations through differentiable patch-similarity ranking.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#stllm--rea-spatio-temporal-llm-reasoning-about-environments-and-actions">STLLM / REA</a></td>
+<td>Combines local egocentric video, global 3D point clouds, camera parameters and instructions, comparing direct spatial-token concatenation with query cross-attention compression for environmental and action relations.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#cast--cvr-cast-modeling-visual-state-transitions-for-consistent-video-retrieval">CAST / CVR</a></td>
+<td>Predicts next-segment residual representations from instructions and real history through dual-path adapters on a fixed encoder. CVR diagnoses continuity using same-video wrong-state and cross-video wrong-identity negatives.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#anom--learning-to-watch-active-video-anomaly-understanding-via-interleaved-policy-optimization">Anom-π</a></td>
+<td>Uses THINK for hypotheses and BACKTRACK/EXPAND/SAMPLE for evidence gathering before autonomous FINAL stopping, ranking trajectories by answers, format, query novelty, hypothesis revision and step cost for iDPO.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#v-lynx-v-lynx-token-interface-alignment-for-videox-llms">V-LynX</a></td>
+<td>Reuses video-encoder pathways with visual LoRA for new modalities, matching layerwise attention responses and projected-token means/variances using unpaired single-modality data before LLM-LoRA instruction tuning.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#directme--ucs-bench-keep-it-in-mind-user-centric-continual-spatial-intelligence-reasoning-in-egocentric-video-streams">DirectMe / UCS-Bench</a></td>
+<td>Tests repeated spatial queries as user position/orientation changes. DirectMe incrementally builds a world-coordinate graph from depth/pose, tracking and captions, then renders current egocentric relations and retrieves minimal subgraphs/frames.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#video-bci-video-bci-bayesian-cognitive-integration-of-self-prior-hypotheses-for-video-understanding">Video-BCI</a></td>
+<td>Samples prior answer/reasoning sets H from the same backbone and exposes H to the policy. Correct-answer DUS rewards combine group entropy and minority status, while PTS encourages high-quality prior reasoning paths.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#ad-mir-ad-mir-bridging-the-gap-from-perception-to-persuasion-in-advertising-video-understanding-via-structured-reasoning">AD-MIR</a></td>
+<td>Builds a caption/ASR/OCR hybrid index and subject registry, then uses a ReAct controller to coordinate browsing, clip retrieval, frame inspection and a marketing-communication expert, supporting final interpretations with concrete visual anchors.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#tam--tallva-task-aware-mechanism-hybrid-moe-vision-tower-towards-holistic-video-understanding">TAM / TallVA</a></td>
+<td>Routes questions and video duration into eight budget types with SmolLM2, then schedules frame counts/pooling grids under a fixed token limit, combining a soft-MoE visual encoder and resolution-specific projectors.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#f2g-foresee-to-ground-from-predictive-temporal-perception-to-evidence-driven-reasoning-for-video-temporal-grounding">F2G</a></td>
+<td>Pretrains predictive temporal representations before proposing video-wide events, each with an ID, coarse interval and SEE evidence. One structured decoding pass cites an event ID and generates precise time and answer.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#taro-temporal-aware-reasoning-optimization-for-video-temporal-grounding">TaRO</a></td>
+<td>Warms up with positive-advantage-weighted behavior cloning on ordered external dense-caption reasoning before autonomous GRPO, rewarding trajectories whose reasoning log probabilities decline above the group mean under near-boundary frame shuffling.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#scope-think-in-cloud-look-at-edges-semantic-driven-query-decomposition-for-efficient-video-reasoning">SCOPE</a></td>
+<td>Decomposes cloud queries into importance-weighted subquery DAGs, allocates integer frame quotas at the edge, retrieves and deduplicates semantic matches, and uploads selected frames for cloud-VLM answering.</td>
+</tr>
+<tr>
+<td>2026-09-29 · official online</td>
+<td><a href="paper-notes.html#videobrain-videobrain-learning-adaptive-frame-sampling-for-long-video-understanding">VideoBrain</a></td>
+<td>Chooses semantic retrieval or local uniform-sampling tools from initial frames. Dual-model training labels Direct/Adaptive/Active questions and gives partial behavioral rewards for active attempts, learning selective revisiting.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#aemagent-aemagent-cognition-inspired-active-memory-formation-for-very-long-video-understanding">AEMAgent</a></td>
+<td>Selects events using visual changes and audio continuity, enriches episodes through self-questioning, and triggers semantic updates through prediction errors and end-of-day consolidation.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#d-hsm-dynamic-hub-and-spoke-memory-for-streaming-video-understanding">D-HSM</a></td>
+<td>Converts distant history into entity-centered textual structures, combines recent visual windows, and dynamically prunes retrieval using question-score gaps.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#streamagent-towards-anticipatory-agents-for-streaming-video-understanding">StreamAgent</a></td>
+<td>Predicts when and where future evidence will occur, using CPU long-term KV storage and selective GPU recall for streaming waiting or answering.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#videomem-videomem-enhancing-ultra-long-video-understanding-via-adaptive-memory-management">VideoMem</a></td>
+<td>Initializes chained memory with cold-start SFT, then uses PRPO to select memory states step by step, guided by intermediate answers and length feedback.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#memorycard-memorycard-topic-aware-multi-modal-clue-compression-for-long-video-question-answering">MemoryCard</a></td>
+<td>Renders event segments, semantic gist, representative frames, transcripts and temporal spans as unified memory cards for question-conditioned retrieval.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#videosearcher-videosearcher-empowering-video-deep-research-with-multi-tool-agentic-reasoning-via-reinforcement-learning">VideoSearcher</a></td>
+<td>Combines temporal localization, region inspection and image-text web search, using BiSPO to optimize correctness and tool behavior separately.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#pasbench-video-pasbench-video-a-streaming-video-benchmark-for-proactive-safety-warning">PaSBench-Video</a></td>
+<td>Defines an early-warning window between first actionable risk r and unavoidable-accident time a, distinguishing any alert, first timely alert, correct risk attribution and risk-free false alarms.</td>
+</tr>
+<tr>
+<td>2026-10 · publication month</td>
+<td><a href="paper-notes.html#cofie-cofie-coarse-to-fine-evidence-selection-for-efficient-streaming-video-understanding">CoFiE</a></td>
+<td>Filters frames using grayscale-histogram changes before visual encoding and question-related attention afterward, retaining temporal order, endpoints and spacing constraints.</td>
+</tr>
+<tr>
+<td>2026-10-01 · first submission</td>
+<td><a href="paper-notes.html#video-index-video-index-a-curated-meta-benchmark-for-video-understanding">Video-Index</a></td>
+<td>Audits video benchmarks with option, text, single-frame and temporal-perturbation attacks, then selects questions covering four capability groups.</td>
+</tr>
+<tr>
+<td>2026-10-05 · first submission</td>
+<td><a href="paper-notes.html#videotapestry-videotapestry-query-adaptive-memory-refinement-for-multi-agent-long-video-understanding">VideoTapestry</a></td>
+<td>Uses Overview/Skim/Focus operations to revisit hierarchical video memory and rewrite temporary text, preserving a global scaffold and relevant detailed paths for a separate answerer.</td>
+</tr>
+<tr>
+<td>2026-10-11 · first submission</td>
+<td><a href="paper-notes.html#videoevoharness-videoevoharness-self-evolving-agent-harness-from-unlabeled-videos-for-video-understanding">VideoEvoHarness</a></td>
+<td>Keeps the model fixed, derives reference questions from video memory, and uses failed trajectories to revise Questioner/Solver policies, sampling parameters and tool interfaces.</td>
+</tr>
+<tr>
+<td>2026-10-26 · first submission</td>
+<td><a href="paper-notes.html#larva-joint-latent-reasoning-and-observation-for-agentic-video-understanding">LARVA</a></td>
+<td>Uses separate reasoning and observation LoRAs on a shared backbone, passing evidence through continuous latent tokens and updating the observer through action and answer losses.</td>
+</tr>
+<tr>
+<td>2026-11-04 · first submission</td>
+<td><a href="paper-notes.html#sekai-sekai-incremental-event-memory-for-generalized-reasoning-video-segmentation">Sekai</a></td>
+<td>Stores object identity and ACTIVE/ENDED/UNKNOWN event states in 128-token textual memory, separating historical eligibility and current visibility. A localizer predicts 0/1/multiple boxes and propagates segmentation.</td>
+</tr>
+<tr>
+<td>2026-11-11 · first submission</td>
+<td><a href="paper-notes.html#meminstream-meminstream-memorizing-or-merely-recognizing-rethinking-streaming-video-memory-evaluation">MemInStream</a></td>
+<td>Checks evidence answerability, then removes questions answerable through text alone or post-evidence observations, separating understanding, memory and recent-observation effects.</td>
+</tr>
+<tr>
+<td>2026-11-16 · first submission</td>
+<td><a href="paper-notes.html#alive-alive-making-streaming-video-models-interactive">ALIVE</a></td>
+<td>Uses contrastive SFT for responses or silence under active/canceled tasks. BACA combines trajectory advantages with annotation-identity-aligned policy, task-response and critical-silence local advantages.</td>
+</tr>
+<tr>
+<td>2026-11-16 · first submission</td>
+<td><a href="paper-notes.html#blip-live-blip-live-balancing-timeliness--firing-precision-in-proactive-streaming-video-agents">BLIP-Live</a></td>
+<td>Human-verifies content/timing data and adds response precision through PAUC-F. It searches harnesses for a fixed model and separately trains Response/Silence/Hold objectives to reduce repeated event responses.</td>
+</tr>
+<tr>
+<td>2026-11-19 · first submission</td>
+<td><a href="paper-notes.html#evomem-evomem-self-evolving-skills-for-time-aware-long-video-memory-agents">EvoMem</a></td>
+<td>Places multiscale temporal knowledge graphs, fine-grained interval text and visual memory on a common timeline. Query-selected retrieval skills guide semantic search, interval reading and visual checks, with validation-based skill acceptance.</td>
+</tr>
+<tr>
+<td>2026-11-19 · first submission</td>
+<td><a href="paper-notes.html#egowitness-egowitness-benchmarking-instance-level-spatial-memory-and-reasoning-in-egocentric-video-streams">EgoWitness</a></td>
+<td>Benchmarks cross-wearer, cross-day instance and room memory. EgoClue trains a 4B controller using Memory/Video/Image/Topology/Timeline tools for retrieval, identity checking and route-duration calculation.</td>
+</tr>
+<tr>
+<td>2026-11-20 · first submission</td>
+<td><a href="paper-notes.html#vmsa-vmsa-video-memory-skill-agent-for-long-video-understanding">VMSA</a></td>
+<td>Maintains hierarchical segment descriptions, entity events and entity episodes, incrementally distilling reusable retrieval skills from successful trajectories.</td>
+</tr>
+<tr>
+<td>2026-11-22 · first submission</td>
+<td><a href="paper-notes.html#eov-bench-eov-bench-an-evidence-oriented-benchmark-for-long-horizon-streaming-video-understanding">EOV-Bench</a></td>
+<td>Constructs 4337 open questions around evidence dependencies to evaluate current, historical and joint capabilities. AsyncMemFlow processes completed one-minute blocks in the background, routing queries to recent frames or completed memory maps.</td>
+</tr>
+<tr>
+<td>2026-11-25 · first submission</td>
+<td><a href="paper-notes.html#streamrecall--evistream-recalling-the-past-to-answer-the-present-context-aware-multi-evidence-reasoning-for-streaming-video-question-answering">StreamRecall / EviStream</a></td>
+<td>Builds multi-evidence tasks with natural query triggers and 1–8 historical segments. EviStream combines semantic boundaries, history coverage, facility-location selection and merging, writing 7 visual tokens per frame.</td>
+</tr>
+<tr>
+<td>2026-11-26 · first submission</td>
+<td><a href="paper-notes.html#streamweave-streamweave-curating-multi-timescale-visual-evidence-for-streaming-video-understanding">StreamWeave</a></td>
+<td>Maintains question-independent visual history with coverage intervals, SigLIP2 features and original-frame pointers. At query time it deduplicates close-up views, extends lookback and retrieves observed-prefix frames for a second answer.</td>
+</tr>
+<tr>
+<td>2026-11-28 · first submission</td>
+<td><a href="paper-notes.html#streamdlm-streamdlm-streaming-video-understanding-with-diffusion-large-language-model">StreamDLM</a></td>
+<td>Uses separate pre-response gating, keeps observation/answer KV snapshots fixed within each block, receives observations and commits clean KV between blocks, and packs shared historical prefixes for training.</td>
+</tr>
+<tr>
+<td>2026-11-29 · first submission</td>
+<td><a href="paper-notes.html#think-before-watching-think-before-watching-planning-to-select-frames-for-video-understanding">Think Before Watching</a></td>
+<td>Uses an LLM to plan skipped intervals and stopping positions. A VLM assesses grid-frame relevance before final question answering with selected segments.</td>
+</tr>
+<tr>
+<td>2026-11-29 · first submission</td>
+<td><a href="paper-notes.html#bifocal-bifocal-self-evolving-local-global-memory-agents-for-long-video-reasoning">BiFocal</a></td>
+<td>Readers retain branch-level evidence and versions; a harness constructs a cross-question global timeline from their observations. A shared-backbone orchestrator uses USE/REVIEW/SUBMIT tools with separate role-specific LoRAs.</td>
+</tr>
+<tr>
+<td>2026-11-30 · first submission</td>
+<td><a href="paper-notes.html#livecue-livecue-your-vlm-is-secretly-a-proactive-streaming-assistant">LiveCue</a></td>
+<td>Uses a fixed VLM to choose intent-conditioned interaction protocols and explicitly output silence or responses, tracking reported steps or cumulative counts and skipping the next inference tick after responding.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

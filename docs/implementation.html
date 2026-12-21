@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Author implementations</title><link rel="stylesheet" href="../style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main><h1 id="author-implementations">Author implementations</h1>
+<p><a href="../README.html">Paper catalogue</a> · <a href="paper-notes.html">Paper analyses</a> · <a href="resources.html">Versions and resources</a> · <a href="research-questions.html">Research questions</a></p>
+<p>Author implementations are tied to paper identities. Pinned commits locate specific versions; the listed entry points identify available components, training or evaluation functions. Assess these scopes and the complete execution environment separately.</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Author implementation / pinned version</th>
+<th>File entry points</th>
+<th>Implementation scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2411.13093">Video-RAG</a></td>
+<td><a href="https://github.com/Leon1207/Video-RAG-master">Code</a> · <a href="https://github.com/Leon1207/Video-RAG-master/tree/4400aa4d0674fda6501688a60da7cdee925c1fa1">4400aa4d06</a></td>
+<td><a href="https://github.com/Leon1207/Video-RAG-master/blob/4400aa4d0674fda6501688a60da7cdee925c1fa1/evals/generate_longvideobench.py">evals/generate_longvideobench.py</a> / <a href="https://github.com/Leon1207/Video-RAG-master/blob/4400aa4d0674fda6501688a60da7cdee925c1fa1/evals/generate_mlvu.py">evals/generate_mlvu.py</a> / <a href="https://github.com/Leon1207/Video-RAG-master/blob/4400aa4d0674fda6501688a60da7cdee925c1fa1/evals/generate_videomme.py">evals/generate_videomme.py</a> / <a href="https://github.com/Leon1207/Video-RAG-master/blob/4400aa4d0674fda6501688a60da7cdee925c1fa1/vidrag_pipeline/tools/pegasus_inference.py">vidrag_pipeline/tools/pegasus_inference.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2501.05874">VideoRAG</a></td>
+<td><a href="https://github.com/starsuzi/VideoRAG">Code</a> · <a href="https://github.com/starsuzi/VideoRAG/tree/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4">cd4faac2b6</a></td>
+<td><a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/inference.py">retrieval/inference.py</a> / <a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/models/InternVideo2/tasks/pretrain.py">retrieval/models/InternVideo2/tasks/pretrain.py</a> / <a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/models/InternVideo2/tasks/pretrain_eval.py">retrieval/models/InternVideo2/tasks/pretrain_eval.py</a> / <a href="https://github.com/starsuzi/VideoRAG/blob/cd4faac2b6f7fa6a0e42acaf51448d57ede1c8c4/retrieval/models/InternVideo2/tasks_clip/pretrain.py">retrieval/models/InternVideo2/tasks_clip/pretrain.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.21776">Video-R1</a></td>
+<td><a href="https://github.com/tulerfeng/Video-R1">Code</a> · <a href="https://github.com/tulerfeng/Video-R1/tree/59d65c347e44efa71be27abf9d89b4a2bb7d1c05">59d65c347e</a></td>
+<td><a href="https://github.com/tulerfeng/Video-R1/blob/59d65c347e44efa71be27abf9d89b4a2bb7d1c05/previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_counting_superclevr.py">previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_counting_superclevr.py</a> / <a href="https://github.com/tulerfeng/Video-R1/blob/59d65c347e44efa71be27abf9d89b4a2bb7d1c05/previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_geoqa.py">previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_geoqa.py</a> / <a href="https://github.com/tulerfeng/Video-R1/blob/59d65c347e44efa71be27abf9d89b4a2bb7d1c05/previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_geoqa_multigpu.py">previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_geoqa_multigpu.py</a> / <a href="https://github.com/tulerfeng/Video-R1/blob/59d65c347e44efa71be27abf9d89b4a2bb7d1c05/previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_video_counting.py">previous_version/Video-R1-main-previous/src/eval/test_qwen2vl_video_counting.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3770855.3817705">VideoExplorer</a></td>
+<td><a href="https://github.com/RUC-NLPIR/VideoDeepResearch">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr><td><a href="https://arxiv.org/abs/2508.09736">M3-Agent</a></td><td><a href="https://github.com/bytedance-seed/m3-agent">Code</a> · <a href="https://github.com/bytedance-seed/m3-agent/tree/0e3e41939bd8a0b66d756e7b7eb8d5fe9992da5c">0e3e41939b</a></td><td><a href="https://github.com/bytedance-seed/m3-agent/blob/0e3e41939bd8a0b66d756e7b7eb8d5fe9992da5c/m3_agent/control.py">m3_agent/control.py</a> / <a href="https://github.com/bytedance-seed/m3-agent/blob/0e3e41939bd8a0b66d756e7b7eb8d5fe9992da5c/m3_agent/memorization_memory_graphs.py">m3_agent/memorization_memory_graphs.py</a> / <a href="https://github.com/bytedance-seed/m3-agent/blob/0e3e41939bd8a0b66d756e7b7eb8d5fe9992da5c/mmagent/retrieve.py">mmagent/retrieve.py</a></td><td>Pinned file entries cover control,memory-graph construction and retrieval. Compare original models,input modalities and per-stage call budgets under their corresponding configurations.</td></tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2509.23652">ReWatch-R1</a></td>
+<td><a href="https://github.com/alibaba/ReWatch-R1">Code</a> · <a href="https://github.com/alibaba/ReWatch-R1/tree/3bcb73d358b2668295a92f50394eed46efb53a36">3bcb73d358</a></td>
+<td><a href="https://github.com/alibaba/ReWatch-R1/blob/3bcb73d358b2668295a92f50394eed46efb53a36/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/alibaba/ReWatch-R1/blob/3bcb73d358b2668295a92f50394eed46efb53a36/scripts/srun_multi_nodes.sh">scripts/srun_multi_nodes.sh</a> / <a href="https://github.com/alibaba/ReWatch-R1/blob/3bcb73d358b2668295a92f50394eed46efb53a36/scripts/train_multi_nodes.sh">scripts/train_multi_nodes.sh</a> / <a href="https://github.com/alibaba/ReWatch-R1/blob/3bcb73d358b2668295a92f50394eed46efb53a36/scripts/train_single_node.sh">scripts/train_single_node.sh</a></td>
+<td></td>
+</tr>
+<tr><td><a href="https://arxiv.org/abs/2511.20785">LongVT</a></td><td><a href="https://github.com/EvolvingLMMs-Lab/LongVT/tree/08d755b973e4ad990ac5cdd64fb992c804d840db">Code</a> · <a href="https://github.com/EvolvingLMMs-Lab/LongVT/tree/08d755b973e4ad990ac5cdd64fb992c804d840db">08d755b973</a></td><td><a href="https://github.com/EvolvingLMMs-Lab/LongVT/blob/08d755b973e4ad990ac5cdd64fb992c804d840db/custom_tools/video_tools.py">custom_tools/video_tools.py</a> / <a href="https://github.com/EvolvingLMMs-Lab/LongVT/blob/08d755b973e4ad990ac5cdd64fb992c804d840db/custom_tools/visual_toolbox.py">custom_tools/visual_toolbox.py</a> / <a href="https://github.com/EvolvingLMMs-Lab/LongVT/blob/08d755b973e4ad990ac5cdd64fb992c804d840db/custom_rewards/tool_reward.py">custom_rewards/tool_reward.py</a> / <a href="https://github.com/EvolvingLMMs-Lab/LongVT/blob/08d755b973e4ad990ac5cdd64fb992c804d840db/verl/workers/rollout/sglang_rollout/sglang_rollout.py">verl/workers/rollout/sglang_rollout/sglang_rollout.py</a></td><td>Pinned sources cover video tools, rewards, example training/configuration and the SGLang rollout. The snapshot excludes external models, data and most framework dependencies.</td></tr>
+<tr>
+<td><a href="https://nips.cc/virtual/2026/poster/139777">StreamGaze</a></td>
+<td><a href="https://github.com/daeunni/StreamGaze">Code</a> · <a href="https://github.com/daeunni/StreamGaze/tree/1b3a16a5f2fa860de9763d762874e3a639c5b988">1b3a16a5f2</a></td>
+<td><a href="https://github.com/daeunni/StreamGaze/blob/1b3a16a5f2fa860de9763d762874e3a639c5b988/evaluate_results.py">evaluate_results.py</a> / <a href="https://github.com/daeunni/StreamGaze/blob/1b3a16a5f2fa860de9763d762874e3a639c5b988/pipeline/filtering/__init__.py">pipeline/filtering/<strong>init</strong>.py</a> / <a href="https://github.com/daeunni/StreamGaze/blob/1b3a16a5f2fa860de9763d762874e3a639c5b988/pipeline/filtering/future_action.py">pipeline/filtering/future_action.py</a> / <a href="https://github.com/daeunni/StreamGaze/blob/1b3a16a5f2fa860de9763d762874e3a639c5b988/pipeline/filtering/future_remind_easy.py">pipeline/filtering/future_remind_easy.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.02425">WorldMM</a></td>
+<td><a href="https://github.com/wgcyeo/WorldMM">Code</a> · <a href="https://github.com/wgcyeo/WorldMM/tree/3a55b65235e4f9618626a91c28e7e45baa6d8bdf">3a55b65235</a></td>
+<td><a href="https://github.com/wgcyeo/WorldMM/blob/3a55b65235e4f9618626a91c28e7e45baa6d8bdf/preprocess/build_memory.py">preprocess/build_memory.py</a> / <a href="https://github.com/wgcyeo/WorldMM/blob/3a55b65235e4f9618626a91c28e7e45baa6d8bdf/eval/eval.py">eval/eval.py</a> / <a href="https://github.com/wgcyeo/WorldMM/blob/3a55b65235e4f9618626a91c28e7e45baa6d8bdf/script/4_eval.sh">script/4_eval.sh</a></td>
+<td>Pinned snapshot includes memory-building and evaluation entry points. Entry points inspected statically; execution, dependencies, data and model terms remain separate.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.06943">VideoDR</a></td>
+<td><a href="https://github.com/QuantaAlpha/VideoDR-Benchmark">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.07290">VideoLoom</a></td>
+<td><a href="https://github.com/JPShi12/VideoLoom/tree/89401f789823700bdee8107a3aea4090efe0a458">Code</a></td>
+<td><a href="https://github.com/JPShi12/VideoLoom/blob/89401f789823700bdee8107a3aea4090efe0a458/tools/train.py">tools/train.py</a> · <a href="https://github.com/JPShi12/VideoLoom/blob/89401f789823700bdee8107a3aea4090efe0a458/tools/test.py">tools/test.py</a> · <a href="https://github.com/JPShi12/VideoLoom/blob/89401f789823700bdee8107a3aea4090efe0a458/projects/llava_sam2/configs/vloom_4b.py">projects/llava_sam2/configs/vloom_4b.py</a> · <a href="https://github.com/JPShi12/VideoLoom/blob/89401f789823700bdee8107a3aea4090efe0a458/projects/llava_sam2/models/llava_sam2.py">projects/llava_sam2/models/llava_sam2.py</a> · <a href="https://github.com/JPShi12/VideoLoom/blob/89401f789823700bdee8107a3aea4090efe0a458/projects/llava_sam2/evaluation/ref_vos_eval_fid.py">projects/llava_sam2/evaluation/ref_vos_eval_fid.py</a> · <a href="https://github.com/JPShi12/VideoLoom/blob/89401f789823700bdee8107a3aea4090efe0a458/projects/llava_sam2/evaluation/timechat_eval_fid.py">projects/llava_sam2/evaluation/timechat_eval_fid.py</a></td>
+<td>The pinned source includes training and test entry points, the 4B configuration, joint model, and video segmentation and temporal grounding evaluation. Weights, data and third-party dependencies require separate preparation. The inspected ReVOS evaluator averages framewise J and F. Equation 3 defines bidirectional foreground scoring over the predicted and ground-truth temporal spans followed by a harmonic mean. The pinned ReVOS helpers use the interval from the first to last nonempty mask frame, retaining any internal empty frames. For an empty prediction the J/F precision helpers return 0; for empty ground truth the recall helpers return 1. Preserve these edge conventions when checking aggregation. The pinned standalone metrics/tvg/eval_tvg.py uses the first predicted interval per query and tIoU thresholds ≥.3/.5/.7. Empty predictions contribute no hits but remain in the selected GT denominator. --sample first restricts GT to submitted query IDs, so report coverage separately. This script does not establish the entry point for every paper result.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.12938">ThinkStream</a></td>
+<td><a href="https://github.com/johncaged/ThinkStream">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr><td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_A_Multi-Agent_Perception-Action_Alliance_for_Efficient_Long_Video_Reasoning_CVPR_2026_paper.pdf">A4VL</a></td><td><a href="https://github.com/git-disl/A4VL">Code</a> · <a href="https://github.com/git-disl/A4VL/tree/3f6977b2004718ab05d5a2ccd5e6fb08854cf29e">3f6977b200</a></td><td><a href="https://github.com/git-disl/A4VL/blob/3f6977b2004718ab05d5a2ccd5e6fb08854cf29e/llava/train/train.py">llava/train/train.py</a> / <a href="https://github.com/git-disl/A4VL/blob/3f6977b2004718ab05d5a2ccd5e6fb08854cf29e/llava/train/train_dpo.py">llava/train/train_dpo.py</a> / <a href="https://github.com/git-disl/A4VL/blob/3f6977b2004718ab05d5a2ccd5e6fb08854cf29e/llava/train/train_mem.py">llava/train/train_mem.py</a></td><td>Pinned entries cover training,DPO training and a launcher calling train(). Account for trainer parameters,data loading and visual-encoding costs under the corresponding configuration.</td></tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_EVA_Efficient_Reinforcement_Learning_for_End-to-End_Video_Agent_CVPR_2026_paper.pdf">EVA</a></td>
+<td><a href="https://github.com/wangruohui/EfficientVideoAgent">Code</a> · <a href="https://github.com/wangruohui/EfficientVideoAgent/tree/758ad8d3dcb84a8086e5d70c9afb9a6f278e8f5a">758ad8d3dc</a></td>
+<td><a href="https://github.com/wangruohui/EfficientVideoAgent/blob/758ad8d3dcb84a8086e5d70c9afb9a6f278e8f5a/eval-eva.py">eval-eva.py</a> / <a href="https://github.com/wangruohui/EfficientVideoAgent/blob/758ad8d3dcb84a8086e5d70c9afb9a6f278e8f5a/accuracy.py">accuracy.py</a> / <a href="https://github.com/wangruohui/EfficientVideoAgent/blob/758ad8d3dcb84a8086e5d70c9afb9a6f278e8f5a/batch.sh">batch.sh</a> / <a href="https://github.com/wangruohui/EfficientVideoAgent/blob/758ad8d3dcb84a8086e5d70c9afb9a6f278e8f5a/select_frame_fallback.py">select_frame_fallback.py</a></td>
+<td></td>
+</tr>
+<tr><td><a href="https://arxiv.org/abs/2604.08120">Tempo</a></td><td><a href="https://github.com/FeiElysia/Tempo">Code</a> · <a href="https://github.com/FeiElysia/Tempo/tree/938306fcb4aad4edef973194c678e16c33ecfa59">938306fcb4</a></td><td><a href="https://github.com/FeiElysia/Tempo/blob/938306fcb4aad4edef973194c678e16c33ecfa59/tempo/train/trainer.py">tempo/train/trainer.py</a> / <a href="https://github.com/FeiElysia/Tempo/blob/938306fcb4aad4edef973194c678e16c33ecfa59/datasets/scripts/build_pretrain_data.py">datasets/scripts/build_pretrain_data.py</a></td><td>Pinned files expose sequence-length batch-grouping helpers and a pretraining-data preparation script. Account for training configuration and source-material access conditions separately.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2604.20473">Video-ToC</a></td><td><a href="https://github.com/qizhongtan/Video-ToC">Code</a> · <a href="https://github.com/qizhongtan/Video-ToC/tree/bbf9451a05a09a2b061072503a83b4842efb802a">bbf9451a05</a></td><td><a href="https://github.com/qizhongtan/Video-ToC/blob/bbf9451a05a09a2b061072503a83b4842efb802a/verl/trainer/main.py">verl/trainer/main.py</a> / <a href="https://github.com/qizhongtan/Video-ToC/blob/bbf9451a05a09a2b061072503a83b4842efb802a/verl/trainer/config.py">verl/trainer/config.py</a></td><td>The pinned entry registers ActorRollout,Critic and RefPolicy roles through Ray/FSDP,merges structured defaults,YAML and CLI settings,and starts RayPPOTrainer. Defaults set adv_estimator=grpo,16 frames and512 tokens each for prompts/responses;account separately for paper settings and runtime overrides.</td></tr>
+<tr>
+<td><a href="https://neurips.cc/virtual/2026/poster/139366">SPOT-Bench</a></td>
+<td><a href="https://github.com/dibschat/SPOT-Bench">Code</a> · <a href="https://github.com/dibschat/SPOT-Bench/tree/a575df10aae86359696ce6f684588c02b50716bf">a575df10aa</a></td>
+<td><a href="https://github.com/dibschat/SPOT-Bench/blob/a575df10aae86359696ce6f684588c02b50716bf/evals/__init__.py">evals/<strong>init</strong>.py</a> / <a href="https://github.com/dibschat/SPOT-Bench/blob/a575df10aae86359696ce6f684588c02b50716bf/evals/config.py">evals/config.py</a> / <a href="https://github.com/dibschat/SPOT-Bench/blob/a575df10aae86359696ce6f684588c02b50716bf/evals/judge.py">evals/judge.py</a> / <a href="https://github.com/dibschat/SPOT-Bench/blob/a575df10aae86359696ce6f684588c02b50716bf/evals/metrics.py">evals/metrics.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.2042/">Response-G1</a></td>
+<td><a href="https://github.com/kadmkbl/Response-G1/tree/5af0abe438155d33aba69ca59f25b8b3ea9b81d7">Code</a></td>
+<td><a href="https://github.com/kadmkbl/Response-G1/blob/5af0abe438155d33aba69ca59f25b8b3ea9b81d7/response_graph/Scene_Graph.py">response_graph/Scene_Graph.py</a> / <a href="https://github.com/kadmkbl/Response-G1/blob/5af0abe438155d33aba69ca59f25b8b3ea9b81d7/response_graph/Scene_Graph_ovo.py">response_graph/Scene_Graph_ovo.py</a> / <a href="https://github.com/kadmkbl/Response-G1/blob/5af0abe438155d33aba69ca59f25b8b3ea9b81d7/eval_streamingbench_proactive.py">eval_streamingbench_proactive.py</a> / <a href="https://github.com/kadmkbl/Response-G1/blob/5af0abe438155d33aba69ca59f25b8b3ea9b81d7/eval_ovobench_proactive.py">eval_ovobench_proactive.py</a></td>
+<td>Scene-graph generation and streaming evaluation scripts; fixed-model inference with external models and data.</td>
+</tr>
+<tr>
+<td><a href="https://neurips.cc/virtual/2026/poster/156072">MAGIC-Video</a></td>
+<td><a href="https://github.com/lijiazheng0917/MAGIC-video">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr><td><a href="https://arxiv.org/abs/2605.20342">ParaVT</a></td><td><a href="https://github.com/EvolvingLMMs-Lab/ParaVT">Code</a> · <a href="https://github.com/EvolvingLMMs-Lab/ParaVT/tree/745bc17e6dc6b8c464246e6c1862da15ae5ce05e">745bc17e6d</a></td><td><a href="https://github.com/EvolvingLMMs-Lab/ParaVT/blob/745bc17e6dc6b8c464246e6c1862da15ae5ce05e/paravt/rl/actor.py">paravt/rl/actor.py</a> / <a href="https://github.com/EvolvingLMMs-Lab/ParaVT/blob/745bc17e6dc6b8c464246e6c1862da15ae5ce05e/paravt/rl/workflow.py">paravt/rl/workflow.py</a> / <a href="https://github.com/EvolvingLMMs-Lab/ParaVT/blob/745bc17e6dc6b8c464246e6c1862da15ae5ce05e/paravt/rl/rewards/compose.py">paravt/rl/rewards/compose.py</a></td><td>Pinned file entries cover the actor,workflow and composite rewards. Compare tool calls,sampling and training configuration through the corresponding modules.</td></tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Thinking_With_Videos_Multimodal_Tool-Augmented_Reinforcement_Learning_for_Long_Video_CVPR_2026_paper.html">VITAL</a></td>
+<td><a href="https://github.com/zhang9302002/ThinkingWithVideos/tree/87945c8502d81c55d601b7037ba0c64057f8ac51">Code</a></td>
+<td><a href="https://github.com/zhang9302002/ThinkingWithVideos/blob/87945c8502d81c55d601b7037ba0c64057f8ac51/verl/verl/trainer/ppo/core_algos.py">verl/verl/trainer/ppo/core_algos.py</a> / <a href="https://github.com/zhang9302002/ThinkingWithVideos/blob/87945c8502d81c55d601b7037ba0c64057f8ac51/verl/verl/tools/zoom_tool_new.py">verl/verl/tools/zoom_tool_new.py</a> / <a href="https://github.com/zhang9302002/ThinkingWithVideos/blob/87945c8502d81c55d601b7037ba0c64057f8ac51/train_stage_2_dgrpo.sh">train_stage_2_dgrpo.sh</a> / <a href="https://github.com/zhang9302002/ThinkingWithVideos/blob/87945c8502d81c55d601b7037ba0c64057f8ac51/train_stage_4_dgrpo.sh">train_stage_4_dgrpo.sh</a></td>
+<td>Pinned sources include DGRPO group advantages, video zoom tools and stage 2/4 scripts. The complete environment, data and models are separate.</td>
+</tr>
+<tr>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.html">FlexMem</a></td>
+<td><a href="https://github.com/city1517/FlexMem">Code</a> · <a href="https://github.com/city1517/FlexMem/tree/1ebc4ef66e162752bbaa3b56e9593300764423e3">1ebc4ef66e</a></td>
+<td><a href="https://github.com/city1517/FlexMem/blob/1ebc4ef66e162752bbaa3b56e9593300764423e3/FlexMem/flexmem/modeling_memory.py">FlexMem/flexmem/modeling_memory.py</a> / <a href="https://github.com/city1517/FlexMem/blob/1ebc4ef66e162752bbaa3b56e9593300764423e3/FlexMem/flexmem/modeling_qwen2.py">FlexMem/flexmem/modeling_qwen2.py</a> / <a href="https://github.com/city1517/FlexMem/blob/1ebc4ef66e162752bbaa3b56e9593300764423e3/FlexMem/flexmem/stream_llava_qwen.py">FlexMem/flexmem/stream_llava_qwen.py</a></td>
+<td>Context/local KV and MemIndex implementations; distinguish fixed task-model parameters from fitted index weights. In the inspected modeling_memory.py branch, selection scores from layer indices &gt;2 are accumulated for clip ranking. Recent blocks are retained alongside top-k older blocks, and final retrieval uses topk_clips. visual_activations still concatenates visual KV over steps, so decoder retention and historical storage need separate accounting. This describes the inspected branch.</td>
+</tr>
+<tr><td><a href="https://arxiv.org/abs/2606.06338">StoryVideoQA</a></td><td><a href="https://github.com/nercms-mmap/StoryVideoQA/tree/ec4036e232d68aea9db8c91448bde54d38e9b4ac">Code</a></td><td><a href="https://github.com/nercms-mmap/StoryVideoQA/blob/ec4036e232d68aea9db8c91448bde54d38e9b4ac/PlotTree/plotTree.py">PlotTree/plotTree.py</a> / <a href="https://github.com/nercms-mmap/StoryVideoQA/blob/ec4036e232d68aea9db8c91448bde54d38e9b4ac/PlotTree/plotTreeqa.py">PlotTree/plotTreeqa.py</a> / <a href="https://github.com/nercms-mmap/StoryVideoQA/blob/ec4036e232d68aea9db8c91448bde54d38e9b4ac/StoryMindv2/QAsGen.py">StoryMindv2/QAsGen.py</a> / <a href="https://github.com/nercms-mmap/StoryVideoQA/blob/ec4036e232d68aea9db8c91448bde54d38e9b4ac/StoryMindv2/QAsFil.py">StoryMindv2/QAsFil.py</a></td><td>PlotTree construction and QA generation/filtering scripts. The author-linked dataset card specifies CC BY 4.0. Researchers must obtain the TV and movie videos separately with appropriate rights.</td></tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/dai26j.html">VideoSEG-O3</a></td><td><a href="https://github.com/Dmmm1997/VideoSEG-O3">Code</a> · <a href="https://github.com/Dmmm1997/VideoSEG-O3/tree/d9681d95d846b72d0914acf7b24408447b7c9d17">d9681d95d8</a></td><td><a href="https://github.com/Dmmm1997/VideoSEG-O3/blob/d9681d95d846b72d0914acf7b24408447b7c9d17/projects/open_r1/trainer/utils.py">projects/open_r1/trainer/utils.py</a></td><td>The pinned utility file provides DeepSpeed parameter-hook management and tensor-padding helpers for checking training-infrastructure interfaces.</td></tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.647/">StreamMeCo</a></td>
+<td><a href="https://github.com/Celina-love-sweet/StreamMeCo">Code</a> · <a href="https://github.com/Celina-love-sweet/StreamMeCo/tree/67c8e8c74c97e69f625890936754a9f934f3d35a">67c8e8c74c</a></td>
+<td><a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/m3_agent/memorization_memory_graphs.py">StreamMeCo/m3_agent/memorization_memory_graphs.py</a> / <a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/mmagent/memory_processing.py">StreamMeCo/mmagent/memory_processing.py</a> / <a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/mmagent/memory_processing_qwen.py">StreamMeCo/mmagent/memory_processing_qwen.py</a> / <a href="https://github.com/Celina-love-sweet/StreamMeCo/blob/67c8e8c74c97e69f625890936754a9f934f3d35a/StreamMeCo/m3_agent/control.py">StreamMeCo/m3_agent/control.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.acl-long.2161/">EGAgent</a></td>
+<td><a href="https://github.com/facebookresearch/egagent">Code</a> · <a href="https://github.com/facebookresearch/egagent/tree/a3081e7228522a8dd221dcf5f38ee7da7613d6fd">a3081e7228</a></td>
+<td><a href="https://github.com/facebookresearch/egagent/blob/a3081e7228522a8dd221dcf5f38ee7da7613d6fd/egagent/langgraph_agent.py">egagent/langgraph_agent.py</a> / <a href="https://github.com/facebookresearch/egagent/blob/a3081e7228522a8dd221dcf5f38ee7da7613d6fd/retrieval_model.py">retrieval_model.py</a> / <a href="https://github.com/facebookresearch/egagent/blob/a3081e7228522a8dd221dcf5f38ee7da7613d6fd/eval.py">eval.py</a></td>
+<td>Pinned snapshot includes agent graph, retrieval embeddings and evaluation entry points. Root license is CC BY-NC 4.0; data/model terms remain separate. No execution.</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.findings-acl.295/">StreamingEval</a></td>
+<td><a href="https://github.com/wwgTang-111/StreamingEval1">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.554/">TRACE-Emotion</a></td>
+<td><a href="https://github.com/APTX574/Trace/tree/314334f2ced3d4d237fda59d5a125dba251653e9">Code</a></td>
+<td><a href="https://github.com/APTX574/Trace/blob/314334f2ced3d4d237fda59d5a125dba251653e9/scripts/run_streaming_online.py">scripts/run_streaming_online.py</a> / <a href="https://github.com/APTX574/Trace/blob/314334f2ced3d4d237fda59d5a125dba251653e9/src/stream_ser_open/trigger.py">src/stream_ser_open/trigger.py</a> / <a href="https://github.com/APTX574/Trace/blob/314334f2ced3d4d237fda59d5a125dba251653e9/src/stream_ser_open/streaming_inference.py">src/stream_ser_open/streaming_inference.py</a> / <a href="https://github.com/APTX574/Trace/blob/314334f2ced3d4d237fda59d5a125dba251653e9/scripts/apply_trigger.py">scripts/apply_trigger.py</a></td>
+<td>Streaming entry point, trigger and offline routing scripts; base models and data are separate.</td>
+</tr>
+<tr><td><a href="https://arxiv.org/abs/2609.30670">TRACE</a></td><td><a href="https://github.com/om-ai-lab/trace-bench">Code</a> · <a href="https://github.com/om-ai-lab/trace-bench/tree/d6a9a1c8dbb80e3a12c39600ce9e25460b763027">d6a9a1c8db</a></td><td><a href="https://github.com/om-ai-lab/trace-bench/blob/d6a9a1c8dbb80e3a12c39600ce9e25460b763027/src/trace_bench/cli.py">src/trace_bench/cli.py</a> / <a href="https://github.com/om-ai-lab/trace-bench/blob/d6a9a1c8dbb80e3a12c39600ce9e25460b763027/scripts/check_videos.py">scripts/check_videos.py</a></td><td>The pinned CLI exposes task,configuration,run-record and scoring entries,with logical/wall_clock pacing and legacy/paper-v1 scoring profiles. Fix the clock,scoring contract and corresponding sample population for comparisons.</td></tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/xie26e.html">Video-MTR</a></td>
+<td><a href="https://github.com/Xyuan13/Video-MTR">Code</a> · <a href="https://github.com/Xyuan13/Video-MTR/tree/5de277adb0d39faf92379d1a02f4af4f14e78f87">5de277adb0</a></td>
+<td><a href="https://github.com/Xyuan13/Video-MTR/blob/5de277adb0d39faf92379d1a02f4af4f14e78f87/vagen/eval/run_eval.sh">vagen/eval/run_eval.sh</a> / <a href="https://github.com/Xyuan13/Video-MTR/blob/5de277adb0d39faf92379d1a02f4af4f14e78f87/vagen/inference/run_inference.py">vagen/inference/run_inference.py</a> / <a href="https://github.com/Xyuan13/Video-MTR/blob/5de277adb0d39faf92379d1a02f4af4f14e78f87/vagen/trainer/main_ppo.py">vagen/trainer/main_ppo.py</a> / <a href="https://github.com/Xyuan13/Video-MTR/blob/5de277adb0d39faf92379d1a02f4af4f14e78f87/scripts/video_ppo/run_7B.sh">scripts/video_ppo/run_7B.sh</a></td>
+<td></td>
+</tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/fu26s.html">VideoKR</a></td><td><a href="https://github.com/Fu-Fu-Fu-Fu/VideoKR/tree/89972e6895678a2085258ceb92789f79e93b1d1c">Code</a></td><td><a href="https://github.com/Fu-Fu-Fu-Fu/VideoKR/blob/89972e6895678a2085258ceb92789f79e93b1d1c/llamafactory/local_script/prepare_videokr_sft_data.py">llamafactory/local_script/prepare_videokr_sft_data.py</a> / <a href="https://github.com/Fu-Fu-Fu-Fu/VideoKR/blob/89972e6895678a2085258ceb92789f79e93b1d1c/llamafactory/local_script/train_videokr.sh">llamafactory/local_script/train_videokr.sh</a> / <a href="https://github.com/Fu-Fu-Fu-Fu/VideoKR/blob/89972e6895678a2085258ceb92789f79e93b1d1c/verl/local_script/train_videokr_grpo.sh">verl/local_script/train_videokr_grpo.sh</a> / <a href="https://github.com/Fu-Fu-Fu-Fu/VideoKR/blob/89972e6895678a2085258ceb92789f79e93b1d1c/verl/verl/utils/reward_score/videokr.py">verl/verl/utils/reward_score/videokr.py</a></td><td>SFT preparation, GRPO training and reward entries are in the integrated frameworks. VideoKR-Train and VideoKR-Eval cards specify Apache-2.0. Check individual video source terms and obtain model weights separately.</td></tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/pang26a.html">DSCache</a></td>
+<td><a href="https://github.com/pangzhan27/DSCache">Code</a> · <a href="https://github.com/pangzhan27/DSCache/tree/06176b1d5e8f0590679d8ea716513004712fc0ae">06176b1d5e</a></td>
+<td><a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/llava/eval/model_vqa.py">llava/eval/model_vqa.py</a> / <a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/DSCache/StreamingBench_last.py">DSCache/StreamingBench_last.py</a> / <a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/DSCache/llava_ov/builder.py">DSCache/llava_ov/builder.py</a> / <a href="https://github.com/pangzhan27/DSCache/blob/06176b1d5e8f0590679d8ea716513004712fc0ae/DSCache/llava_ov/generate_opt.py">DSCache/llava_ov/generate_opt.py</a></td>
+<td>Streaming KV-cache construction, separating cumulative history from query-time reconstruction of recent instant caches.</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/liu26ba.html">E-VAds</a></td>
+<td><a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark">Code</a> · <a href="https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark">Dataset</a> · <a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark/tree/51716ad4b4f7ad85921b7bd46d4c31d5857c22be">51716ad4b4</a></td>
+<td><a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark/blob/51716ad4b4f7ad85921b7bd46d4c31d5857c22be/evaluation/eval_qwen3vl_8b.py">evaluation/eval_qwen3vl_8b.py</a> / <a href="https://github.com/TaobaoTmall-AlgorithmProducts/E-VAds_Benchmark/blob/51716ad4b4f7ad85921b7bd46d4c31d5857c22be/evaluation/eval_qwen3vl_8b.sh">evaluation/eval_qwen3vl_8b.sh</a></td>
+<td>Evaluation implementation; dataset sizes follow author README statistics, with input modalities and scoring levels configured separately.</td>
+</tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/chen26ed.html">OmniVideo-R1</a></td><td><a href="https://github.com/zhangquanchen/OmniVideo-R1">Code</a> · <a href="https://github.com/zhangquanchen/OmniVideo-R1/tree/ab48dfc38f84927bf4866b9a8d768387f02e239d">ab48dfc38f</a></td><td><a href="https://github.com/zhangquanchen/OmniVideo-R1/blob/ab48dfc38f84927bf4866b9a8d768387f02e239d/train/swift/plugin/agent_template/base.py">train/swift/plugin/agent_template/base.py</a> / <a href="https://github.com/zhangquanchen/OmniVideo-R1/blob/ab48dfc38f84927bf4866b9a8d768387f02e239d/train/swift/plugin/agent_template/glm4.py">train/swift/plugin/agent_template/glm4.py</a> / <a href="https://github.com/zhangquanchen/OmniVideo-R1/blob/ab48dfc38f84927bf4866b9a8d768387f02e239d/train/swift/plugin/agent_template/qwen.py">train/swift/plugin/agent_template/qwen.py</a></td><td>Pinned Swift components parse Action/Action Input tool calls and adapt GLM/Qwen formatting. Inspect these as upstream template interfaces.</td></tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/he26c.html">VidLaDA</a></td>
+<td><a href="https://github.com/ShareLab-SII/VidLaDA">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/hu26q.html">RVAS</a></td>
+<td><a href="https://github.com/FudanCVL/RVAS">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/qiu26v.html">VideoSEAL</a></td>
+<td><a href="https://github.com/Echochef/VideoSEAL">Code</a> · <a href="https://github.com/Echochef/VideoSEAL/tree/d6561c9ab5defacdfe3c28e6a631a2c34a6953aa">d6561c9ab5</a></td>
+<td><a href="https://github.com/Echochef/VideoSEAL/blob/d6561c9ab5defacdfe3c28e6a631a2c34a6953aa/scripts/train/run_video_workflow_grpo.sh">scripts/train/run_video_workflow_grpo.sh</a> / <a href="https://github.com/Echochef/VideoSEAL/blob/d6561c9ab5defacdfe3c28e6a631a2c34a6953aa/scripts/train_video_workflow_grpo.py">scripts/train_video_workflow_grpo.py</a> / <a href="https://github.com/Echochef/VideoSEAL/blob/d6561c9ab5defacdfe3c28e6a631a2c34a6953aa/videoseal/agents/tool_agent.py">videoseal/agents/tool_agent.py</a></td>
+<td>Separate text-actor and external visual-inspector interfaces; 64 frames limits each inspection call.</td>
+</tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/sun26s.html">video-SALMONN-S</a></td><td><a href="https://github.com/bytedance/SALMONN">Code</a> · <a href="https://github.com/bytedance/SALMONN/tree/d7abe4bca165c45fe16b17e42599de7001c181f7">d7abe4bca1</a></td><td><a href="https://github.com/bytedance/SALMONN/blob/d7abe4bca165c45fe16b17e42599de7001c181f7/qwenvl/model/ttt/lact.py">qwenvl/model/ttt/lact.py</a> / <a href="https://github.com/bytedance/SALMONN/blob/d7abe4bca165c45fe16b17e42599de7001c181f7/qwenvl/model/ttt/test.py">qwenvl/model/ttt/test.py</a></td><td>The pinned branch includes fast-weight computation helpers and a synthetic-tensor timing script. Check fast-weight updates, input configuration and paper experiment settings separately.</td></tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/kim26by.html">RPM</a></td>
+<td><a href="https://github.com/minwookim01/memory-as-dynamics">Code</a> · <a href="https://github.com/minwookim01/memory-as-dynamics/tree/0584229dd6a532ce32e38cdd5bc5994b47d09fb8">0584229dd6</a></td>
+<td><a href="https://github.com/minwookim01/memory-as-dynamics/blob/0584229dd6a532ce32e38cdd5bc5994b47d09fb8/sam2/training/__init__.py">sam2/training/<strong>init</strong>.py</a> / <a href="https://github.com/minwookim01/memory-as-dynamics/blob/0584229dd6a532ce32e38cdd5bc5994b47d09fb8/sam2/training/loss_fns.py">sam2/training/loss_fns.py</a> / <a href="https://github.com/minwookim01/memory-as-dynamics/blob/0584229dd6a532ce32e38cdd5bc5994b47d09fb8/sam2/training/optimizer.py">sam2/training/optimizer.py</a> / <a href="https://github.com/minwookim01/memory-as-dynamics/blob/0584229dd6a532ce32e38cdd5bc5994b47d09fb8/sam2/training/train.py">sam2/training/train.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/li26f.html">MetaphorVU</a></td>
+<td><a href="https://github.com/icip-cas/MetaphorVU">Code</a> · <a href="https://github.com/icip-cas/MetaphorVU/tree/cd46a048384a3aa17a05e24d8f442655cb381087">cd46a04838</a></td>
+<td><a href="https://github.com/icip-cas/MetaphorVU/blob/cd46a048384a3aa17a05e24d8f442655cb381087/a_1_eval_vllm_models.py">a_1_eval_vllm_models.py</a> / <a href="https://github.com/icip-cas/MetaphorVU/blob/cd46a048384a3aa17a05e24d8f442655cb381087/utlis/eval_prompts.py">utlis/eval_prompts.py</a> / <a href="https://github.com/icip-cas/MetaphorVU/blob/cd46a048384a3aa17a05e24d8f442655cb381087/b_1_get_score.py">b_1_get_score.py</a> / <a href="https://github.com/icip-cas/MetaphorVU/blob/cd46a048384a3aa17a05e24d8f442655cb381087/utlis/MetaphorVU_Boost.py">utlis/MetaphorVU_Boost.py</a></td>
+<td>Strict binary and loose 0–10 scores; max_images is supplied by call arguments.</td>
+</tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/li26ca.html">Holmes-PRVR</a></td><td><a href="https://github.com/lijun2005/ICML26-Holmes">Code</a> · <a href="https://github.com/lijun2005/ICML26-Holmes/tree/73bbbfcfca241418507a9a46691f0cb834e31d8b">73bbbfcfca</a></td><td><a href="https://github.com/lijun2005/ICML26-Holmes/blob/73bbbfcfca241418507a9a46691f0cb834e31d8b/src/Models/holmes/model.py">src/Models/holmes/model.py</a> / <a href="https://github.com/lijun2005/ICML26-Holmes/blob/73bbbfcfca241418507a9a46691f0cb834e31d8b/multisrc/Models/holmes/model.py">multisrc/Models/holmes/model.py</a> / <a href="https://github.com/lijun2005/ICML26-Holmes/blob/73bbbfcfca241418507a9a46691f0cb834e31d8b/src/Models/holmes/model_components.py">src/Models/holmes/model_components.py</a></td><td>Pinned model files expose trainable positional encodings and input projections for query/visual branches, retaining separate single-source and multi-source entries.</td></tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/simion26a.html">3DPoV</a></td><td><a href="https://github.com/Ioana-Simion/3DPoV">Code</a> · <a href="https://github.com/Ioana-Simion/3DPoV/tree/067c28fdae7f4ce1caf466246d8489ce1ae378bb">067c28fdae</a></td><td><a href="https://github.com/Ioana-Simion/3DPoV/blob/067c28fdae7f4ce1caf466246d8489ce1ae378bb/train_3dpov.py">train_3dpov.py</a></td><td>The pinned training entry includes PoV3DBackbone initialization and backbone selection. The snapshot also has SPair keypoint and 3D correspondence/depth helpers; the complete Probe3D/Navi adapter remains forthcoming per the pinned README.</td></tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/park26m.html">V-LynX</a></td>
+<td><a href="https://github.com/park-jungin/lynx">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/wang26je.html">DirectMe / UCS-Bench</a></td>
+<td><a href="https://github.com/cocowy1/UCS-Bench">Code</a> · <a href="https://github.com/cocowy1/UCS-Bench/tree/df62679e070c5c37715120449b47da79086e74b7">df62679e07</a></td>
+<td><a href="https://github.com/cocowy1/UCS-Bench/blob/df62679e070c5c37715120449b47da79086e74b7/directme/eval/eval_ucsbench.py">directme/eval/eval_ucsbench.py</a> / <a href="https://github.com/cocowy1/UCS-Bench/blob/df62679e070c5c37715120449b47da79086e74b7/directme/retrieval/pose_lookup.py">directme/retrieval/pose_lookup.py</a> / <a href="https://github.com/cocowy1/UCS-Bench/blob/df62679e070c5c37715120449b47da79086e74b7/directme/mapping/scene_graph.py">directme/mapping/scene_graph.py</a> / <a href="https://github.com/cocowy1/UCS-Bench/blob/df62679e070c5c37715120449b47da79086e74b7/directme/perception/adapters/depth_anything3.py">directme/perception/adapters/depth_anything3.py</a></td>
+<td>strict_causal time filters, pose fallback and original-frame +.5-second tolerance define timestamp boundary conditions.</td>
+</tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/xu26n.html">AD-MIR</a></td><td><a href="https://github.com/Little-Fridge/AD-MIR">Code</a> · <a href="https://github.com/Little-Fridge/AD-MIR/tree/2360b938a4a27ac43bb050888225d1c4cd59f0b6">2360b938a4</a></td><td><a href="https://github.com/Little-Fridge/AD-MIR/blob/2360b938a4a27ac43bb050888225d1c4cd59f0b6/admir/agent.py">admir/agent.py</a> / <a href="https://github.com/Little-Fridge/AD-MIR/blob/2360b938a4a27ac43bb050888225d1c4cd59f0b6/add_asr_ocr.py">add_asr_ocr.py</a></td><td>The pinned agent entry connects database tools and model configuration, with separate orchestrator, expert and refine roles. A companion script adds ASR/OCR to existing databases.</td></tr>
+<tr><td><a href="https://proceedings.mlr.press/v306/zheng26l.html">F2G</a></td><td><a href="https://github.com/zelion2003/Foresee-to-Ground">Code</a> · <a href="https://github.com/zelion2003/Foresee-to-Ground/tree/49478d1e722da678a5b4915d073b5a2f24663fde">49478d1e72</a></td><td><a href="https://github.com/zelion2003/Foresee-to-Ground/blob/49478d1e722da678a5b4915d073b5a2f24663fde/stage1/model_stage1.py">stage1/model_stage1.py</a> / <a href="https://github.com/zelion2003/Foresee-to-Ground/blob/49478d1e722da678a5b4915d073b5a2f24663fde/stage2/model_stage2.py">stage2/model_stage2.py</a> / <a href="https://github.com/zelion2003/Foresee-to-Ground/blob/49478d1e722da678a5b4915d073b5a2f24663fde/stage3/model_stage3.py">stage3/model_stage3.py</a></td><td>Pinned three-stage model entries contain temporal blocks, backbone wrapping, TopK candidate selection, interval-IoU and local-attention components for inspecting stage interfaces.</td></tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/zheng26ad.html">TaRO</a></td>
+<td><a href="https://github.com/oceanflowlab/TaRO">Code</a> · <a href="https://github.com/oceanflowlab/TaRO/tree/143a234fe332b0f56c3f07674cf5b13ae204b3e3">143a234fe3</a></td>
+<td><a href="https://github.com/oceanflowlab/TaRO/blob/143a234fe332b0f56c3f07674cf5b13ae204b3e3/scripts/run_qwen2_5_vl_7b.sh">scripts/run_qwen2_5_vl_7b.sh</a> / <a href="https://github.com/oceanflowlab/TaRO/blob/143a234fe332b0f56c3f07674cf5b13ae204b3e3/src/rewards.py">src/rewards.py</a> / <a href="https://github.com/oceanflowlab/TaRO/blob/143a234fe332b0f56c3f07674cf5b13ae204b3e3/src/utils.py">src/utils.py</a> / <a href="https://github.com/oceanflowlab/TaRO/blob/143a234fe332b0f56c3f07674cf5b13ae204b3e3/src/vtg_dataset.py">src/vtg_dataset.py</a></td>
+<td>IoU≥.7 and group confidence-decrease gating; distinguish the paper's 3-second radius from utils' 1-second default by version/configuration.</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v306/zou26h.html">VideoBrain</a></td>
+<td><a href="https://github.com/junbo-zou/VideoBrain">Code</a> · <a href="https://github.com/junbo-zou/VideoBrain/tree/9462881d95e1e347d343d4ad323615af209fad0d">9462881d95</a></td>
+<td><a href="https://github.com/junbo-zou/VideoBrain/blob/9462881d95e1e347d343d4ad323615af209fad0d/verl/utils/reward_score/think_with_video_reward.py">verl/utils/reward_score/think_with_video_reward.py</a> / <a href="https://github.com/junbo-zou/VideoBrain/blob/9462881d95e1e347d343d4ad323615af209fad0d/verl/workers/agent/envs/visual_agent/clip_sample.py">verl/workers/agent/envs/visual_agent/clip_sample.py</a> / <a href="https://github.com/junbo-zou/VideoBrain/blob/9462881d95e1e347d343d4ad323615af209fad0d/verl/workers/agent/envs/visual_agent/uniform_sample.py">verl/workers/agent/envs/visual_agent/uniform_sample.py</a></td>
+<td>Semantic candidate branches use 128/256 frames; incorrect answers can receive .2 credit for f/g/h classes with used_agent.</td>
+</tr>
+<tr><td><a href="https://aclanthology.org/2026.findings-emnlp.915/">AEMAgent</a></td><td><a href="https://github.com/ZxShane/AEMAgent/tree/6d10e47355e93e05f06e46c4055e1289638ad7ee">Code</a></td><td><a href="https://github.com/ZxShane/AEMAgent/blob/6d10e47355e93e05f06e46c4055e1289638ad7ee/aemagent.py">aemagent.py</a> / <a href="https://github.com/ZxShane/AEMAgent/blob/6d10e47355e93e05f06e46c4055e1289638ad7ee/run_dino_split_jsonl.py">run_dino_split_jsonl.py</a> / <a href="https://github.com/ZxShane/AEMAgent/blob/6d10e47355e93e05f06e46c4055e1289638ad7ee/eval_retrieval_qa.py">eval_retrieval_qa.py</a> / <a href="https://github.com/ZxShane/AEMAgent/blob/6d10e47355e93e05f06e46c4055e1289638ad7ee/scripts/run_paper_eval.py">scripts/run_paper_eval.py</a> / <a href="https://github.com/ZxShane/AEMAgent/blob/6d10e47355e93e05f06e46c4055e1289638ad7ee/measure_memory.py">measure_memory.py</a></td><td>Event segmentation, reflection/consolidation, retrieval QA and evaluation scripts. Models and data are separate.</td></tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.553/">MemoryCard</a></td>
+<td><a href="https://github.com/NEUIR/MemoryCard">Code</a> · <a href="https://github.com/NEUIR/MemoryCard/tree/b76ec0940e1fa0623d4636a24eec3fa460614644">b76ec0940e</a></td>
+<td><a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/lmms_eval/__main__.py">lmms_eval/<strong>main</strong>.py</a> / <a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/scripts/launch/run_step2_build_memory.sh">scripts/launch/run_step2_build_memory.sh</a> / <a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/scripts/launch/run_step3_eval_cards.sh">scripts/launch/run_step3_eval_cards.sh</a> / <a href="https://github.com/NEUIR/MemoryCard/blob/b76ec0940e1fa0623d4636a24eec3fa460614644/lmms_eval/models/video_chatgpt/inference.py">lmms_eval/models/video_chatgpt/inference.py</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2026.emnlp-main.1373/">VideoSearcher</a></td>
+<td><a href="https://github.com/Stephen-gzk/VideoSearcher">Code</a> · <a href="https://github.com/Stephen-gzk/VideoSearcher/tree/df04f2876dff991999ad86578516a8bdd3ceaf69">df04f2876d</a></td>
+<td><a href="https://github.com/Stephen-gzk/VideoSearcher/blob/df04f2876dff991999ad86578516a8bdd3ceaf69/verl/verl/trainer/main_eval.py">verl/verl/trainer/main_eval.py</a> / <a href="https://github.com/Stephen-gzk/VideoSearcher/blob/df04f2876dff991999ad86578516a8bdd3ceaf69/inference/eval.py">inference/eval.py</a> / <a href="https://github.com/Stephen-gzk/VideoSearcher/blob/df04f2876dff991999ad86578516a8bdd3ceaf69/inference/eval.sh">inference/eval.sh</a> / <a href="https://github.com/Stephen-gzk/VideoSearcher/blob/df04f2876dff991999ad86578516a8bdd3ceaf69/verl/examples/gmpo_trainer/run_qwen2_5-7b_math.sh">verl/examples/gmpo_trainer/run_qwen2_5-7b_math.sh</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.00960">Video-Index</a></td>
+<td><a href="https://github.com/Espere-1119-Song/Video-Index">Code</a> · <a href="https://github.com/Espere-1119-Song/Video-Index/tree/4819d9252ae177f87a134f0ceda74855847afe2a">4819d9252a</a></td>
+<td><a href="https://github.com/Espere-1119-Song/Video-Index/blob/4819d9252ae177f87a134f0ceda74855847afe2a/video_index/evaluate/__init__.py">video_index/evaluate/<strong>init</strong>.py</a> / <a href="https://github.com/Espere-1119-Song/Video-Index/blob/4819d9252ae177f87a134f0ceda74855847afe2a/video_index/evaluate/cli.py">video_index/evaluate/cli.py</a> / <a href="https://github.com/Espere-1119-Song/Video-Index/blob/4819d9252ae177f87a134f0ceda74855847afe2a/video_index/evaluate/dataset.py">video_index/evaluate/dataset.py</a> / <a href="https://github.com/Espere-1119-Song/Video-Index/blob/4819d9252ae177f87a134f0ceda74855847afe2a/video_index/evaluate/local.py">video_index/evaluate/local.py</a></td>
+<td></td>
+</tr>
+<tr><td><a href="https://arxiv.org/abs/2610.15389">VideoEvoHarness</a></td><td><a href="https://github.com/Wei-Xin-Xu/VideoEvoHarness/tree/063f54b8ae27849a56e65e82e707610cf0acf609">Code</a></td><td><a href="https://github.com/Wei-Xin-Xu/VideoEvoHarness/blob/063f54b8ae27849a56e65e82e707610cf0acf609/harness/ask.py">harness/ask.py</a> · <a href="https://github.com/Wei-Xin-Xu/VideoEvoHarness/blob/063f54b8ae27849a56e65e82e707610cf0acf609/harness/common.py">harness/common.py</a> · <a href="https://github.com/Wei-Xin-Xu/VideoEvoHarness/blob/063f54b8ae27849a56e65e82e707610cf0acf609/harness/diagnose.py">harness/diagnose.py</a> · <a href="https://github.com/Wei-Xin-Xu/VideoEvoHarness/blob/063f54b8ae27849a56e65e82e707610cf0acf609/harness/loop.py">harness/loop.py</a> · <a href="https://github.com/Wei-Xin-Xu/VideoEvoHarness/blob/063f54b8ae27849a56e65e82e707610cf0acf609/harness/solve.py">harness/solve.py</a> · <a href="https://github.com/Wei-Xin-Xu/VideoEvoHarness/blob/063f54b8ae27849a56e65e82e707610cf0acf609/harness/verify.py">harness/verify.py</a></td><td>Selected MIT sources cover question generation, verification, solving, diagnosis and the evolution loop. Video-memory and other dependencies require separate preparation.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2611.06685">Sekai</a></td><td><a href="https://github.com/zenastangbi/Sekai">Code</a> · <a href="https://github.com/zenastangbi/Sekai/tree/50c17042e149ac6c13c0cb25b21323f360980a64">50c17042e1</a></td><td><a href="https://github.com/zenastangbi/Sekai/blob/50c17042e149ac6c13c0cb25b21323f360980a64/core/model.py">core/model.py</a></td><td>The pinned Route container registers a Qwen child module and stores its processor, exposing the model/processor interface.</td></tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.15640">MemInStream</a></td>
+<td><a href="https://github.com/HKUST-LongGroup/MemInStream">Code</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.21366">ALIVE</a></td>
+<td><a href="https://github.com/lijinzhao30/ALIVE">Code</a> · <a href="https://github.com/lijinzhao30/ALIVE/tree/c810a240ee9193ec9100d4a1472c8bbadeb1e7bb">c810a240ee</a></td>
+<td><a href="https://github.com/lijinzhao30/ALIVE/blob/c810a240ee9193ec9100d4a1472c8bbadeb1e7bb/start.py">start.py</a> / <a href="https://github.com/lijinzhao30/ALIVE/blob/c810a240ee9193ec9100d4a1472c8bbadeb1e7bb/scripts/download_models.py">scripts/download_models.py</a> / <a href="https://github.com/lijinzhao30/ALIVE/blob/c810a240ee9193ec9100d4a1472c8bbadeb1e7bb/scripts/setup.py">scripts/setup.py</a> / <a href="https://github.com/lijinzhao30/ALIVE/blob/c810a240ee9193ec9100d4a1472c8bbadeb1e7bb/webinfer/adapter_model.py">webinfer/adapter_model.py</a></td>
+<td></td>
+</tr>
+<tr><td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yan_Symphony_A_Cognitively-Inspired_Multi-Agent_System_for_Long-Video_Understanding_CVPR_2026_paper.pdf">Symphony</a></td><td><a href="https://github.com/Haiyang0226/Symphony">Code</a> · <a href="https://github.com/Haiyang0226/Symphony/tree/f0427558d4673b97980e14aa041f9ec4f47374f7">f0427558d4</a></td><td><a href="https://github.com/Haiyang0226/Symphony/blob/f0427558d4673b97980e14aa041f9ec4f47374f7/video_understanding.py">video_understanding.py</a> / <a href="https://github.com/Haiyang0226/Symphony/blob/f0427558d4673b97980e14aa041f9ec4f47374f7/agents/A_PerceptionAgent.py">agents/A_PerceptionAgent.py</a> / <a href="https://github.com/Haiyang0226/Symphony/blob/f0427558d4673b97980e14aa041f9ec4f47374f7/agents/A_ReflectionAgent.py">agents/A_ReflectionAgent.py</a> / <a href="https://github.com/Haiyang0226/Symphony/blob/f0427558d4673b97980e14aa041f9ec4f47374f7/agents/core_agent.py">agents/core_agent.py</a></td><td>The pinned revision includes video orchestration, perception and reflection entry points. Root license is MIT; external model/API and data terms remain separate. core_agent.py selects dataset-specific prompts, combining the question, history and video duration before calling an external model. Dataset prompt modules and API dependencies remain separate.</td></tr></tbody>
+</table>
+</main></body></html>

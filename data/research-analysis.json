@@ -1,0 +1,119 @@
+[
+  {
+    "title": "Treat answering authority as an experimental intervention",
+    "content": "VideoSEAL isolates inspector inputs from planner history. Video-o3 masks stage attention on 10% of tool-SFT data. FFR's default teacher uses training answers to repair missing evidence. Fix acquisition and total budgets, perturb planner explanations, and assess temporal hits plus original-frame semantic support.",
+    "paper_ids": [
+      "pmlr-v306-qiu26v",
+      "pmlr-v306-zeng26y",
+      "pmlr-v306-huang26aq"
+    ]
+  },
+  {
+    "title": "Include preparation when measuring online latency",
+    "content": "NKR writes video descriptions and QA into per-video LoRA parameters, requiring hours of preparation per video hour. AsyncMemFlow reads completed memory from an independent background describer. DSCache constructs instant caches at query time. Report per-video preparation, background throughput/lag, per-query latency and total GPU time across query counts.",
+    "paper_ids": [
+      "pmlr-v306-guan26c",
+      "2611.38004",
+      "pmlr-v306-pang26a"
+    ]
+  },
+  {
+    "title": "Align delay origins and question cohorts",
+    "content": "ProtoKV shifts original question time. EOV-Bench starts after evidence availability and observation-window completion, running each delay independently and filtering duration-eligible questions at 16/32 minutes. video-SALMONN-S uses delayed replay of observed demonstrations. Match evidence endpoints, cohorts, prior question exposure and rereading permissions.",
+    "paper_ids": [
+      "pmlr-v306-minh26a",
+      "2611.38004",
+      "pmlr-v306-sun26s"
+    ]
+  },
+  {
+    "title": "Distinguish changes to records, skills and parameters",
+    "content": "LINGUA updates script Beta reliability from textual postconditions and duration proxies. EvoMem accepts textual skills through asymmetric repair/damage gains on validation, while BiFocal alternates role-LoRA updates and retains source versions across questions. Separate feedback access, overfitting risks and costs for each update target.",
+    "paper_ids": [
+      "pmlr-v306-forouzandeh26a",
+      "2611.25889",
+      "2611.39242"
+    ]
+  },
+  {
+    "title": "Attach professional evidence checks to their sample denominators",
+    "content": "RVAS evaluates planning/segmentation on recorded trajectories. Holi-Spatial manually evaluates 10 scenes per source, while MedScope checks 1500 generated examples. These assess offline action agreement, annotation geometry and answer support within their respective samples and tasks.",
+    "paper_ids": [
+      "pmlr-v306-hu26q",
+      "pmlr-v306-gao26o",
+      "pmlr-v306-li26jj"
+    ]
+  },
+  {
+    "title": "Measure the effect behind information-gain proxies",
+    "content": "Anom-π rewards new action-location pairs and hypothesis revisions. Video-BCI rewards prior-answer disagreement and correct minority opinions. SCOPE uses planner importance to assign frames. Under matched calls, test whether newly acquired evidence changes and supports correct answers, separating exploration, answer integration and allocation effects.",
+    "paper_ids": [
+      "pmlr-v306-mo26b",
+      "pmlr-v306-xi26a",
+      "pmlr-v306-zou26a"
+    ]
+  },
+  {
+    "title": "Count candidate computation before final-frame selection",
+    "content": "FrameOracle includes DINOv2 candidate encoding and selection in its cost table. VideoBrain's mean VLM frames exclude 128/256 semantic candidates. TAM changes frames and grids, while SCOPE adds transmission and edge matching. Count decoding, candidate encoding, VLM attention, output, network and preparation together.",
+    "paper_ids": [
+      "pmlr-v306-li26ci",
+      "pmlr-v306-zou26h",
+      "pmlr-v306-yin26e",
+      "pmlr-v306-zou26a"
+    ]
+  },
+  {
+    "title": "Match objectives to trajectory provenance",
+    "content": "TaRO first fits external-caption reasoning with positive-advantage-weighted BC, then switches to autonomous GRPO. FFR resamples after evidence repair. Offline trace fitting, current-policy sampling and context repair operate on different distributions, so preserve source trajectories and state conditions when comparing training objectives.",
+    "paper_ids": [
+      "pmlr-v306-zheng26ad",
+      "pmlr-v306-huang26aq"
+    ]
+  },
+  {
+    "title": "Separate state, identity and coordinate consistency",
+    "content": "CAST tests procedural continuation with 1 positive and 9 negatives. DirectMe maintains egocentric relations after movement, while 3DPoV learns dense cross-view correspondences from tracks. Report their respective state, geometric-memory and representation metrics, including access to true history, point clouds/poses and original frames.",
+    "paper_ids": [
+      "pmlr-v306-liu26ci",
+      "pmlr-v306-wang26je",
+      "pmlr-v306-simion26a"
+    ]
+  },
+  {
+    "title": "Evaluate textual support and video facts at separate levels",
+    "content": "CG-CoE matches events extracted from predicted/reference text. MetaphorVU scores explanations against references, while AD-MIR distinguishes concrete anchors and abstract intent. Jointly test expression robustness, sensitivity to factual reversals and original-frame support alongside textual traceability and judge-human agreement.",
+    "paper_ids": [
+      "pmlr-v306-leng26a",
+      "pmlr-v306-li26f",
+      "pmlr-v306-xu26n"
+    ]
+  },
+  {
+    "title": "Separate answer-time budgets from historical memory",
+    "content": "FlexMem distinguishes context/local KV and decoding budgets; its fitted fast MemIndex loses accuracy on LVBench. Scene-RAG stores audiovisual retrieval features, and VideoITG encodes up to 512 candidates before selecting 32 frames. Match query access, rereading and history length while accounting for banks and preparation.",
+    "paper_ids": [
+      "cvpr2026-flexmem",
+      "cvpr2026-scenebench",
+      "cvpr2026-videoitg"
+    ]
+  },
+  {
+    "title": "Make multiview matching rules explicit",
+    "content": "RetailAction combines intervals and interaction points but takes the minimum of two view distances, accepting one accurate view. Report min-view and both-view outcomes, spatial/temporal AP, person/store splits, minority actions and actual timestamps under nonuniform sampling to locate view-consistency effects.",
+    "paper_ids": [
+      "iccvw2025-retailaction",
+      "pmlr-v306-liu26ci",
+      "pmlr-v306-wang26je"
+    ]
+  },
+  {
+    "title": "Keep model verification and original-video support separate",
+    "content": "VideoHV-Agent assigns VERIFIED through prompted roles. MovieRecapsQA's reference-free evaluation still uses recap facts/dialogue, and MetaphorVU uses reference explanations. Check original frames under matched questions and observation budgets; the human 118-question cohort and machine 8231-question corpus retain separate coverage.",
+    "paper_ids": [
+      "cvpr2026-videohv-agent",
+      "cvpr2026-movierecapsqa",
+      "pmlr-v306-li26f"
+    ]
+  }
+]

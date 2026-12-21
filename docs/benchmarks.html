@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Data and evaluation protocols for video understanding</title><link href="../style.css" rel="stylesheet"/><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main><h1 id="data-and-evaluation-protocols-for-video-understanding">Data and evaluation protocols for video understanding</h1>
+<p><a href="../README.html">Paper catalogue</a> · <a href="method-comparison.html">Method comparison</a> · <a href="paper-notes.html">Paper analyses</a></p>
+<p>Each row describes a paper-specific protocol group. Repeated benchmark names can therefore use different subsets, models, modalities and budgets. Read counts in their stated units, including videos, questions, participants and annotations. Compare results under matched access to subtitles, audio, history and evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark and method</th>
+<th>Protocol and sample units</th>
+<th>Metrics</th>
+<th>Version and relevant sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VideoMMMU / Video-MME / MVBench · <a href="https://arxiv.org/abs/2601.05175">VideoAuto-R1</a></td>
+<td>Greedy decoding uses τ=0.97, tuned on a small held-out validation subset. Exit when mean log probability is at least logτ. Responses are capped at 4,096 tokens. Qwen2.5-VL uses up to 16K video tokens with frame caps of 64/128/256; Qwen3-VL uses up to 128K with 64/256/2048. The paper reports the highest performance across these settings.</td>
+<td>Accuracy, reasoning-trigger frequency and response length</td>
+<td><a href="https://arxiv.org/html/2601.05175v2">v2: §4.1–4.3, §5.1/5.3 Table 7</a></td>
+</tr>
+<tr>
+<td>LoomBench · <a href="https://arxiv.org/abs/2601.07290">VideoLoom</a></td>
+<td>130 videos and over 1400 question-answer pairs; joint questions are scored separately on predicted and ground-truth intervals.</td>
+<td>Temporal localization, spatial J&amp;F and bidirectional foreground J&amp;F</td>
+<td><a href="https://arxiv.org/html/2601.07290v1">v1: §3.2–3.3, §4, Appendix D.1 Eq. (3)/Tables 11–12</a></td>
+</tr>
+<tr>
+<td>NExT-QA · <a href="https://arxiv.org/abs/2403.11481">VideoAgent</a></td>
+<td>The 600-question evaluation uses 200 questions per type; the 150-question ablation uses 50 questions per type. EgoSchema reports 60.2% on the full 5,031 questions and 62.8% on the official 500-question subset. Inference appends tool results to history until stopping or reaching the step limit.</td>
+<td>Per-type and mean accuracy</td>
+<td><a href="https://arxiv.org/html/2403.11481v2">v2: §2.2–2.4, §3.4 Tables 5–6</a></td>
+</tr>
+<tr>
+<td>Video-MME / Charades-STA · <a href="https://arxiv.org/abs/2503.13444">VideoMind</a></td>
+<td>The role-integration comparison uses VideoMind-2B; localization and answering are reported separately.</td>
+<td>Accuracy, mIoU, R@IoU and peak memory</td>
+<td><a href="https://arxiv.org/html/2503.13444v3">v3: §3.1–3.5, §4.2–4.3 Tables 7–8</a></td>
+</tr>
+<tr>
+<td>M3-Bench-robot / web · <a href="https://arxiv.org/abs/2508.09736">M3-Agent</a></td>
+<td>Version v4 uses 100 robot videos and 920 web videos, with automatic evaluation of open answers.</td>
+<td>Open-question accuracy reported separately by subset</td>
+<td><a href="https://arxiv.org/html/2508.09736v4">v4: §3–5 Tables 3–4, 6–7; Appendix 13</a></td>
+</tr>
+<tr>
+<td>VideoDR · <a href="https://arxiv.org/abs/2601.06943">VideoDR</a></td>
+<td>Version v2 contains 500 questions selected for joint video-and-web dependence; earlier 100-question results remain separate. Appendix B uses five blind human judgments per question. The score is the fraction correct per question, averaged over 500 questions, yielding 0.4022. It is not majority-vote accuracy.</td>
+<td>LLM-judged accuracy, total tokens, elapsed time and error types Table 7 tokens per correct sample divide total tokens by the number correct, equivalent to mean tokens per question divided by accuracy as a fraction. Qwen3.5 Workflow and Agentic are about 481,379 and 870,483 respectively.</td>
+<td><a href="https://arxiv.org/html/2601.06943v2">v2: §3.3–4.3, Appendix B–C Tables 1, 6–7</a></td>
+</tr>
+<tr>
+<td>VSI-Bench / VideoMMMU / Video-MME · <a href="https://arxiv.org/abs/2503.21776">Video-R1</a></td>
+<td>MMVU uses multiple-choice questions only. Main comparisons use 16–64 frames, ablations fix 16, and Video-MME uses video without subtitles.</td>
+<td>Accuracy by benchmark, frame-budget ablations and reward ablations</td>
+<td><a href="https://arxiv.org/html/2503.21776v4">v4: §3.2–3.3, §4.1–4.3 Table 2</a></td>
+</tr>
+<tr>
+<td>Video-MME / MLVU / LongVideoBench · <a href="https://arxiv.org/abs/2411.13093">Video-RAG</a></td>
+<td>Video-MME separates video without subtitles, subtitles and augmentation; retain each model's frame budget.</td>
+<td>Accuracy, frame budgets and auxiliary-text component ablations</td>
+<td><a href="https://arxiv.org/html/2411.13093v4">v4: §3.2–3.5, §4.2–4.4</a></td>
+</tr>
+<tr>
+<td>WikiHowQA / HowTo100M synthetic QA · <a href="https://arxiv.org/abs/2501.05874">VideoRAG</a></td>
+<td>Uses 4 retrieval frames and 32 generation frames, retrieving 1 video by default. Retrieval and generation use different scorers. For videos shorter than 32 seconds, generation uses all available frames at 1 fps. Retrieval uses InternVideo2 and Whisper supplies auxiliary text where subtitles are absent. Retrieval and generation score separately.</td>
+<td>ROUGE-L, BLEU-4, BERTScore and G-Eval</td>
+<td><a href="https://arxiv.org/html/2501.05874v3">v3: §2.2–2.4, §3 Table 1, Appendix A.1/A.3</a></td>
+</tr>
+<tr>
+<td>VideoOdyssey-V / AV · <a href="https://arxiv.org/abs/2605.22907">VideoOdyssey</a></td>
+<td>The visual/audiovisual subsets contain 1618/1062 multiple-choice questions. Closed visual models use 128 frames; open models use their maximum configurations. Audiovisual settings generally use 64 frames. V and AV share 100 videos, with 1,618 questions across 14 tasks and 1,062 across 18 tasks respectively. Eighty-nine videos have subtitles; 11 without distinct speech do not. CCL is the continuous evidence span sufficient for a human to answer uniquely, distinct from video duration. Mean CCL is 16.0/12.8 minutes for V/AV, with bins [0,.5), [.5,3), [3,15), [15,60), [60,∞) minutes. Independent re-annotation agrees on 1,583/1,618 and 1,040/1,062 bins; mean window IoU is .932/.922.</td>
+<td>Task-specific accuracy, continuous-evidence-duration groups and reannotation agreement</td>
+<td><a href="https://arxiv.org/html/2605.22907v2">v2: §3.2–3.3, §4.1–4.3, Appendix E.1</a></td>
+</tr>
+<tr>
+<td>Video-Index · <a href="https://arxiv.org/abs/2610.00960">Video-Index</a></td>
+<td>Audits 115 English-language multiple-choice benchmarks without audio, sampling up to 300 questions per benchmark in subtask proportions. Gemini 3.5 Flash at 32 frames supplies reference accuracy s*, using 128 frames for long videos near chance. With chance c and ε_l the strongest tested attacker accuracy minus c at level l, the first level satisfying ε_l≥s*−c−0.05 is the break. The final 840 questions form four groups of 210 from 76 sources. Figure 2 starts with 505,518 items, then 381,614 multiple-choice items and 63,630 unique across benchmarks.</td>
+<td>Accuracy, gains over Blind, attack exploitability and temporal perturbations</td>
+<td><a href="https://arxiv.org/html/2610.00960v1">v1: §2–3.1, §5.1–5.3 Table 1</a></td>
+</tr>
+<tr>
+<td>StoryVideoQA / StoryVideoQA-G · <a href="https://arxiv.org/abs/2606.06338">StoryVideoQA</a></td>
+<td>The complete set contains over 363K QA pairs; the gold subset contains 6927. Agent comparisons match captions, embeddings and the LLM.</td>
+<td>Accuracy across 14 categories, character-recognition ablations and reasoning-architecture ablations</td>
+<td><a href="https://arxiv.org/html/2606.06338v1">v1: §4.1, §5.1–5.2, §6.1–6.2.2 Tables 9–10</a></td>
+</tr>
+<tr>
+<td>EgoLifeQA / Ego-R1 Bench · <a href="https://aclanthology.org/2026.findings-emnlp.915/">AEMAgent</a></td>
+<td>Uses 500/2905 multiple-choice questions, compares responders separately, defaults to top-K=5, and reports weighted accuracy across 5 repetitions.</td>
+<td>Mean@5, retrieval time, memory tokens and retrieval-depth ablations</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.915.pdf">official PDF: §3.2–3.6, §4.3–4.4 Tables 2–4</a></td>
+</tr>
+<tr>
+<td>StreamingBench / OVO-Bench · <a href="https://aclanthology.org/2026.findings-emnlp.2216/">D-HSM</a></td>
+<td>Defaults to 20 historical chunks, 4 recent frames and maximum K=12. Current-state keywords can bypass historical retrieval.</td>
+<td>Real-time perception, retrospective and prospective-response scores, with dynamic-retrieval ablations</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.2216.pdf">official PDF: §3.2–3.3, §4.1/4.3 Tables 4–6</a></td>
+</tr>
+<tr>
+<td>Video-MME / MLVU / LVBench / EgoSchema · <a href="https://proceedings.mlr.press/v306/xie26e.html">Video-MTR</a></td>
+<td>The 32-frame setting starts with 16 frames and retrieves at most 8 per action from 128 candidates. Report 64/80-frame settings separately.</td>
+<td>Accuracy without subtitles, turn counts, retrieved frames and inference latency</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/xie26e/xie26e.pdf">official PDF: §3.1–3.3, §4.4 Table 4, Appendix A.2–A.4</a></td>
+</tr>
+<tr>
+<td>OVO-Bench / StreamingBench / OVBench · <a href="https://aclanthology.org/2026.findings-emnlp.65/">StreamAgent</a></td>
+<td>Uses 224×224 inputs at 1 fps on an A800-80 GB with FP16, triggering responses after sufficient evidence arrives.</td>
+<td>Real-time perception, retrospective reasoning, proactive responses, cache use and latency</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.65.pdf">official PDF: §3.1–3.2, §4.1–4.3 Table 1/Fig.5</a></td>
+</tr>
+<tr>
+<td>M3-Bench-robot / web / Video-MME-Long · <a href="https://aclanthology.org/2026.findings-acl.647/">StreamMeCo</a></td>
+<td>Average three runs per experiment on two NVIDIA A100 GPUs with80GB each. M3-Bench-robot/web reuse M3-Agent memory graphs. Video-MME-Long replaces Gemini-1.5-Pro with Gemini-2.5-Pro while retaining the other M3-Agent settings. Interpret Table2 compression-component ablations separately from TMR and retain the source’s30% compression convention.</td>
+<td>Accuracy, textual-node compression ratio and retrieval latency</td>
+<td><a href="https://aclanthology.org/2026.findings-acl.647.pdf">official PDF: §4.2–4.3, §5.1/5.3 Table 2</a></td>
+</tr>
+<tr>
+<td>Video-MME / LongTimeScope / LVBench · <a href="https://aclanthology.org/2026.findings-emnlp.100/">VideoMem</a></td>
+<td>Train on four segments with32 frames each; evaluate four segments with64 total frames. G=8, global batch16, α=1.0, β=.005 and Lmax1024. Hardware is16 PPU-ZW810E devices with96GB each. The main text reports4800 PPU hours and separately lists3200 A100 GPU hours; retain each device and accounting unit.</td>
+<td>Accuracy, reward density, convergence steps and intermediate-answer scores</td>
+<td><a href="https://aclanthology.org/2026.findings-emnlp.100.pdf">official PDF: §3.2–3.3, §4.1/4.4–4.5 Tables 2–4</a></td>
+</tr>
+<tr>
+<td>EgoLifeQA / Video-MME-Long · <a href="https://aclanthology.org/2026.acl-long.2161/">EGAgent</a></td>
+<td>Constructs candidates at 1 fps and retrieves 50 frames, combining graphs, frames and transcripts. Asterisks distinguish estimated token counts from measured counts.</td>
+<td>Multiple-choice accuracy, question-type scores and mean tokens</td>
+<td><a href="https://aclanthology.org/2026.acl-long.2161.pdf">official PDF: §3.1–3.3, §4 Tables 1–3</a></td>
+</tr>
+<tr>
+<td>EgoMemory / EgoCVR / EgoLifeQA · <a href="https://aclanthology.org/2026.findings-acl.362/">EgoMemory</a></td>
+<td>Uses 245 videos, 45 participants and 165795 object annotations, with cross-user memory substitutions and scene distinctions.</td>
+<td>mR@1/2/3, Global/Local recall and QA accuracy reported separately</td>
+<td><a href="https://aclanthology.org/2026.findings-acl.362.pdf">official PDF: §3.2.1–3.2.2, §4.1–4.2 Tables 1, 3–4</a></td>
+</tr>
+<tr>
+<td>Video-MME / MLVU / LongVideoBench · <a href="https://aclanthology.org/2026.emnlp-main.553/">MemoryCard</a></td>
+<td>Uses Qwen3-ASR transcripts, Qwen3-VL-8B self-reading and lmms-eval, jointly controlling resolution and card counts.</td>
+<td>Accuracy, visual tokens, offline construction and online answering costs</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.553.pdf">official PDF: §3.2, §4, §5.2 Table 2; Appendix A.5–A.6</a></td>
+</tr>
+<tr>
+<td>VideoDR(v1) / VideoSearch-QA / MMSearch · <a href="https://aclanthology.org/2026.emnlp-main.1373/">VideoSearcher</a></td>
+<td>Uses the 2026-01-14 VideoDR version with 100 questions and 278 VSQA questions; training uses 16 H20 units and 4 rollouts.</td>
+<td>QA accuracy, tool ablations and search-oriented task performance</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.1373.pdf">official PDF: §3.3, §4.1/4.3 Tables 3–4; Appendix B</a></td>
+</tr>
+<tr>
+<td>Video-MME-long / LVBench / VideoMMMU · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Li_LensWalk_Agentic_Video_Understanding_by_Planning_How_You_See_in_CVPR_2026_paper.html">LensWalk</a></td>
+<td>Controls scan intervals, FPS and frame counts; ablates cross-segment verification and temporal/entity memory.</td>
+<td>Accuracy, total tokens and peak per-turn context</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Li_LensWalk_Agentic_Video_Understanding_by_Planning_How_You_See_in_CVPR_2026_paper.pdf">official PDF: §3.1–3.4, §4 Tables 3–4</a></td>
+</tr>
+<tr>
+<td>LSDBench / MLVU / Video-MME / LVBench · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_EVA_Efficient_Reinforcement_Learning_for_End-to-End_Video_Agent_CVPR_2026_paper.pdf">EVA</a></td>
+<td>KTO uses correct/incorrect trajectories; GRPO uses ROUGE for open answers and correctness rewards for multiple-choice answers, on 32 H100 units.</td>
+<td>Accuracy, visual tokens, actual frames and equivalent frames reported separately</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_EVA_Efficient_Reinforcement_Learning_for_End-to-End_Video_Agent_CVPR_2026_paper.pdf">official PDF: §3.1–3.3, §4.1–4.3 Tables 1–2</a></td>
+</tr>
+<tr>
+<td>LongVideoBench / MLVU / LVBench / Video-MME · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_SVAgent_Storyline-guided_Long_Video_Understanding_via_Cross-Modal_Multi-Agent_Collaboration_CVPR_2026_paper.html">SVAgent</a></td>
+<td>Defaults to τ=0.3 and T=3, varying frame budgets and iterations; statistics across 10 seeds are reported separately. Section 3.2 defines the overlap ratio as |Yq∩Ye|/k, while Algorithm 1 line 15 uses |Yq|+|Ye| as denominator. The threshold scales differ; implementation needs checking.</td>
+<td>Accuracy, latency and sensitivity to parameters/frame budgets</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_SVAgent_Storyline-guided_Long_Video_Understanding_via_Cross-Modal_Multi-Agent_Collaboration_CVPR_2026_paper.pdf">official PDF: §3.1–3.3, §4.2–4.4 Fig.3/Tables 2–3</a></td>
+</tr>
+<tr>
+<td>LongVideoBench / Video-MME / Video-Holmes / Charades · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_VideoChat-M1_Collaborative_Policy_Planning_for_Video_Understanding_via_Multi-Agent_Reinforcement_CVPR_2026_paper.pdf">VideoChat-M1</a></td>
+<td>Uses 8 A100 units, 1 SFT epoch and 200 MARL steps with 4 rollouts; results distinguish team compositions.</td>
+<td>Accuracy, grounding mIoU, team-size ablations and communication ablations</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_VideoChat-M1_Collaborative_Policy_Planning_for_Video_Understanding_via_Multi-Agent_Reinforcement_CVPR_2026_paper.pdf">official PDF: §3.1–3.2, §4.2 Tables 3, 6–9</a></td>
+</tr>
+<tr>
+<td>EgoSchema / NExT-QA / MLVU / Video-MME · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Xu_A_Multi-Agent_Perception-Action_Alliance_for_Efficient_Long_Video_Reasoning_CVPR_2026_paper.pdf">A4VL</a></td>
+<td>Selects 3 models by default and runs at most 3 rounds. Teams vary by task; subtitle conditions are reported separately.</td>
+<td>Accuracy, consensus/pruning ablations and latency per question</td>
+<td><a href="https://arxiv.org/pdf/2603.14052v3">arXiv2603.14052v3: arXiv v3 §2.1–2.3, §3.3 Tables 5–7</a></td>
+</tr>
+<tr>
+<td>LVBench / LongVideoBench / Video-MME-long / MLVU · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yan_Symphony_A_Cognitively-Inspired_Multi-Agent_System_for_Long-Video_Understanding_CVPR_2026_paper.html">Symphony</a></td>
+<td>Observation uses at most 40 frames at 720p; localization uses 30 frames for 60 s segments. Planning allows 15 tool calls and reflection at most 3.</td>
+<td>Accuracy, role/localization ablations and total costs including database construction</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yan_Symphony_A_Cognitively-Inspired_Multi-Agent_System_for_Long-Video_Understanding_CVPR_2026_paper.pdf">official PDF: §3.1–3.3, §4.2/4.4 Tables 4–7</a></td>
+</tr>
+<tr>
+<td>7 benchmarks including LongVideoBench-long / LVBench / EgoLifeQA · <a href="https://arxiv.org/abs/2611.27381">VMSA</a></td>
+<td>Defaults to Qwen3.6-27B with at most 10 turns. Skills are induced on different source benchmarks and evaluated on target benchmarks, retrieving relevant top-K skills.</td>
+<td>Multiple-choice accuracy, question-averaged maximum cross-turn tIoG/tIoU, and number of skills or experience entries</td>
+<td><a href="https://arxiv.org/pdf/2611.27381v2">2611.27381v2: §3.1–3.4, §5.2–5.3 Tables 5–6</a></td>
+</tr>
+<tr>
+<td>Video-MME-long / LongVideoBench-long / LVBench / MINERVA · <a href="https://arxiv.org/abs/2609.12818">VideoXAgent</a></td>
+<td>Explores a supplied complete file on demand, with a default budget limit of 125. Loop sensitivity uses a separate 217-question stress subset. L=125 counts model steps, tool-call messages and tool executions. Warnings fire once at 65%/80%/90%; tools are disabled for the final answer when another round no longer fits. Table 5 counts unanswered cases as incorrect on the paired 217-question set.</td>
+<td>Accuracy, confidence intervals, nontermination rate and context tokens</td>
+<td><a href="https://arxiv.org/pdf/2609.12818v1">2609.12818v1: Method and evidence-prompting sections; budget analysis Tables 4–5</a></td>
+</tr>
+<tr>
+<td>9 benchmarks including LVBench / MINERVA / MLVU-test / VideoMMMU · <a href="https://arxiv.org/abs/2609.15606">VideoScout</a></td>
+<td>Video-MME uses video without subtitles and WorldSense without audio. Default chunking/sampling follows training. LVBench averages 257.4 frames and 16.6 turns.</td>
+<td>Accuracy, observed frames, turns and correctness-gated answer-timing IoU</td>
+<td><a href="https://arxiv.org/pdf/2609.15606v1">2609.15606v1: §III-A–C, §IV-A/C Tables V–VII; Eq. (8–9)</a></td>
+</tr>
+<tr>
+<td>MemInStream · <a href="https://arxiv.org/abs/2611.15640">MemInStream</a></td>
+<td>Contains 3799 questions across 4 groups and 17 tasks, with 4 fps automatic validation. Both models must answer evidence-only inputs correctly and text-only/post-EI inputs incorrectly; contextual questions also replace dialogue.</td>
+<td>Strict answer-set exact match, task macro-averages, recent-window evidence overlap and historical-distance strata</td>
+<td><a href="https://arxiv.org/pdf/2611.15640v1">2611.15640v1: §4.3–4.4, §5.1–5.4 Table 2/Fig.4</a></td>
+</tr>
+<tr>
+<td>SumMe / TVSum · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Guo_Agentic_Video_Summarization_via_Self-Reflecting_Multimodal_Understanding_CVPR_2026_paper.html">AgenticVS</a></td>
+<td>Uses 25/50 videos, eight-frame VideoMAEv2 windows, a CSTA summarizer and CLIP-ViT-B/32 calibration, emphasizing rank correlations.</td>
+<td>Kendall τ and Spearman ρ, with conclusions tied to rank correlation rather than F1</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_Agentic_Video_Summarization_via_Self-Reflecting_Multimodal_Understanding_CVPR_2026_paper.pdf">official PDF: §3.2–3.5, §4.1–4.3 Tables 1–4</a></td>
+</tr>
+<tr>
+<td>Ego2Web · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yu_Ego2Web_A_Web_Agent_Benchmark_Grounded_in_Egocentric_Videos_CVPR_2026_paper.html">Ego2Web</a></td>
+<td>Uses 500 tasks on real websites, separating human judgments and three model evaluators. Captions occur every 5 seconds; input-controlled ablations fix Browser-Use.</td>
+<td>Web-task success rate SR, agreement with human scoring AR, and domain/error-type breakdowns</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yu_Ego2Web_A_Web_Agent_Benchmark_Grounded_in_Egocentric_Videos_CVPR_2026_paper.pdf">official PDF: §3.1–3.2, §4, §5.1–5.3 Tables 2–4</a></td>
+</tr>
+<tr>
+<td>8 benchmarks including MLVU / WildVideo / Video-MME · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Yang_Graph-to-Frame_RAG_Visual-Space_Knowledge_Fusion_for_Training-Free_and_Auditable_Video_CVPR_2026_paper.html">Graph-to-Frame</a></td>
+<td>Uses video without subtitles on Video-MME and single-turn WildVideo. Qwen2.5-VL-7B ablations fix retrieved subgraphs and vary rendering position, style and routing separately.</td>
+<td>QA accuracy, separate model scoring for MMBench-Video, and cross-modal presentation/routing ablations</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Graph-to-Frame_RAG_Visual-Space_Knowledge_Fusion_for_Training-Free_and_Auditable_Video_CVPR_2026_paper.pdf">official PDF: §3.2–3.4, §4.1/4.3 Table 3</a></td>
+</tr>
+<tr>
+<td>Classification of benchmarks and protocols surveyed in the paper · <a href="https://arxiv.org/abs/2609.31713">Agentic Video Understanding Survey</a></td>
+<td>Core scope requires video as primary evidence, intermediate state and at least one adaptive action. Distinguish complete offline video from streaming prefixes.</td>
+<td>Evaluation taxonomy covering correctness, evidence, timing, budgets and actions</td>
+<td><a href="https://arxiv.org/pdf/2609.31713v2">2609.31713v2: §II–IV, §VI–VII; v2 Fig.2</a></td>
+</tr>
+<tr>
+<td>EgoLifeQA / Ego-R1 / HippoVlog / LVBench / Video-MME-long · <a href="https://arxiv.org/abs/2512.02425">WorldMM</a></td>
+<td>Multiple-choice evaluation. EgoLife episodic scales are 30 seconds, 3 minutes, 10 minutes and 1 hour. Memory-composition ablations use GPT; module-policy ablations use 8B.</td>
+<td>Accuracy and memory-retrieval temporal IoU, with query latency and offline construction costs reported separately</td>
+<td><a href="https://arxiv.org/pdf/2512.02425v2">2512.02425v2: arXiv v2 §3.1–3.3, §4.1/4.3/4.7 Tables 2, 4</a></td>
+</tr>
+<tr>
+<td>Video-MME / VideoMMMU / LVBench / VideoSIAH-Eval · <a href="https://arxiv.org/abs/2511.20785">LongVT</a></td>
+<td>The CVPR SIAH version contains 652 questions. Separate sparse 64-frame and dense 512/768-frame settings. Video-MME includes subtitles; count local-tool sampling separately.</td>
+<td>QA accuracy and component averages; Charades-STA R@IoU and mIoU reported separately</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_LongVT_Incentivizing_Thinking_with_Long_Videos_via_Native_Tool_Calling_CVPR_2026_paper.pdf">CVPR official PDF: CVPR official PDF §3.2–3.3, §4.1–4.3, §5.1/5.3 Tables 1–3</a></td>
+</tr>
+<tr>
+<td>MLVU-test / LVBench / MH-NIAH · <a href="https://doi.org/10.1145/3770855.3817705">VideoExplorer</a></td>
+<td>Uses at most 20 planning turns, LanguageBind top-10 and default 10-second candidates. Inputs are visual-only, and each VLM invocation uses ≤32 frames.</td>
+<td>QA accuracy, LVBench IoU@0.5 and visual tokens; tool invocations and offline indexing costs counted separately</td>
+<td><a href="https://playbigdata.ruc.edu.cn/dou/publication/2026_kdd_videoexpolorer.pdf">author-hosted KDD official PDF: KDD official PDF §3.3–3.5, §4.1/4.3 Tables 2–5; Appendix B</a></td>
+</tr>
+<tr>
+<td>VCR-Bench / MINERVA / Video-Holmes / VideoMathQA / CG-AV-Counting · <a href="https://arxiv.org/abs/2509.23652">ReWatch-R1</a></td>
+<td>Reports 192/384-frame settings separately. SFT includes 10k captions, 170k QA and 135k CoT examples; † marks same-training-data baselines.</td>
+<td>Accuracy by benchmark and a five-benchmark mean; caption-consistency and answerability of textual observations serve as training rewards</td>
+<td><a href="https://arxiv.org/pdf/2509.23652v2">2509.23652v2: arXiv v2 §2.3, §3.1–3.2, §4.1 Table 1; Eq. (17–21)</a></td>
+</tr>
+<tr>
+<td>StreamingBench / OVO-Bench; separate offline tests on Video-MME and LongVideoBench · <a href="https://arxiv.org/abs/2603.12938">ThinkStream</a></td>
+<td>Defaults to a 20-second visual window and 20 reasoning tokens per second, with 3B ablations. Response-time rewards use tolerance window w and penalize both early and late answers.</td>
+<td>QA accuracy, response timing, per-step latency, decoding throughput and visual/textual KV sizes</td>
+<td><a href="https://arxiv.org/pdf/2603.12938v1">2603.12938v1: §3.2, §4.1–4.3, §6.2–6.3 Tables 4–6; Eq. (3/7)</a></td>
+</tr>
+<tr>
+<td>Video-MME / LongVideoBench / LVBench / MLVU / MMVU / Charades-STA · <a href="https://arxiv.org/abs/2605.20342">ParaVT</a></td>
+<td>Uses a common 64-frame preview and at most 16 frames per crop. Video-MME subtitle/no-subtitle splits are separate; Charades training overlap and incompatible tool outputs are tracked separately.</td>
+<td>QA accuracy, grounding mIoU, actual calls/tokens, format-training reward and inference concurrency</td>
+<td><a href="https://arxiv.org/pdf/2605.20342v3">2605.20342v3: v3 §3.1–3.2, §4.1/4.3 Tables 2–4; Appendix C/D</a></td>
+</tr>
+<tr>
+<td>LVBench / LongVideoBench / Video-MME / VSI-Bench / EgoSchema · <a href="https://arxiv.org/abs/2611.39331">Think Before Watching</a></td>
+<td>Uses four L40S units, controlling grids, skipping and final K separately. A single path takes 35 seconds at EFC 172 and 48.9%; sparse uniform sampling takes 5 seconds at 33.5%.</td>
+<td>Accuracy, separately defined VSI relative accuracy, EFC and end-to-end latency, with two frame-cost measures distinguished</td>
+<td><a href="https://arxiv.org/pdf/2611.39331v1">2611.39331v1: §4.1–4.2, §5.1/5.3–5.4 Tables 2–7</a></td>
+</tr>
+<tr>
+<td>TRACE: 517 videos and 1240 records, including 833 QA records · <a href="https://arxiv.org/abs/2609.30670">TRACE</a></td>
+<td>Causal real-time delivery at 1 fps. QA TTFT/completion latency starts at question arrival and includes subsequent history reconstruction; proactive tasks use independent target windows.</td>
+<td>QA correctness, invalid outputs and completion; proactive content, delay, false/missed alarms; input-image and output-token workloads</td>
+<td><a href="https://arxiv.org/pdf/2609.30670v1">2609.30670v1: §3.1–3.2, §5.1–5.3, §6.1–6.2 Tables 3–5</a></td>
+</tr>
+<tr>
+<td>LVR / VidChapters-7M / VideoMMMU / Charades-STA and related evaluations · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Thinking_With_Videos_Multimodal_Tool-Augmented_Reinforcement_Learning_for_Long_Video_CVPR_2026_paper.html">VITAL</a></td>
+<td>Uses G=8 and temperature=1.0, separating tool-free/tool training. Data-composition ablations use 73K examples; the full 182K setting has a different scale.</td>
+<td>QA accuracy, temporal mIoU/recall, and separate localization/answer scores for grounded QA</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Thinking_With_Videos_Multimodal_Tool-Augmented_Reinforcement_Learning_for_Long_Video_CVPR_2026_paper.pdf">official PDF: §3.1–3.3, §4.1/4.3 Tables 5–8; Algorithm 1</a></td>
+</tr>
+<tr>
+<td>Video-MME / LongVideoBench / MLVU / LVBench / Charades-STA · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Incentivizing_Versatile_Video_Reasoning_in_MLLMs_via_Data-Efficient_Reinforcement_Learning_CVPR_2026_paper.html">VideoReasoner</a></td>
+<td>Each training/inference invocation samples 64 frames. RL masks QA/TG task-prefix losses, and temporal predictions use relative start/end ratios.</td>
+<td>QA accuracy; Charades mIoU and R1@0.3/0.5/0.7; VideoHallu reported separately</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Incentivizing_Versatile_Video_Reasoning_in_MLLMs_via_Data-Efficient_Reinforcement_Learning_CVPR_2026_paper.pdf">official PDF: §3.2–3.4, §4.1/4.3 Tables 3, 6–7</a></td>
+</tr>
+<tr>
+<td>VSI-Bench / VideoMMMU / MMVU / VCR-Bench / MVBench / TempCompass / Video-MME · <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Jiang_VIDEOP2R_Video_Understanding_from_Perception_to_Reasoning_CVPRF_2026_paper.html">VideoP2R</a></td>
+<td>Normalizes perception/reasoning advantages separately, with lengths 128–320 and 320–512. A unified evaluation-frame budget is unspecified in the main text; equal-frame comparisons require explicit configurations.</td>
+<td>Accuracy and mean across 7 tasks; segmented-reward, advantage-collapse and reasoning/answer-mismatch diagnostics</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Jiang_VIDEOP2R_Video_Understanding_from_Perception_to_Reasoning_CVPRF_2026_paper.pdf">official PDF: §3.1–3.2, §4, §5.2–5.4 Table 2; Eq. (3–7)</a></td>
+</tr>
+<tr>
+<td>8 benchmarks including VSI-Bench / VideoMMMU / MVBench / LVBench · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Reinforce_to_Learn_Elect_to_Reason_A_Dual_Paradigm_for_CVPR_2026_paper.pdf">RLER</a></td>
+<td>Reward ablations fix the inference procedure; inference ablations fix other settings. Removing input diversity also changes K to 1, altering computation.</td>
+<td>Accuracy, mean candidates, citation validity/coverage proxies and redundancy, with causal grounding evaluated separately</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Reinforce_to_Learn_Elect_to_Reason_A_Dual_Paradigm_for_CVPR_2026_paper.pdf">official PDF: §4.1–4.2, §5.3 Tables 2–5; Eq. (7–18)</a></td>
+</tr>
+<tr>
+<td>MLVU / Video-MME / LongVideoBench / LVBench / MVBench · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Select_Less_Reason_More_Prioritizing_Evidence_Purity_for_Video_Reasoning_CVPR_2026_paper.pdf">EARL</a></td>
+<td>Starts with ≤32 frames and allows at most 2 selection actions, each adding ≤16 frames. A correct answer with IoU&lt;0.5 receives 0.5; an incorrect answer receives −1.</td>
+<td>QA accuracy, discrete keyframe-set IoU separately from temporal-interval IoU, action counts and additional-observation budgets</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Select_Less_Reason_More_Prioritizing_Evidence_Purity_for_Video_Reasoning_CVPR_2026_paper.pdf">official PDF: §3–4.2, §5.1/5.3 Tables 2–3; Eq. (5–9)</a></td>
+</tr>
+<tr>
+<td>Video-MME / VideoEspresso / EgoNormia / VCR-Bench / ViTIB · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Q._Act2See_Emergent_Active_Visual_Perception_for_Video_Reasoning_CVPR_2026_paper.pdf">Act2See</a></td>
+<td>Initial input is 1 fps and retrieval 3 fps. The two-turn process inserts at most one frame. EgoNormia requires both behavior and explanation correctness; Video-MME uses video without subtitles.</td>
+<td>Accuracy by benchmark, tool-call frequency/type, with real-frame evidence and generated counterfactual frames distinguished</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Q._Act2See_Emergent_Active_Visual_Perception_for_Video_Reasoning_CVPR_2026_paper.pdf">official PDF: §2/3.1–3.4, §4.5 Tables 6–8; Algorithm 1</a></td>
+</tr>
+<tr>
+<td>5 benchmarks including Video-Holmes / Video-MME / LVBench · <a href="https://arxiv.org/abs/2610.35229">LARVA</a></td>
+<td>Uses 8 latent reasoning/observation tokens and at most 8 acquisitions. Overview supplies 64 frames, Skim/Focus 16. Human evaluation adds one fixed 16-frame observation and retains uncertain cases in denominators.</td>
+<td>Accuracy, H200 latency, acquired frames/turns, fixed-terminal-answerer substitutions and human-rated clue gains</td>
+<td><a href="https://arxiv.org/pdf/2610.35229v2">2610.35229v2: v2 §3.1–3.4, §4.3–4.5 Tables 2–5</a></td>
+</tr>
+<tr>
+<td>LongVideoBench / MMVU-MCQ / Video-Holmes; an independent diagnostic set · <a href="https://arxiv.org/abs/2610.15389">VideoEvoHarness</a></td>
+<td>Candidate comparisons fix validation questions and answers, with Questioner changes in subsequent rounds. Uses video without subtitles and evaluates cross-backbone transfer separately from within-backbone evolution. The question bank randomly splits evolve/heldout questions within each type; external benchmark video separation depends on the configured video IDs (common.py:754–764, data_split.example.json).</td>
+<td>Benchmark accuracy, capability-specific diagnostics and retained update counts, with effectiveness evaluated separately from counts</td>
+<td><a href="https://arxiv.org/pdf/2610.15389v1">2610.15389v1: §3.1–3.3, §4.1/4.3 Tables 3–5</a></td>
+</tr>
+<tr>
+<td>LVBench / LongVideoBench / Video-MME-long / EgoSchema · <a href="https://arxiv.org/abs/2610.06672">VideoTapestry</a></td>
+<td>Uses GPT-5.5. Overview uses ASR while inputs omit pre-supplied subtitles. Each visited level receives one refinement. EgoSchema contains 500 questions; controlled ablations use 200.</td>
+<td>QA accuracy and final memory tokens; compare single-agent call-matched controls separately from memory composition after fixed exploration</td>
+<td><a href="https://arxiv.org/pdf/2610.06672v1">2610.06672v1: §3.1–3.3, §4.2/4.4 Table 3</a></td>
+</tr>
+<tr>
+<td>OVO-Bench / StreamingBench · <a href="https://aclanthology.org/2026.findings-acl.295/">StreamingEval</a></td>
+<td>Causal delivery at1fps; offline models use FIFO and online models retain native updates. Historical budgets count projected visual-cache bytes and their visual-KV bytes. Wall-clock TTFT runs from query arrival to first token; memory is read at t1 after query encoding. Fix query time t0 and the visible-frame cutoff for comparisons. Main tables use MCQ; appendix E2E tests use open generation.</td>
+<td>MaxFPS is the highest input rate sustaining a stable frame queue; TTFT is measured in seconds and historical Mem in GB. StreamingScore weights MaxFPS,accuracy,TTFT and Mem·ln(Params); report weights,units and all four components together.</td>
+<td><a href="https://aclanthology.org/2026.findings-acl.295.pdf">official PDF: §3.2–3.4, §4.1/4.3–4.4; Appendix Table 4</a></td>
+</tr>
+<tr>
+<td>VideoKR-Eval and general video question answering · <a href="https://proceedings.mlr.press/v306/fu26s.html">VideoKR</a></td>
+<td>Models retain native prompts and recommended frame counts; results average three independent trials. Removes 131 overlapping video IDs and 877 near-duplicate segments.</td>
+<td>Separate knowledge/general-task accuracy, with visual necessity and CoT correctness audited independently</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/fu26s/fu26s.pdf">official PDF: §3.4, §5.2; Tables 3–4 and quality review</a></td>
+</tr>
+<tr>
+<td>MLVU / VideoMME / LongVideoBench and related evaluations · <a href="https://proceedings.mlr.press/v306/cao26m.html">VideoTrace-R1</a></td>
+<td>The four checks award 0.1/0.1/0.2/0.3. The main formula uses aggregate group advantages; VideoP2R separately defines token-specific advantages.</td>
+<td>Answer accuracy and trajectory-check pass rates, with actual evidence-support rates evaluated separately</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/cao26m/cao26m.pdf">official PDF: §3.1–3.2, Algorithm 1, §4.1 and Table 3</a></td>
+</tr>
+<tr>
+<td>VGrounding-QA / LongVideoBench / LVBench · <a href="https://proceedings.mlr.press/v306/wang26e.html">Video-in-the-Loop</a></td>
+<td>VGrounding-QA contains 5240 QA pairs and 1612 videos, with video-level splits. Its sources include VideoMME, so evaluation excludes VideoMME.</td>
+<td>QA accuracy and temporal localization, reporting stage-specific visual budgets separately from complete runtime costs</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/wang26e/wang26e.pdf">official PDF: §3–4, Tables 4/7/8/10</a></td>
+</tr>
+<tr>
+<td>SciVideoBench: mean duration 484 seconds; 1000 questions · <a href="https://proceedings.mlr.press/v306/deng26w.html">SciVideoBench</a></td>
+<td>Separates no-video, direct and CoT settings. Qwen2.5-VL uses up to 768 frames, InternVideo 512 and LongVA 128, with model-specific frame budgets.</td>
+<td>Ten-option accuracy by discipline/reasoning type, visual-blind tests and answerability</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/deng26w/deng26w.pdf">official PDF: §3.1–3.3, §4.2 and Table 2</a></td>
+</tr>
+<tr>
+<td>MeViS / Ref-Youtube-VOS / ReVOS / Long-RVOS / Ref-SAV and related evaluations · <a href="https://proceedings.mlr.press/v306/dai26j.html">VideoSEG-O3</a></td>
+<td>Separate main results from ablations without postprocessing. Masks are sampled during rollouts and assigned probabilities during replay; IoU is evaluated as a distinct quantity.</td>
+<td>Region J, contour F and J&amp;F, turns, empty-target keyframe rates and mIoU</td>
+<td><a href="https://arxiv.org/pdf/2606.06819v1">2606.06819v1: §3.1–3.4, §4.1–4.3, Eqs. 2–8 and Tables 4–5</a></td>
+</tr>
+<tr>
+<td>PaSBench-Video: driving, daily activities, medicine and industry · <a href="https://aclanthology.org/2026.emnlp-main.1881/">PaSBench-Video</a></td>
+<td>Uses 3-second windows and 0.3-second strides with current/past inputs only. Default τ=1 second gives eligible window [r, a−τ]. Risk-free thresholds use K=1/5/10 alerts.</td>
+<td>Any-Det / Any-Hit / First-Hit / First-Act and video-level false-alarm rates</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.1881.pdf">official PDF: §3, §4.1, main table and real-subset experiments</a></td>
+</tr>
+<tr>
+<td>StreamMER: 8111 training and 815 test utterances; separate offline MELD/MER2024 · <a href="https://aclanthology.org/2026.emnlp-main.554/">TRACE-Emotion</a></td>
+<td>The slow visual path uses 2 fps. Distinguish fast audio prefixes from the slow path's richer context and evaluate router domain transfer separately.</td>
+<td>Main-table W-F1, ablation accuracy/Macro-F1 and reinterpretation-call proportions reported separately</td>
+<td><a href="https://arxiv.org/pdf/2608.26786v2">2608.26786v2: §3.1–3.4, §4.1/4.4–4.5 and Tables 1–3</a></td>
+</tr>
+<tr>
+<td>RT-OVO / OVO and related streaming-video benchmarks · <a href="https://aclanthology.org/2026.emnlp-main.518/">CoFiE</a></td>
+<td>Total drop ratio is 1−(1−D_NGFF)(1−D_QER). Uses Pro6000-96 GB, FlashAttention2 and lmms-eval, separately counting pre- and post-encoding budgets.</td>
+<td>Accuracy, stage-specific seconds, frame-drop rates and visual-token-drop rates</td>
+<td><a href="https://aclanthology.org/2026.emnlp-main.518.pdf">official PDF: §3, §4 and Tables 3/4/6; AppendixA</a></td>
+</tr>
+<tr>
+<td>VideoMME without subtitles / OVO / EgoSchema dev and related evaluations · <a href="https://aclanthology.org/2026.acl-long.381/">HERMES</a></td>
+<td>FP16 greedy decoding; accuracy uses H200 and latency A800. Deep/middle/shallow ratios are 30/60/10; test layer allocations under fixed total cache separately.</td>
+<td>Video-QA accuracy, layerwise KV budgets and positional-update costs</td>
+<td><a href="https://aclanthology.org/2026.acl-long.381.pdf">official PDF: §3, main experiments and Tables 5–8</a></td>
+</tr>
+<tr>
+<td>OVO-Bench / StreamingBench, with proactive/passive subtasks separated · <a href="https://aclanthology.org/2026.acl-long.2042/">Response-G1</a></td>
+<td>OVO uses 1 fps; StreamingBench uses 1/0.5/0.2 fps by length. Retrieval uses graphs available at or before t, varying top-K by task.</td>
+<td>Proactive-response task scores and passive QA reported separately, including additional graph-generation/retrieval costs</td>
+<td><a href="https://arxiv.org/pdf/2605.07575v2">2605.07575v2: §3.1–3.4, §4.1 and Tables 3–4/Figure 3</a></td>
+</tr>
+<tr>
+<td>CVBench: 8 sources, 1508 spatial and 1492 temporal questions · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_Beyond_Single-View_Sufficiency_CVBench_for_Cross-View_Human_Understanding_CVPR_2026_paper.pdf">CVBench</a></td>
+<td>Uses synchronized temporal alignment at 796×448, with SoM for selected spatial tasks and temperature 0. Gemini-2.5-Flash-Lite extracts option matches from invalid responses.</td>
+<td>Option accuracy, distinguishing single-view insufficiency, cross-view answerability and evidence-interval support</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_Beyond_Single-View_Sufficiency_CVBench_for_Cross-View_Human_Understanding_CVPR_2026_paper.pdf">official PDF: §3.1–3.3, §4.1–4.2 and Tables 1–3</a></td>
+</tr>
+<tr>
+<td>CURVE: 18 regions and 6 domains, with durations from 1 minute to over 1 hour · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Singh_CURVE_A_Benchmark_for_Cultural_and_Multilingual_Long_Video_Reasoning_CVPR_2026_paper.pdf">CURVE</a></td>
+<td>Uses native-language questions/rationales and separates visual/audiovisual inputs. Humans may search the web while keeping ground-truth answers hidden and avoiding LLMs. Control model frames/modalities by setting.</td>
+<td>Normalized 0/1/2 semantic scores and region-weighted means; overall 45.07 versus human 95.22 belongs to this scoring protocol</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Singh_CURVE_A_Benchmark_for_Cultural_and_Multilingual_Long_Video_Reasoning_CVPR_2026_paper.pdf">official PDF: §3.1–3.2, §4.1–4.2, Table 2/Figs. 4–5</a></td>
+</tr>
+<tr>
+<td>EgoLifeQA 500 questions and Ego-R1 50 questions share A1_JAKE's 51.9 hours; MM-Lifelong Month uses 623 questions and 105.6 hours · <a href="https://neurips.cc/virtual/2026/poster/156072">MAGIC-Video</a></td>
+<td>Captions use 30-second, 3-minute, 10-minute and 1-hour scales. Report Ego multiple-choice accuracy separately from MM-Lifelong GPT-5 judgments, amortizing offline costs over the corpus.</td>
+<td>QA accuracy, retrieval turns, retrieved text/visual volume, offline construction operations and online costs</td>
+<td><a href="https://arxiv.org/pdf/2605.08271v1">2605.08271v1: §3.1–3.4, §4.1, §5.1/5.4, Figure 3 and Tables 5–6</a></td>
+</tr>
+<tr>
+<td>LVBench: 1549 questions/103 videos; LongVideoBench val: 1337 questions; Video-MME Long: 900 questions; EgoSchema · <a href="https://arxiv.org/abs/2606.07512">MemDreamer</a></td>
+<td>Perception uses original video without external transcripts, while answering uses text only. Control perception and reasoning backbones separately, reporting total costs apart from answering context.</td>
+<td>QA accuracy, memory-structure/tool ablations, reasoning context and construction costs</td>
+<td><a href="https://arxiv.org/pdf/2606.07512v2">2606.07512v2: §3.1–3.2, §4.1/4.3, Tables 5–8</a></td>
+</tr>
+<tr>
+<td>CG-Bench MC / LVBench / VideoMME Long; RVS-Ego / RVS-Movie · <a href="https://neurips.cc/virtual/2026/poster/148735">MemStream</a></td>
+<td>Uses 0.5 fps. Qwen2.5-VL uses approximately 256 tokens/frame, a 17K sliding window and 64 retrieved frames; Qwen3-VL's approximately 512 tokens/frame setting is reported separately.</td>
+<td>Offline multiple-choice accuracy, online LLM judgments, retrieval recall and encoding/retrieval costs</td>
+<td><a href="https://arxiv.org/pdf/2602.18434v2">2602.18434v2: §5.1–5.2, §6.1–6.4, Tables 4/8–10</a></td>
+</tr>
+<tr>
+<td>EgoLifeQA / LVBench 1549 questions / Video-MME Long 900 questions · <a href="https://arxiv.org/abs/2608.07663">MERIT</a></td>
+<td>Generates 30-second captions at 1 fps. EgoLifeQA and VideoMME use ASR; LVBench uses visual inputs and removes dialogue keys. Neighborhood radius Δ counts segments.</td>
+<td>Multiple-choice QA accuracy, Hit Rate for ground-truth timestamps inside retrieved intervals, construction calls and tokens</td>
+<td><a href="https://arxiv.org/pdf/2608.07663v2">2608.07663v2: §3.1–3.4, §4.1–4.4, Tables 3–6</a></td>
+</tr>
+<tr>
+<td>LVBench / Video-MME / LongVideoBench / MLVU and related evaluations · <a href="https://arxiv.org/abs/2604.08120">Tempo</a></td>
+<td>Sample at 2 fps, with a default maximum of 1024 frames; use 4-frame segments for training and 8-frame segments for inference, with kmax 128 and kmin 4. ATA first assigns ideal segment budgets; when their sum exceeds Bmax, it distributes the residual Bmax−N·kmin. When ideal usage fits, it retains that actual usage. Report 4K/8K settings separately from 2048-frame/12K evaluation.</td>
+<td>QA accuracy, global visual tokens and stage-specific training/encoding/decoding costs</td>
+<td><a href="https://arxiv.org/pdf/2604.08120v1">2604.08120v1: §3.1–3.4, §4.1/4.3, Algorithm 1 and Table 2/Figure 3</a></td>
+</tr>
+<tr>
+<td>6 video tasks including MMVU / MVBench / VideoMME, plus VideoHallucer · <a href="https://arxiv.org/abs/2604.20473">Video-ToC</a></td>
+<td>Ablations use 16 uniform frames. SFT uses Qwen2.5-VL-7B as the MLLM and Llama-3.3-70B for annotation; need estimation uses M=8.</td>
+<td>QA accuracy and hallucination metrics, evaluating supervised clue localization separately from actual runtime evidence acquisition</td>
+<td><a href="https://arxiv.org/pdf/2604.20473v1">2604.20473v1: §III-B–C, §IV-B/D, Eqs. 3–12 and TablesIII–V</a></td>
+</tr>
+<tr>
+<td>VSI-Bench / VideoMMMU / MMVU / MVBench / TempCompass / VideoMME without subtitles · <a href="https://arxiv.org/abs/2510.17045">V-Reason</a></td>
+<td>Uses 16 frames/256 or 32 frames/128 pixel budgets (px×28×28), temperature 0.1 and top-p 0.001. Peak-memory results average 50 samples per dataset.</td>
+<td>QA accuracy, regression MRA, output tokens, measured latency and peak memory reported separately</td>
+<td><a href="https://arxiv.org/pdf/2510.17045v2">2510.17045v2: §3.1–3.2, Implementation Details, §4.1 and Tables 1/3/6</a></td>
+</tr>
+<tr>
+<td>StreamGaze: 4 historical, 4 current and 2 proactive tasks · <a href="https://nips.cc/virtual/2026/poster/139777">StreamGaze</a></td>
+<td>History is visible over [0,tq], with a 60-second current window. Proactive inputs include observations up to the current time. Green points, red field-of-view circles and textual prompts are evaluated in separate native/replay settings.</td>
+<td>Historical/current option exact match, proactive repeated-trigger Yes/No accuracy and supplemental recall</td>
+<td><a href="https://arxiv.org/pdf/2512.01707v4">2512.01707v4: §4.1–4.2, §5.1–5.3, Tables 3–5</a></td>
+</tr>
+<tr>
+<td>SPOT-Bench: ABD / PNR / SQA / SPG / SI / UI · <a href="https://neurips.cc/virtual/2026/poster/139366">SPOT-Bench</a></td>
+<td>Evaluates complete streams at 1 Hz with model inputs at 2 fps. Greedy matching permits one response per slot; duplicate/out-of-window outputs are FP. Queries expire after two minutes; short-term cache is on GPU and long-term on CPU.</td>
+<td>T-score@K, T-F1@K, false/missed alarms, GFLOPs per video-second and wall-clock response latency</td>
+<td><a href="https://arxiv.org/pdf/2604.24317v2">2604.24317v2: §4, Timeliness-F1, §5, §6.1–6.2, Tables 5–7</a></td>
+</tr>
+<tr>
+<td>StreamRecall: 8 graph-reasoning patterns; single-choice, multiple-choice and open questions · <a href="https://arxiv.org/abs/2611.34545">StreamRecall / EviStream</a></td>
+<td>Uses 1 fps and query-unknown causal encoding with irreversible eviction. Offline inputs use 128 uniform frames while streaming processes the complete observed prefix, yielding different observation volumes.</td>
+<td>Multiple-choice set exact match; duration error≤15%; open-answer scores 0–5 with≥4 correct; evidence cascades, peak memory and TTFT separately reported</td>
+<td><a href="https://arxiv.org/pdf/2611.34545v1">2611.34545v1: StreamRecall/Data Construction, EviStream method, Experiments, Tables 2–4 and appendix KV Budget</a></td>
+</tr>
+<tr>
+<td>3859 items across 6 benchmarks: ProactiveVideoQA / OVO-Timing / OmniMMI-PA / ViSpeak / InteractionBench / OmniStar-RNG · <a href="https://arxiv.org/abs/2611.40933">LiveCue</a></td>
+<td>Uses native causal video-time scoring. Qwen3.5-35B-A3B judges content under each benchmark rubric; Overall aggregates six heterogeneous metrics.</td>
+<td>Coverage, extra responses per 100 target windows, adjacent-window coverage, longest response streak, and native content/timing scores</td>
+<td><a href="https://arxiv.org/pdf/2611.40933v1">2611.40933v1: §3.1–3.2, §4.1–4.3, §5.1/5.3 and Tables 1/2/5</a></td>
+</tr>
+<tr>
+<td>Isekai evaluation set:60 videos,197 queries,3823 frames and12569 scoring points,including5379 empty-target and1028 multiple-target points. NOW/EVER/NEVER have8980 points,with4133 in the history-dependent subset; separate ReasonVOS/ReVOS evaluation. · <a href="https://arxiv.org/abs/2611.06685">Sekai</a></td>
+<td>Uses 8-frame blocks, endpoint box updates and causal propagation between endpoints, with predictions committed permanently. Writer/localizer contexts reset per call; text memory persists across blocks and the segmenter maintains separate visual state.</td>
+<td>Evaluate J and F on predicted/reference mask unions at each point,then average within videos and across videos. Two empty unions score1 and exactly one empty union scores0. Evidence-age strata use nonempty-target points; history membership is defined by a changed target set when recomputed from current-chunk events.</td>
+<td><a href="https://arxiv.org/pdf/2611.06685v1">2611.06685v1: §3.1–3.3, §4.1–4.2, §5.1–5.3, Tables 2/3/5</a></td>
+</tr>
+<tr>
+<td>OVO / StreamingBench / IPIBench / ProactiveVideoQA; FSI-Bench 1235 interaction episodes · <a href="https://arxiv.org/abs/2611.21366">ALIVE</a></td>
+<td>Uses 1 fps, 10–30 SFT frames per segment and retained textual history. FSI scores explicit/free-decision protocols separately, matching first non-silent outputs within±1 step.</td>
+<td>Decision D, timing T=D×in-window, answer A=T×correctness; accuracy and PAUC retain their own protocols</td>
+<td><a href="https://arxiv.org/pdf/2611.21366v1">2611.21366v1: §3.1–3.3, §4.1–4.2, §5.1–5.4, Eqs. 6–10 and Table 4</a></td>
+</tr>
+<tr>
+<td>ProactiveVideoQA / ESTP-Bench / StreamingBench-PO/PO-I / OVO-CRR · <a href="https://arxiv.org/abs/2611.21553">BLIP-Live</a></td>
+<td>Uses 1 Hz, 3 frames for fixed harnesses and 32 for SFT, with textual memory m1. The first valid response per target window enters precision's numerator; all utterances enter its denominator. Four test sets are excluded from harness selection.</td>
+<td>PAUC-F is the harmonic mean of PAUC and firing precision; separately report original PAUC, ESTP-F1, timing accuracy, utterances and coverage</td>
+<td><a href="https://arxiv.org/pdf/2611.21553v1">2611.21553v1: §3, §4.2–4.3, §5.1–5.2, §6 and Tables 5/11–14</a></td>
+</tr>
+<tr>
+<td>OVO 3035 questions / StreamingBench RT 2500 questions / OVBench 16 subtasks · <a href="https://arxiv.org/abs/2611.35833">StreamWeave</a></td>
+<td>Uses 12 candidates from the nearest 8 seconds, 8 frames from the preceding 40 seconds, and≤24 retrieved original frames. Temperature 0, output≤256 tokens; the baseline uses 44 uniform frames. Bootstrap clusters by video.</td>
+<td>Official benchmark accuracies, OVBench's 16-subtask average separately from six-family averaging, and per-call frames versus full-pipeline costs</td>
+<td><a href="https://arxiv.org/pdf/2611.35833v1">2611.35833v1: §3.1–3.3, §4.1/4.5, Tables 3–4</a></td>
+</tr>
+<tr>
+<td>OVO / OVBench / StreamingBench RT+PO / SVCBench / RTV-Bench / OVO-Timing · <a href="https://arxiv.org/abs/2611.38688">StreamDLM</a></td>
+<td>Uses 2 fps, 131072 pixels/frame, 32768 context tokens and block B4. A100 efficiency tests use 32/64/128/256-second streams, 3 runs per duration and fixed 115-word outputs.</td>
+<td>Task accuracy/proactive F1, TTFT, TPS and peak memory, with current-perception and historical-memory outcomes separately reported</td>
+<td><a href="https://arxiv.org/pdf/2611.38688v2">2611.38688v2: §3.1–3.4, §4.1/4.3–4.4, Figure 3 and Tables 2–4</a></td>
+</tr>
+<tr>
+<td>NExT-QA / NExT-GQA / EgoSchema / IntentQA / Ego4D-NLQ · <a href="https://proceedings.mlr.press/v306/forouzandeh26a.html">LINGUA</a></td>
+<td>Uses one H200-141 GB with local Gemma visual/text modes. Acc@GQA requires correct answers and temporal IoU≥0.5. Budget-matched 90/99-frame settings use different observations.</td>
+<td>Answer accuracy, IoU/IoP, joint Acc@GQA, visual/text calls, latency and online updates separately reported</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/forouzandeh26a/forouzandeh26a.pdf">official PDF: §2 method, §3 experiments, Tables 4–5; BAV and Verification definitions</a></td>
+</tr>
+<tr>
+<td>LVBench: 103 videos, 117 hours and 1549 questions; appendix LongVideoBench · <a href="https://proceedings.mlr.press/v306/guan26c.html">NKR</a></td>
+<td>Uses GPT-4.1 captions, GPT-4.1-mini rewriting, o4-mini segment QA and o3 full-video QA. Online speed uses one A100-80 GB; report offline preparation separately.</td>
+<td>QA accuracy, seconds/query, per-video parameters and preparation costs, separating answers from traceable original-frame evidence</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/guan26c/guan26c.pdf">official PDF: §3.1–3.3, implementation details, §4.1 and Tables 3–5</a></td>
+</tr>
+<tr>
+<td>Video-MME / MLVU / LongVideoBench / LVBench · <a href="https://proceedings.mlr.press/v306/hu26ab.html">EAKV</a></td>
+<td>Uses 2 fps up to 2048 frames and lmms-eval. Table 4 uses one A100,2048 frames and 256 output tokens. Keep 4K/8K/16K settings separate.</td>
+<td>QA accuracy, KV ratios, physical peak memory, TTFT, TPOT and total latency</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/hu26ab/hu26ab.pdf">official PDF: §3.1–3.5, §4.1–4.4, Tables 4/6</a></td>
+</tr>
+<tr>
+<td>RVS-Ego / RVS-Movie / OVO / StreamingBench RT · <a href="https://proceedings.mlr.press/v306/minh26a.html">ProtoKV</a></td>
+<td>Uses the common valid-query intersection with Δ in minutes. RVS uses 24K and OVO/StreamingBench 4K. Standard-attention context is W+Kmax×S, with evicted original frames inaccessible.</td>
+<td>QA accuracy/0–5 judging, delay curves and memory peaks, with update, pseudo-token generation and query costs separately reported</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/minh26a/minh26a.pdf">official PDF: §2 Query Delay, §3.1–3.3, §4.1/4.4 and Tables 1–2</a></td>
+</tr>
+<tr>
+<td>StreamingBench RT 2500 questions / OVO / RVS-Ego / RVS-Movie · <a href="https://proceedings.mlr.press/v306/pang26a.html">DSCache</a></td>
+<td>Separates cumulative stored length lU from update-attention length lL. Recent lI, cumulative history and sinks share capacity. RVS uses 0.5 fps; Table 4 uses 1 fps.</td>
+<td>QA accuracy, peak memory and query latency, separating cumulative updates from temporary re-encoding costs</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/pang26a/pang26a.pdf">official PDF: §3.1–3.2, §4.1–4.3, §5.1/5.3 and Tables 4–5</a></td>
+</tr>
+<tr>
+<td>E-VAds: 8 product domains and 5 open-QA tasks · <a href="https://proceedings.mlr.press/v306/liu26ba.html">E-VAds</a></td>
+<td>Annotation alignment uses 1 fps, Whisper-v3-large and Qwen2.5-VL-32B OCR. GPT evaluation uses 48 frames and other models 2 fps; the judge is Qwen3-Coder-Plus.</td>
+<td>Judge x∈{0,.25,.5,.75,1}; Strict, three-level Relaxed-3 and mean Relaxed-5, with ASR/video inputs separated</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26ba/liu26ba.pdf">official PDF: §3.1, §4.1, §5.1–5.3, §6.1/6.4 and Tables 1/4; author README split table, evaluation/eval_qwen3vl_8b.py; body Table 1 and §5.1</a></td>
+</tr>
+<tr>
+<td>SVU-31K / ClinVideo-Eval OphVL/MedVideoCap/SurgVidLM; external short-clip VQA separately reported · <a href="https://proceedings.mlr.press/v306/li26jj.html">MedScope</a></td>
+<td>crop_video densely samples intervals; get_frame retrieves the nearest 3 frames. Separate in-/out-of-distribution sources, localization IoU and joint Grounded VQA. Signed-fidelity modulation has clipping and lower bounds. Eq. 15 sums trajectory rewards and subtracts the same-query group mean without dividing by the group standard deviation. Eqs. 4–6 multiply tool-using advantages by max(1 + α·clip(f,−c,c), smin) for A≥0 and max(1 − α·clip(f,−c,c), smin) for A<0, with f=Revidence. Tool-free trajectories retain multiplier 1. The objective omits KL.</td>
+<td>Answer judgments, temporal R@IoU/mIoU and grounded QA, separating training localization fidelity from medical factual correctness</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/li26jj/li26jj.pdf">official PDF: §3.1–3.4, §4.1/4.3–4.4, Algorithm 1, Eqs. 4–6 and Figures 5–6/Table 5</a></td>
+</tr>
+<tr>
+<td>OmniVideoBench / Daily-Omni / WorldSense / IntentBench / VideoHolmes · <a href="https://proceedings.mlr.press/v306/chen26ed.html">OmniVideo-R1</a></td>
+<td>MA retains examples with sa, sv≥0.7 and reward magnitude 0.3. Three rollout paths use audiovisual, silent-video and audio inputs; QI checks predicted temporal intervals against captions.</td>
+<td>Multiple-choice exact-match accuracy; visual localization, modality necessity and extra judge/three-path rollout costs reported separately</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/chen26ed/chen26ed.pdf">official PDF: §3.1–3.3, §4 training/4.6 and Tables 4/6</a></td>
+</tr>
+<tr>
+<td>Video-MME without subtitles / MLVU / LVBench / LongVideoBench / EgoSchema and related evaluations · <a href="https://proceedings.mlr.press/v306/he26c.html">VidLaDA</a></td>
+<td>VidLaDA defaults to 64 frames versus 32 for LLaDA-V. MARS refreshes text/deep layers faster and visual states more slowly, using full attention initially. CoT adds multistage routing/reflection.</td>
+<td>QA accuracy, TPS, refresh/anchor-search overhead, with frame counts and training scale controlled across architectures</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/he26c/he26c.pdf">official PDF: §3.1–3.3, §4.1–4.2, §5.2/5.3.2 and Tables 2–3</a></td>
+</tr>
+<tr>
+<td>VideoTemp-Bench / NextGQA / ReXTime / Charades-STA / ActivityNet-MR and long-video QA · <a href="https://proceedings.mlr.press/v306/liu26ej.html">VideoTemp-o3</a></td>
+<td>Mixes tool-free, single-crop and multi-crop trajectories; grounding and QA share a format. Uses λ=σ=0.1, jointly recording temporal mIoU and answer accuracy.</td>
+<td>QA accuracy, temporal mIoU/R@IoU, video-duration breakdowns and cropping ratios</td>
+<td><a href="https://arxiv.org/pdf/2602.07801v4">2602.07801v4: §3.1–3.3, §4.1–4.2, §5.1/5.3 and Tables 3–4/Eqs. 5–6</a></td>
+</tr>
+<tr>
+<td>MMVU / VSI / VideoMMMU / Video-Holmes; LongVideoBench / LVBench and related evaluations · <a href="https://proceedings.mlr.press/v306/huang26aq.html">FFR</a></td>
+<td>Retains originally correct trajectories and uses patched student trajectories for failures. The teacher provides evidence rather than direct answers; ablations vary GT references. Both importance-ratio terms share the same patch.</td>
+<td>QA accuracy, human-reviewed leakage rates, teacher costs and effective-rollout efficiency</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/huang26aq/huang26aq.pdf">official PDF: §3.1–3.2, Eqs. 4–11, §4.1 and Tables 3–5</a></td>
+</tr>
+<tr>
+<td>V-STAR what–when–where and what–where–when; general video QA separately reported · <a href="https://proceedings.mlr.press/v306/meng26e.html">Open-o3-Video</a></td>
+<td>Temporal supervision includes intervals, points and unspecified times. V-STAR evaluates answers, tIoU and vIoU separately, distinguishing 16-frame reproduced baselines from original-paper results.</td>
+<td>V-STAR arithmetic-mean mAM and modified log-geometric-mean mLGM, with What accuracy and temporal/spatial IoU separately reported</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/meng26e/meng26e.pdf">official PDF: §3.1–3.2, §4.1–4.3, §5.1–5.2 and Tables 1/3–4</a></td>
+</tr>
+<tr>
+<td>MLVU / LVBench / LongVideoBench / Video-MME / Video-Holmes and related evaluations · <a href="https://proceedings.mlr.press/v306/zeng26y.html">Video-o3</a></td>
+<td>Native cropping adaptively samples space/time by allocated budget, with at most 8 test turns. Separate reproduced baselines matching initial 16K allowances from original results; report cumulative visual/output tokens.</td>
+<td>Answer accuracy, temporal IoU/IoP/IoG, turns, complete visual/text tokens, GPU memory and inference latency</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zeng26y/zeng26y.pdf">official PDF: §3.1–3.3, §5.1/5.3–5.5, Eqs. 2–5 and Tables 4–6</a></td>
+</tr>
+<tr>
+<td>RVAS: 911 videos, 1468 objects and 4633 expressions (1978 object/1458 intent/1197 instruction), with 18.6K actions and 1275K words of reasoning traces; 611/300 training/validation videos. Sources include Ego4D/EgoSchema and consented self-recordings; separate MeViS/ReasonVOS/ReVOS evaluation. · <a href="https://proceedings.mlr.press/v306/hu26q.html">RVAS</a></td>
+<td>Replay observations from recorded trajectories. Qwen3-Embedding-8B measures frame-level action similarity, averaged by video; Qwen2.5-7B-Instruct judges new-action matches within ±1 second. Acc-Any requires at least one match; Acc-All requires all predicted new actions in the window to be correct. Jfg uses ground-truth foreground-visible frames.</td>
+<td>Report action Similarity, Acc-Any/All@1s, J&amp;F including empty-target frames, foreground-visible-frame Jfg and FPS separately. On 600 action pairs, the prompt-enhanced Qwen2.5-7B judge achieves 89.6% accuracy, 82.2% F1 and 75.1% Kappa against human labels.</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/hu26q/hu26q.pdf">official PDF: §3 data, §4.1–4.3, §5.1–5.3, Tables 3–5, Appendix B training</a></td>
+</tr>
+<tr>
+<td>CMIVQA / MedVidQA / VehicleVQA / TutorialVQA / COIN / CrossTask · <a href="https://proceedings.mlr.press/v306/qi26g.html">CACR</a></td>
+<td>Generates one video-blind Pre-answer per question and independent subtitle summaries per candidate. Candidate recall, ranking and early stopping jointly bound localization. Control subtitle access against visual-only systems.</td>
+<td>R@1 IoU 0.3/0.5/0.7 and mIoU, measuring localization separately from final-answer correctness</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/qi26g/qi26g.pdf">official PDF: §3.1–3.3, §4.1–4.4, Table 3, Algorithm 1</a></td>
+</tr>
+<tr>
+<td>LVBench / MLVU / VideoMME without subtitles / LongVideoBench · <a href="https://proceedings.mlr.press/v306/qiu26v.html">VideoSEAL</a></td>
+<td>Prioritize the 2×2 architecture/reward table, separating Gt/Gs and conditional hallucination Ht/Hs. The pinned script sets Qwen3-8B as actor; visual inspection uses an external OpenAI-compatible API with Qwen2.5-VL-7B.</td>
+<td>Answer accuracy, Gt/Gs, Ht/Hs, search turns and frames per invocation</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/qiu26v/qiu26v.pdf">official PDF: §3.1 diagnostics, §4.1–4.4, §5, Tables 1–4; run_video_workflow_grpo.sh and tool_agent.py; body §4.1–4.4</a></td>
+</tr>
+<tr>
+<td>ELViM / LVBench / VideoMME-Long / VideoEvalPro · <a href="https://proceedings.mlr.press/v306/sun26s.html">video-SALMONN-S</a></td>
+<td>ELViM presents a target tutorial, inserts at least 30 minutes of other videos, then replays the target and asks before the next action. Gemini-2.5-Pro and Qwen3-VL-8B screen prefix/full-video answerability. Inference defaults to 1 FPS, with 4 FPS for the Video-MME partition shorter than 2 minutes. Base 16K memory includes 1K immediate-perception tokens; reading uses 32K memory and 8K chunks, retaining text/timestamps.</td>
+<td>Multiple-choice accuracy, evidence-to-query distance curves, peak memory and processing/answering time</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26s/sun26s.pdf">official PDF: §3.1–3.3, §4, §5.1–5.3, §6.2, Table 3</a></td>
+</tr>
+<tr>
+<td>NExTQA / NExT-GQA / Video-Holmes / CG-Bench-Reasoning / VRBench · <a href="https://proceedings.mlr.press/v306/wu26bv.html">Chain-of-Glimpse</a></td>
+<td>External comparisons use 32 input frames. Long/Short groups depend on original videos having≥1000 frames. Report NExTQA and joint grounded metrics separately.</td>
+<td>Multiple-choice accuracy, causal/temporal breakdowns and grounded QA, with visual causal support assessed separately from object-trajectory text</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/wu26bv/wu26bv.pdf">official PDF: §3, §4.1–4.3, §5.1–5.4, Tables 1–3 and implementation details</a></td>
+</tr>
+<tr>
+<td>LVBench / VideoMME / MLVU-test / LongVideoBench · <a href="https://arxiv.org/abs/2611.39242">BiFocal</a></td>
+<td>B1/B2/B3 use common harness budgets of 10/20/40 calls and 128/256/512 frames, ≤32 frames/read and a 768-pixel long edge. Uses three seeds and video-cluster interval envelopes; report Q1/Q2+ separately.</td>
+<td>Benchmark accuracy, paired differences/intervals, per-question calls/frames/tokens/time and unsupported-citation rates</td>
+<td><a href="https://arxiv.org/pdf/2611.39242v1">2611.39242v1: §3.1–3.3, §4.1–4.5, Tables 2–3 and interval definitions</a></td>
+</tr>
+<tr>
+<td>EgoLifeQA / Ego-R1 Bench / LVBench / VideoMME-Long · <a href="https://arxiv.org/abs/2611.25889">EvoMem</a></td>
+<td>The paper specifies disjoint evolution/final question sets. EgoLife-evolved skills are fixed before Ego-R1 transfer. Memory baselines share Qwen3-VL-32B; direct VLMs use up to 768 frames under different observation settings.</td>
+<td>Dataset answer accuracy, equal-weight mean and skill-acceptance rate, with evidence fidelity assessed separately</td>
+<td><a href="https://arxiv.org/pdf/2611.25889v1">2611.25889v1: Three Method modules, Eqs. 1–11, Experimental Setup, Tables 1–3</a></td>
+</tr>
+<tr>
+<td>EgoWitness week-long / cross-environment, seven capabilities · <a href="https://arxiv.org/abs/2611.25849">EgoWitness</a></td>
+<td>Inputs include instance-reference images, wearer/time scope and environmental conditions. Memory supplies captions, transcripts and coarse classes. Week-long micro averages questions, macro capabilities; evidence rewards vary by task.</td>
+<td>Micro/macro accuracy, task-specific evidence scores and tool ablations, reporting additional visual calls separately from total costs</td>
+<td><a href="https://arxiv.org/pdf/2611.25849v1">2611.25849v1: §3 benchmark, §4.1–4.2, Tables 3–4, five-tool inputs and training rewards</a></td>
+</tr>
+<tr>
+<td>EOV-Bench; transfer to OVO-Bench / StreamArena · <a href="https://arxiv.org/abs/2611.38004">EOV-Bench</a></td>
+<td>Video continues at 8 FPS with unknown questions and causal access. Seven delays run independently without earlier-question memory; the first five share 1217 questions. Answers use≤5 words or REJECT, with text-judge scores 0/0.5/1.</td>
+<td>0–100 partial-credit scores, subtype macro-averages, same-question retention, online answer latency and background throughput/memory lag</td>
+<td><a href="https://arxiv.org/pdf/2611.38004v1">2611.38004v1: §3.4–3.5, §4.1–4.2, §5, Tables 1–4</a></td>
+</tr>
+<tr>
+<td>ScanNet / ScanNet++ / DL3DV; MMSI-Bench / MindCube / 3D grounding · <a href="https://proceedings.mlr.press/v306/gao26o.html">Holi-Spatial</a></td>
+<td>Merges same-category instances at 3D IoU&gt;.2. Keeps confidence≥.9, removes&lt;.8 and tool-checks middle confidence. Detection, depth and segmentation retain task/input-specific metrics.</td>
+<td>Depth F1,2D IoU, 3D AP25/AP50 and spatial-QA scores</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/gao26o/gao26o.pdf">official PDF: §3 pipeline, §4 data, §5.1–5.3, Tables 2–5</a></td>
+</tr>
+<tr>
+<td>UCF-Crime / XD-Violence / MSAD · <a href="https://proceedings.mlr.press/v306/chen26v.html">PRISM</a></td>
+<td>Samples every 16 frames with a 7-frame window at stride 1. Table 3 matches encoder/description libraries, keeping PE and Qwen settings separate.</td>
+<td>Frame-level ROC-AUC/AP, anomalous-subset AUCa/APa and SNR, retaining benchmark-specific metrics</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/chen26v/chen26v.pdf">official PDF: §3.1–3.3, §4, Table 3</a></td>
+</tr>
+<tr>
+<td>LaSOT / TrackingNet and related online single-object tracking · <a href="https://proceedings.mlr.press/v306/kim26by.html">RPM</a></td>
+<td>Computes prediction consistency when qiou falls below a threshold, injecting when dfeature is low. Common object-centered crops separate displacement from feature inconsistency.</td>
+<td>Tracking-success AUC, P/Pnorm, post-occlusion IoU and per-frame latency, with tracking separated from video-QA accuracy</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/kim26by/kim26by.pdf">official PDF: §3.2–3.5, §4, Tables 2–4, Appendix A training</a></td>
+</tr>
+<tr>
+<td>Holmes-VAU-derived AEA / controlled variant pairs · <a href="https://proceedings.mlr.press/v306/leng26a.html">CG-CoE</a></td>
+<td>Two empty event sets receive P/R=1; if only one is empty, both score 0. Cross-category substitutions are disallowed, with many-to-one support counting each event at most once.</td>
+<td>Spearman correlation with human P/R and score variation within expression-perturbation groups, measuring evaluator behavior separately from video-model accuracy</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/leng26a/leng26a.pdf">official PDF: §3.2–3.3, §4.1–4.3, §5, Tables 2–3</a></td>
+</tr>
+<tr>
+<td>XD-Violence / UCF-Crime / UBnormal · <a href="https://proceedings.mlr.press/v306/leng26c.html">LRPO</a></td>
+<td>Builds scene experience from training weak labels. Test-video captions generate semantic scene queries for retrieval; the paper describes training-time scene construction and test-time semantic retrieval as separate paths.</td>
+<td>XD frame-level AP and UCF/UBnormal frame-level AUC, generalization and experience-generation costs</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/leng26c/leng26c.pdf">official PDF: §3.2–3.5, §4.1–4.3, Tables 3–5; §3.2 scene-experience construction and §3.5 inference</a></td>
+</tr>
+<tr>
+<td>MetaphorVU-Bench, eight metaphor categories · <a href="https://proceedings.mlr.press/v306/li26f.html">MetaphorVU</a></td>
+<td>The scoring script separately stores Content_Mining_Score=strict 0/1 and Thought_Analysis_Score=loose 0–10. Report 0–100 semantic scores separately from strict correctness; callers explicitly supply max_images.</td>
+<td>0–100 explanation scores, subtype performance and mapping-error distributions, retaining their distinction from multiple-choice accuracy</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26f/li26f.pdf">official PDF: §2 data/evaluation, §3.1, §4.1–4.4, Table 4 and Appendix C prompts; b_1_get_score.py, a_1_eval_vllm_models.py; §2/4 and Appendix C</a></td>
+</tr>
+<tr>
+<td>EgoPlan2 / QAEgo4D / EgoTextVQA / EgoSchema / EgoThink · <a href="https://proceedings.mlr.press/v306/li26ad.html">Ego3S</a></td>
+<td>Compares reward variances on the same fixed probe at k and k+n, rescreening after a threshold fraction matches. OpenQA uses external judging and is reported separately from CloseQA.</td>
+<td>pass@1, task breakdowns, selected examples and reported training time, separating sample-selection ratios from total-cost ratios</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/li26ad/li26ad.pdf">official PDF: §3.1–3.3, §4.1–4.3, Tables 1–2; §4.1, Table 1 caption, Tables 1–2</a></td>
+</tr>
+<tr>
+<td>EgoSchema / LVB-val / MLVU / VideoMME / NExTQA / Perception · <a href="https://proceedings.mlr.press/v306/li26ci.html">FrameOracle</a></td>
+<td>Separates fixed top 8, variable K and candidate-pool sizes. Table 3 averages samples on each GPU. Rank/K labels come from the specified 3B model, making backbone-transfer controls relevant.</td>
+<td>Mean task accuracy, final frames, full DINO+selector+VLM FLOPs, latency and visual tokens</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26ci/li26ci.pdf">official PDF: §4.1–4.2, §5.1–5.2, Tables 2–4</a></td>
+</tr>
+<tr>
+<td>ActivityNet Captions / Charades-STA / TVR · <a href="https://proceedings.mlr.press/v306/li26ca.html">Holmes-PRVR</a></td>
+<td>Uses the same MS-SL splits and pre-extracted features, with the dustbin set to the similarity 30th percentile. Table 2 times feature inference over 4430 videos separately from encoding/similarity/ranking over 15753 queries, averaging 5 runs. Keep raw-frame feature preparation and retriever costs separately scoped.</td>
+<td>R@1/5/10/100 are percentages of queries retrieving ground truth within the respective top-K; SumR adds the four recalls, with maximum 400. Table 2 reports 6556ms feature inference and 17058ms retrieval for those complete video/query populations.</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26ca/li26ca.pdf">official PDF: §3.1–3.4, §4.1–4.4, Table 3</a></td>
+</tr>
+<tr>
+<td>ScanNetDetection / ScanRefer / VSI-Bench spatial reasoning · <a href="https://proceedings.mlr.press/v306/linghu26a.html">3D-RFT</a></td>
+<td>Separates 4/6-frame detection and pre-/post-proposal-refinement grounding. Detection uses class F1@3D IoU.25; training-strategy comparisons match inputs and priors. In Table 2, without proposal refinement, VG LLM-4B to 3D-RFT-4B moves Acc@.25 from 36.4 to 42.9 and Acc@.5 from 11.8 to 15.9, gains of 6.5 and 4.1 percentage points. The prose says 4.5 for the latter; retain the table/text discrepancy. With refinement the respective changes are 53.5 to 54.6 and 47.5 to 48.1.</td>
+<td>3D detection P/R/F1, grounding Acc@3D IoU.25/.5 and spatial numerical/multiple-choice scores</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/linghu26a/linghu26a.pdf">official PDF: §3.2–3.4, §4.1, Tables 1–3</a></td>
+</tr>
+<tr>
+<td>Probe3D / SPair-71k / NAVI; supplemental downstream video understanding · <a href="https://proceedings.mlr.press/v306/simion26a.html">3DPoV</a></td>
+<td>First-frame grid points anchor tracks; joint anchor/current visibility weights the loss. Default sampling uses 4 frames at stride 4, with a 12-frame endpoint separation. Ablations match training duration. Synthetic occlusions use rectangular masks fixed across runs, scoring still-visible keypoints and reporting viewpoint strata separately.</td>
+<td>Stratify keypoint recall by viewpoint/occlusion. Report depth delta accuracy and RMSE in meters separately for scale-aware and scale-invariant settings; report normal-angle threshold accuracy and RMSE in degrees.</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/simion26a/simion26a.pdf">official PDF: §3, §4, §5, Tables 1/3/6–7</a><br><small>The pinned README marks the Probe3D/Navi adapter and Appendix H fix as forthcoming.</small></td>
+</tr>
+<tr>
+<td>REA: relative direction/distance, object search, affordance and action planning · <a href="https://proceedings.mlr.press/v306/zheng26s.html">STLLM / REA</a></td>
+<td>Conventional models receive multiview images while STLLM receives point clouds. Match modality/token permissions explicitly and separate overall scores from equal-weight task macro-averages.</td>
+<td>Text-QA metrics and GPT-4o/Gemini semantic-judge accuracy, with real navigation success as a separate endpoint</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zheng26s/zheng26s.pdf">official PDF: §3.1, §4, §5, Tables 1–2</a></td>
+</tr>
+<tr>
+<td>CVR derived from YouCook2 / COIN / CrossTask · <a href="https://proceedings.mlr.press/v306/liu26ci.html">CAST / CVR</a></td>
+<td>Keeps each backbone's native embeddings fixed and pre-indexes galleries. The main text uses CLIP-B/32; adapters on other backbones are trained separately.</td>
+<td>Top 1 ranking accuracy, mean rank and binary state/identity diagnostic accuracy</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26ci/liu26ci.pdf">official PDF: §2.1–2.4, §3.1–3.3, Tables 2/4–5</a></td>
+</tr>
+<tr>
+<td>XD-Violence / UCF-Crime / UBnormal / CSAD · <a href="https://proceedings.mlr.press/v306/mo26b.html">Anom-π</a></td>
+<td>Samples one original frame per 16, builds 16-sample clips with stride 8, and scores normal frames 0, anomalous intervals 1 and other same-clip frames .5, averaging overlaps. Separate video/frame AP.</td>
+<td>Frame AP/AUC, video AP, interaction rate and actual invocation/frame costs</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/mo26b/mo26b.pdf">official PDF: §3.2–3.4, §5.1–5.4, Tables 2–5</a></td>
+</tr>
+<tr>
+<td>AVSD / AVQA / MUSIC-AVQA / ScanQA / Ego-Exo4D DPE · <a href="https://proceedings.mlr.press/v306/park26m.html">V-LynX</a></td>
+<td>High-frame-rate input shrinks each of 4 consecutive frames to 0.5 of its side length and tiles them into one same-sized frame grid; account separately for preprocessing and encoding. DPE takes 1 ego and optionally 4 synchronized exo videos for 4-level skill classification. Report resources by input modality and video pathway.</td>
+<td>AVSD/ScanQA CIDEr/text metrics, QA/skill-classification accuracy and additional parameters</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/park26m/park26m.pdf">official PDF: §3.1–3.3, §4.1/4.5–4.6, Table 5</a></td>
+</tr>
+<tr>
+<td>UCS-Bench, eight subtypes and four spatial capabilities · <a href="https://proceedings.mlr.press/v306/wang26je.html">DirectMe / UCS-Bench</a></td>
+<td>Defaults to strict_causal; object first_seen_timestamp and graph retrieval constrain visibility. Pose lookup selects the latest time≤query, otherwise the earliest pose. Original-frame fallback permits idx/fps≤tq+.5 seconds, defining a timestamp tolerance.</td>
+<td>Spatial-QA subtype/overall scores, repeated-query consistency and evidence age, with geometric-pipeline costs separately reported</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26je/wang26je.pdf">official PDF: §3.1–3.2, §4.1–4.3, §5.4, Table 5; pose_lookup.py, scene_graph.py, depth_anything3.py, eval_ucsbench.py; body §4.2/5.4</a></td>
+</tr>
+<tr>
+<td>VSI-Bench / VideoMMMU / MMVU-MC / MVBench / TempCompass / VideoMME · <a href="https://proceedings.mlr.press/v306/xi26a.html">Video-BCI</a></td>
+<td>Approximates priors with original-model samples. DUS activates on correct answers and defines strength differently for multiple-choice and open generation.</td>
+<td>Task accuracy, self-prior distribution/path measures, total model calls and output tokens</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/xi26a/xi26a.pdf">official PDF: §3.1–3.2, §4.1–4.4, Table 2</a></td>
+</tr>
+<tr>
+<td>AdsQA, five dimensions and 38 advertisement categories · <a href="https://proceedings.mlr.press/v306/xu26n.html">AD-MIR</a></td>
+<td>AdsQA scores five dimensions, VU/ER/TE/PS/AM. Strict accuracy is the proportion receiving judge score 1; relaxed accuracy averages partial credit from 0/0.5/1. Whole-video preprocessing builds a database at 1 FPS; retrieval and dense local inspection are accounted separately. Final visually anchored answers are refined to fewer than 30 tokens.</td>
+<td>Strict/partial-credit QA scores, full model/tool tokens and latency, and anchor support</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/xu26n/xu26n.pdf">official PDF: §2.1–2.4, §3.1–3.4, Table 3/efficiency analysis</a></td>
+</tr>
+<tr>
+<td>Ten tasks including MVBench / VideoMME / MLVU / ActivityNet-QA · <a href="https://proceedings.mlr.press/v306/yin26e.html">TAM / TallVA</a></td>
+<td>Uses at most 120 frames and grids 27/18/14/11. Duration thresholds 30/180 seconds and minimum sampling gaps select the first feasible budget. GPT-3.5 judges open QA.</td>
+<td>Multiple-choice/open-QA results, activated/total parameters, visual tokens and budget-policy ablations</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/yin26e/yin26e.pdf">official PDF: §3.2–3.3, §4.1–4.6, Table 3</a></td>
+</tr>
+<tr>
+<td>Charades-STA / ActivityNet-Captions / QVHighlights / TimeLens-Bench · <a href="https://proceedings.mlr.press/v306/zheng26l.html">F2G</a></td>
+<td>Base training includes ActivityNet videos; Charades-STA/QVHighlights are zero-shot transfer evaluations. TimeLens experiments replace only stage-3 data with TimeLens-100K. Citation-ID supervision selects the candidate with maximum ground-truth IoU, with separate timestamp-token supervision. Account for Top-K and SEE budget axes alongside the complete visual context.</td>
+<td>R@1 IoU.3/.5/.7, mIoU, highlight mAP/HIT@1 and reference/proposal ablations</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zheng26l/zheng26l.pdf">official PDF: §3.1–3.3, §4.1–4.3, Tables 3–5</a></td>
+</tr>
+<tr>
+<td>Charades-STA / ActivityNet / QVHighlights / TVGBench; transfer to TACoS / Ego4D-NLQ · <a href="https://proceedings.mlr.press/v306/zheng26ad.html">TaRO</a></td>
+<td>The code rewards confidence decreases above group threshold+margin with IoU≥.7. The body's strict comparison and implementation equality differ at the boundary. utils defaults to 1-second radius versus 3 in the paper; retain caller-configuration conditions.</td>
+<td>R1@IoU.3/.5/.7, cross-dataset transfer and teacher-caption/curriculum/reward ablations</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zheng26ad/zheng26ad.pdf">official PDF: §3.3–3.5, §4.1–4.4, Tables 4–6; Appendix B configuration; src/rewards.py, utils.py, scripts/run_qwen2_5_vl_7b.sh</a></td>
+</tr>
+<tr>
+<td>VideoMME / LongVideoBench · <a href="https://proceedings.mlr.press/v306/zou26a.html">SCOPE</a></td>
+<td>Uses total 16/32/64 frames, separating edge and complete latency. Includes planning, transmission and answering, retaining backbone differences between edge 3B and cloud 72B.</td>
+<td>Task accuracy, edge/end-to-end latency, upload-frame budgets, network throughput and deployed models</td>
+<td><a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/zou26a/zou26a.pdf">official PDF: §3.2–3.3, §4, §5.3–5.4, Tables 4–6</a></td>
+</tr>
+<tr>
+<td>LVB / LVBench / VideoMME-Long / MLVU-test · <a href="https://proceedings.mlr.press/v306/zou26h.html">VideoBrain</a></td>
+<td>The pinned clip_sample branch switches maximum 128/256 candidates at interval-length threshold 20000, separately from 4 returned VLM frames. Invalid format scores zero; incorrect answers receive.2 only for f/g/h with used_agent.</td>
+<td>Task accuracy, mean VLM frames, candidate encoding/calls/output tokens and end-to-end costs</td>
+<td><a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zou26h/zou26h.pdf">official PDF: §3.1–3.4, §4.1–4.3, Table 3; clip_sample.py candidate sampling; think_with_video_reward.py compute_score; body §3–4</a></td>
+</tr>
+<tr>
+<td>MovieRecapsQA: dialogue/vision/multimodal and five reasoning categories · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Shaar_MovieRecapsQA_A_Multimodal_Open-Ended_Video_Question-Answering_Benchmark_CVPR_2026_paper.html">MovieRecapsQA</a></td>
+<td>Main experiments use aligned recap scenes, with frame-only/dialogue-only settings separately reported. Factuality/relevance use integer 0–5 scores; table± quantities are labeled variance.</td>
+<td>Factuality/relevance and semantic/reference metrics, retaining human sample sizes, modalities and frame budgets</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Shaar_MovieRecapsQA_A_Multimodal_Open-Ended_Video_Question-Answering_Benchmark_CVPR_2026_paper.pdf">official PDF: §3.1–3.3, §4.2, §5.1–5.3, Table 4</a></td>
+</tr>
+<tr>
+<td>EgoSchema 500 publicly labeled questions / NExTQA-val and ATP-hard / IntentQA-test · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Think_Then_Verify_A_Hypothesis-Verification_Multi-Agent_Framework_for_Long_Video_CVPR_2026_paper.html">VideoHV-Agent</a></td>
+<td>All videos receive initial frame captions, followed by detailed GPT-4o descriptions after clue localization. Compare four-role systems with single-role controls under matched total calls.</td>
+<td>Multiple-choice accuracy, maximum/actual loops and per-question latency, separating caption preprocessing from later calls</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Think_Then_Verify_A_Hypothesis-Verification_Multi-Agent_Framework_for_Long_Video_CVPR_2026_paper.pdf">official PDF: §3.2–3.3, §4.1–4.5, Tables 1/4–5</a></td>
+</tr>
+<tr>
+<td>VideoMME / MLVU / LongVideoBench and cross-VideoLLM tests · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_VideoITG_Multimodal_Video_Understanding_with_Instructed_Temporal_Grounding_CVPR_2026_paper.html">VideoITG</a></td>
+<td>Defaults to variant C. Separate encoder-training stages from external answering backbones and record candidate-encoding and answer-frame resolutions independently.</td>
+<td>QA accuracy, candidate/selected frames, module-specific tokens/costs and architecture/data ablations</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_VideoITG_Multimodal_Video_Understanding_with_Instructed_Temporal_Grounding_CVPR_2026_paper.pdf">official PDF: §3 data, §4, §5.1–5.3, Table 4</a></td>
+</tr>
+<tr>
+<td>SceneBench six tasks / MLVU / VideoMME · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Seeing_the_Scene_Matters_Revealing_Forgetting_in_Video_Understanding_Models_CVPR_2026_paper.html">SceneBench / Scene-RAG</a></td>
+<td>Mixes retrieved/uniform frames at a.5 ratio, retaining each model's recommended length/resolution. Control task difficulty and observation volume separately across models. Table 2 lists 16 open-source and 3 proprietary model rows; Section 5.1 describes the 16-MLLM comparison. The Stage-2 InternVideo2 retriever uses 4 input frames; answer-model input budgets are model-specific. Scene tiling uses lambda=1.5, minimum segment length 3 s and top-10 retrieval. The paper uses one H800 80GB GPU for experiments.</td>
+<td>Multitask accuracy, evidence-span groups, audio/tiling ablations and background construction/retrieval costs</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Seeing_the_Scene_Matters_Revealing_Forgetting_in_Video_Understanding_Models_CVPR_2026_paper.pdf">official PDF: §3.1–3.3, §4.1, §5.1–5.3, Table 5</a></td>
+</tr>
+<tr>
+<td>TimeScope / LVBench / MLVU / VideoMME / LVB / OVO-Bench · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.html">FlexMem</a></td>
+<td>Offline input samples 512 or 1024 frames with backbone-matched decoding budgets. OVO MemIndex 1 FPS and the original 64-frame setting have different observation inputs.</td>
+<td>QA accuracy, KV/decoding tokens, index fitting/query latency and memory-bank size</td>
+<td><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.pdf">official PDF: §3.2–3.3, §4.2–4.3, Tables 4–6</a></td>
+</tr>
+<tr>
+<td>RetailAction, ICCV 2025 RetailVision Workshop; domain-data reference · <a href="https://openaccess.thecvf.com/content/ICCV2025W/RetailVision/html/Mazzini_RetailAction_Dataset_for_Multi-View_Spatio-Temporal_Localization_of_Human-Object_Interactions_in_ICCVW_2025_paper.html">RetailAction</a></td>
+<td>All clips from one person share a split; cross-store isolation is a separate condition. Matching combines temporal IoU and skeleton-calibrated metric interaction-point distances, retaining actual sample timestamps. Section 6 uses the sum of two view distances for training assignment; Section 7 matches using min(d1,d2) and temporal IoU. The paper defines f_i from bone length in pixels divided by meters, yet prints d_i=f_i times pixel distance. If f_i is pixels per meter, conversion requires division. The implementation convention remains unverified, so retain this ambiguity when reproducing metric thresholds.</td>
+<td>Global mAP, mAPs/mAPt, with min-view matching and two-view consistency distinguished from human-box IoU</td>
+<td><a href="https://openaccess.thecvf.com/content/ICCV2025W/RetailVision/papers/Mazzini_RetailAction_Dataset_for_Multi-View_Spatio-Temporal_Localization_of_Human-Object_Interactions_in_ICCVW_2025_paper.pdf">official PDF: §3–8, Table 2, official CVF publication page/BibTeX</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="model-backends-and-hardware-budgets">Matching model backends and hardware budgets</h2><p>StreamMeCo compresses and retrieves an existing M3-Agent memory graph. M3-Bench-robot/web reuse the original graphs; Video-MME-Long replaces Gemini-1.5-Pro with Gemini-2.5-Pro. Fix the answering model when attributing compression effects and distinguish these backend settings. Average three runs per experiment on two80GB A100 GPUs. Interpret Table2 component comparisons separately from the additional TMR path.</p><p>VideoMem training observes four segments with32 frames each, totaling128 frames; evaluation observes64 frames across four segments. Count training/test visual access separately. The26k cold-start records and147k+49k=196k RL samples use their own units. G=8 counts rollouts; global batch16 and the1024 memory limit are separate budgets. Preserve the paper’s16 PPU-ZW810E devices with96GB each,4800 PPU hours and separately listed3200 A100 GPU hours in their stated device units. Cross-device speed comparisons require matched-configuration measurements.</p><p><a href="https://aclanthology.org/2026.findings-acl.647/">StreamMeCo</a> · <a href="https://aclanthology.org/2026.findings-emnlp.100/">VideoMem</a></p></main></body></html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From evidence to testable research questions</title><link rel="stylesheet" href="../style.css"><style id="paper-figure-theme">
+:root{--fg:#202124;--blue:#0969DA;--soft:#fff}body{background:#fff!important;color:#202124!important;margin:0!important;padding:0!important;max-width:none!important}main{max-width:1060px;margin:32px auto 60px;padding:28px 42px;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}h1,h2,h3,h4,h5,h6{color:#202124!important;border:0!important;box-shadow:none!important}a,a:visited,a strong,a b{color:#0969DA!important}p,li,small,.muted,.venue,.summary,.notes,.method-name,.group-count,.group-intro,.lead,.result{color:#202124}figure.paper-figure{display:block;margin:32px 0;padding:0;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;break-inside:avoid}figure.paper-figure img{display:block;max-width:100%;width:auto;height:auto;margin:0 auto;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.figure-caption{font-size:14px;line-height:1.8;margin:14px 0 6px}.figure-credit{font-size:12px;margin:0 0 26px}.figure-credit a{color:#0969DA}.research-resources{margin:24px 0;font-size:14px;padding:0;border:0;background:transparent}.filter,.toolbar,.no-result,blockquote,.footer,.entry,.paper-group h3{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}.filter{padding:0}blockquote{padding-left:0}code{background:transparent;border:0;border-radius:0}h1,h2{padding-bottom:0}.badge b,.badge span{background:transparent!important;color:#202124!important}.badge{border-radius:0}table{border-collapse:collapse}th,td{border-color:#d1d9e0}tr:nth-child(even){background:#fff}@media(max-width:700px){main{margin:0;padding:24px 18px;max-width:100%}.paper-figure{margin:26px 0}img{max-width:100%}.toolbar{max-width:100%}input,select{max-width:100%}}
+</style></head><body><main><h1 id="from-evidence-to-testable-research-questions">From evidence to testable research questions</h1>
+<p><a href="../README.html">Paper catalogue</a> · <a href="development.html">Research development</a> · <a href="method-comparison.html">Method comparison</a> · <a href="benchmarks.html">Benchmarks and protocols</a> · <a href="implementation.html">Author implementations</a></p>
+<p>These comparisons connect mechanisms to their experimental conditions. Results retain each paper's models, splits, information access and budgets. Match those conditions when evaluating the questions below.</p>
+<h2 id="memory-contents-access-and-updates">Memory contents, access and updates</h2>
+<ul>
+<li><p><strong>Evaluate memory contents and retrieval skills separately.</strong> VMSA induces retrieval programs from successful trajectories, while MemInStream tests answerability with evidence and failure after evidence removal. Control comprehension and shortcuts before evaluating skill transfer, then assess evidence quality for final answers. <a href="https://arxiv.org/pdf/2611.27381v2">VMSA</a> · <a href="https://arxiv.org/pdf/2611.15640v1">MemInStream</a></p>
+</li>
+<li><p><strong>State whether the bound applies per frame, call or history.</strong> MemStream sparsifies attended keys while retaining complete historical keys. EviStream writes 7 tokens per frame; StreamWeave allows 44 frames per call while retaining a growing original-frame archive. StreamDLM bounds combined observation/answer context. Account for CPU archives and both textual and visual histories. <a href="https://arxiv.org/pdf/2602.18434v2">MemStream</a> · <a href="https://arxiv.org/pdf/2611.34545v1">StreamRecall / EviStream</a> · <a href="https://arxiv.org/pdf/2611.35833v1">StreamWeave</a> · <a href="https://arxiv.org/pdf/2611.38688v2">StreamDLM</a></p>
+</li>
+<li><p><strong>Match when queries become visible.</strong> Sekai knows a fixed query at stream start and writes a targeted 128-token event state. StreamRecall encodes unknown queries with irreversible eviction. MERIT constructs question-independent memory and composes neighboring evidence at query time. Match query access, frame rereading and state-revision permissions before comparing memory. <a href="https://arxiv.org/pdf/2611.06685v1">Sekai</a> · <a href="https://arxiv.org/pdf/2611.34545v1">StreamRecall / EviStream</a> · <a href="https://arxiv.org/pdf/2608.07663v2">MERIT</a></p>
+</li>
+<li><p><strong>Distinguish changes to records, skills and parameters.</strong> LINGUA updates script Beta reliability from textual postconditions and duration proxies. EvoMem accepts textual skills through asymmetric repair/damage gains on validation, while BiFocal alternates role-LoRA updates and retains source versions across questions. Separate feedback access, overfitting risks and costs for each update target. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/forouzandeh26a/forouzandeh26a.pdf">LINGUA</a> · <a href="https://arxiv.org/pdf/2611.25889v1">EvoMem</a> · <a href="https://arxiv.org/pdf/2611.39242v1">BiFocal</a></p>
+</li>
+</ul>
+<h2 id="streaming-time-and-proactive-evaluation">Streaming time and proactive evaluation</h2>
+<ul>
+<li><p><strong>Specify the time concept used by each task.</strong> VideoXAgent analyzes a complete file on demand. VideoScout's timing IoU compares viewing prefixes with teacher answering progress, while MemInStream restricts pre-query history. Report visible prefixes, rereading permissions, stopping times and actual evidence intervals for each setting. <a href="https://arxiv.org/pdf/2609.12818v1">VideoXAgent</a> · <a href="https://arxiv.org/pdf/2609.15606v1">VideoScout</a> · <a href="https://arxiv.org/pdf/2611.15640v1">MemInStream</a></p>
+</li>
+<li><p><strong>Match false-alarm and timing conditions for active decisions.</strong> Response-G1 adds scene graphs and triggered retrieval, TRACE-Emotion chooses waiting or reinterpretation from risk estimates, and PaSBench distinguishes any alert from a first timely, content-correct alert. Fix visible prefixes, available modalities and false-alarm budgets, including extra acquisition and invocation costs. <a href="https://arxiv.org/pdf/2605.07575v2">Response-G1</a> · <a href="https://arxiv.org/pdf/2608.26786v2">TRACE-Emotion</a> · <a href="https://aclanthology.org/2026.emnlp-main.1881.pdf">PaSBench-Video</a></p>
+</li>
+<li><p><strong>Keep proactive metrics attached to their recall definitions.</strong> For proactive F1 metrics, SPOT-Bench matches complete-video responses one-to-one with target slots and penalizes duplicates. BLIP-Live's PAUC-F inherits PAUC as R, including unanswered-target baseline scores, and adds firing precision. StreamGaze uses timestamp-wise Yes/No accuracy. Recompute all metrics on identical output streams alongside coverage, false alarms and wall time. <a href="https://arxiv.org/pdf/2604.24317v2">SPOT-Bench</a> · <a href="https://arxiv.org/pdf/2611.21553v1">BLIP-Live</a> · <a href="https://arxiv.org/pdf/2512.01707v4">StreamGaze</a></p>
+</li>
+<li><p><strong>Align delay origins and question cohorts.</strong> ProtoKV shifts original question time. EOV-Bench starts after evidence availability and observation-window completion, running each delay independently and filtering duration-eligible questions at 16/32 minutes. video-SALMONN-S uses delayed replay of observed demonstrations. Match evidence endpoints, cohorts, prior question exposure and rereading permissions. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/minh26a/minh26a.pdf">ProtoKV</a> · <a href="https://arxiv.org/pdf/2611.38004v1">EOV-Bench</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26s/sun26s.pdf">video-SALMONN-S</a></p>
+</li>
+</ul>
+<h2 id="evidence-interfaces-and-answering-authority">Evidence interfaces and answering authority</h2>
+<ul>
+<li><p><strong>Control knowledge presentation and original evidence.</strong> Graph-to-Frame compares JSON and visual renderings of the same subgraph. Ego2Web compares no-visual, caption and video inputs within one agent. Match information and budgets when comparing presentations, and report web success, answer correctness and evidence localization separately. <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Graph-to-Frame_RAG_Visual-Space_Knowledge_Fusion_for_Training-Free_and_Auditable_Video_CVPR_2026_paper.pdf">Graph-to-Frame</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yu_Ego2Web_A_Web_Agent_Benchmark_Grounded_in_Egocentric_Videos_CVPR_2026_paper.pdf">Ego2Web</a></p>
+</li>
+<li><p><strong>Trace actions to the information actually acquired.</strong> ReWatch-R1 synthesizes textual observations through caption-based simulation, LongVT crops and resamples video, and ParaVT receives segment summaries from parallel subagents. These change supervision, acquisition and interfaces respectively. Compare active observation through actual returned evidence and its costs. <a href="https://arxiv.org/pdf/2509.23652v2">ReWatch-R1</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_LongVT_Incentivizing_Thinking_with_Long_Videos_via_Native_Tool_Calling_CVPR_2026_paper.pdf">LongVT</a> · <a href="https://arxiv.org/pdf/2605.20342v3">ParaVT</a></p>
+</li>
+<li><p><strong>Identify what each evidence reward checks.</strong> VideoP2R estimates textual answerability, RLER checks frame indices/citations, VideoTrace-R1 checks automatic-index consistency, and EARL matches annotated evidence. Separately evaluate format validity, original-video support, sufficiency and necessity to identify the contribution of each reward proxy. <a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Jiang_VIDEOP2R_Video_Understanding_from_Perception_to_Reasoning_CVPRF_2026_paper.pdf">VideoP2R</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Yang_Reinforce_to_Learn_Elect_to_Reason_A_Dual_Paradigm_for_CVPR_2026_paper.pdf">RLER</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/cao26m/cao26m.pdf">VideoTrace-R1</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Select_Less_Reason_More_Prioritizing_Evidence_Purity_for_Video_Reasoning_CVPR_2026_paper.pdf">EARL</a></p>
+</li>
+<li><p><strong>Treat answering authority as an experimental intervention.</strong> VideoSEAL isolates inspector inputs from planner history. Video-o3 masks stage attention on 10% of tool-SFT data. FFR's default teacher uses training answers to repair missing evidence. Fix acquisition and total budgets, perturb planner explanations, and assess temporal hits plus original-frame semantic support. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/qiu26v/qiu26v.pdf">VideoSEAL</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zeng26y/zeng26y.pdf">Video-o3</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/huang26aq/huang26aq.pdf">FFR</a></p>
+</li>
+</ul>
+<h2 id="computation-stages-and-preparation-costs">Computation stages and preparation costs</h2>
+<ul>
+<li><p><strong>Measure complete execution beyond the visual window.</strong> ThinkStream retains a short visual window while accumulating reasoning and response tokens. TRACE records causal inputs, history reconstruction, output validity and completion. Measure visual/textual KV, end-to-end latency and missed responses as video duration grows. <a href="https://arxiv.org/pdf/2603.12938v1">ThinkStream</a> · <a href="https://arxiv.org/pdf/2609.30670v1">TRACE</a></p>
+</li>
+<li><p><strong>Locate compression and its source of improvement.</strong> CoFiE filters frames before visual encoding and tokens afterward. HERMES limits layerwise language-model KV, while Video-in-the-Loop reallocates fixed frames locally. Match training, subtitles and overall budgets, then measure encoding, caches, localization calls and answer quality separately. <a href="https://aclanthology.org/2026.emnlp-main.518.pdf">CoFiE</a> · <a href="https://aclanthology.org/2026.acl-long.381.pdf">HERMES</a> · <a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/wang26e/wang26e.pdf">Video-in-the-Loop</a></p>
+</li>
+<li><p><strong>Include preparation when measuring online latency.</strong> NKR writes video descriptions and QA into per-video LoRA parameters, requiring hours of preparation per video hour. AsyncMemFlow reads completed memory from an independent background describer. DSCache constructs instant caches at query time. Report per-video preparation, background throughput/lag, per-query latency and total GPU time across query counts. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/guan26c/guan26c.pdf">NKR</a> · <a href="https://arxiv.org/pdf/2611.38004v1">EOV-Bench</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/pang26a/pang26a.pdf">DSCache</a></p>
+</li>
+<li><p><strong>Count candidate computation before final-frame selection.</strong> FrameOracle includes DINOv2 candidate encoding and selection in its cost table. VideoBrain's mean VLM frames exclude 128/256 semantic candidates. TAM changes frames and grids, while SCOPE adds transmission and edge matching. Count decoding, candidate encoding, VLM attention, output, network and preparation together. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26ci/li26ci.pdf">FrameOracle</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zou26h/zou26h.pdf">VideoBrain</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/yin26e/yin26e.pdf">TAM / TallVA</a> · <a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/zou26a/zou26a.pdf">SCOPE</a></p>
+</li>
+<li><p><strong>Separate answer-time budgets from historical memory.</strong> FlexMem distinguishes context/local KV and decoding budgets; its fitted fast MemIndex loses accuracy on LVBench. Scene-RAG stores audiovisual retrieval features, and VideoITG encodes up to 512 candidates before selecting 32 frames. Match query access, rereading and history length while accounting for banks and preparation. <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026_paper.pdf">FlexMem</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Chen_Seeing_the_Scene_Matters_Revealing_Forgetting_in_Video_Understanding_Models_CVPR_2026_paper.pdf">SceneBench / Scene-RAG</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_VideoITG_Multimodal_Video_Understanding_with_Instructed_Temporal_Grounding_CVPR_2026_paper.pdf">VideoITG</a></p>
+</li>
+</ul>
+<h2 id="reward-credit-and-trajectory-distributions">Reward credit and trajectory distributions</h2>
+<ul>
+<li><p><strong>Follow reward scaling through advantage normalization.</strong> Video-ToC shows how group standardization removes sample-constant binary-reward scaling, then restores need weights on advantages in Eq. 11. VideoP2R assigns stage-specific credit, while ALIVE aligns local advantages with annotated behavior units. These address sample, stage and interaction-unit weighting respectively. <a href="https://arxiv.org/pdf/2604.20473v1">Video-ToC</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026F/papers/Jiang_VIDEOP2R_Video_Understanding_from_Perception_to_Reasoning_CVPRF_2026_paper.pdf">VideoP2R</a> · <a href="https://arxiv.org/pdf/2611.21366v1">ALIVE</a></p>
+</li>
+<li><p><strong>Measure the effect behind information-gain proxies.</strong> Anom-π rewards new action-location pairs and hypothesis revisions. Video-BCI rewards prior-answer disagreement and correct minority opinions. SCOPE uses planner importance to assign frames. Under matched calls, test whether newly acquired evidence changes and supports correct answers, separating exploration, answer integration and allocation effects. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/mo26b/mo26b.pdf">Anom-π</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/xi26a/xi26a.pdf">Video-BCI</a> · <a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/zou26a/zou26a.pdf">SCOPE</a></p>
+</li>
+<li><p><strong>Match objectives to trajectory provenance.</strong> TaRO first fits external-caption reasoning with positive-advantage-weighted BC, then switches to autonomous GRPO. FFR resamples after evidence repair. Offline trace fitting, current-policy sampling and context repair operate on different distributions, so preserve source trajectories and state conditions when comparing training objectives. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zheng26ad/zheng26ad.pdf">TaRO</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/huang26aq/huang26aq.pdf">FFR</a></p>
+</li>
+</ul>
+<h2 id="spatial-professional-and-textual-evaluation">Spatial, professional and textual evaluation</h2>
+<ul>
+<li><p><strong>Attach professional evidence checks to their sample denominators.</strong> RVAS evaluates planning/segmentation on recorded trajectories. Holi-Spatial manually evaluates 10 scenes per source, while MedScope checks 1500 generated examples. These assess offline action agreement, annotation geometry and answer support within their respective samples and tasks. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/hu26q/hu26q.pdf">RVAS</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/gao26o/gao26o.pdf">Holi-Spatial</a> · <a href="https://cdn.jsdelivr.net/gh/mlresearch/v306@main/assets/li26jj/li26jj.pdf">MedScope</a></p>
+</li>
+<li><p><strong>Separate state, identity and coordinate consistency.</strong> CAST tests procedural continuation with 1 positive and 9 negatives. DirectMe maintains egocentric relations after movement, while 3DPoV learns dense cross-view correspondences from tracks. Report their respective state, geometric-memory and representation metrics, including access to true history, point clouds/poses and original frames. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26ci/liu26ci.pdf">CAST / CVR</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26je/wang26je.pdf">DirectMe / UCS-Bench</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/simion26a/simion26a.pdf">3DPoV</a></p>
+</li>
+<li><p><strong>Evaluate textual support and video facts at separate levels.</strong> CG-CoE matches events extracted from predicted/reference text. MetaphorVU scores explanations against references, while AD-MIR distinguishes concrete anchors and abstract intent. Jointly test expression robustness, sensitivity to factual reversals and original-frame support alongside textual traceability and judge-human agreement. <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/leng26a/leng26a.pdf">CG-CoE</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26f/li26f.pdf">MetaphorVU</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/xu26n/xu26n.pdf">AD-MIR</a></p>
+</li>
+<li><p><strong>Make multiview matching rules explicit.</strong> RetailAction combines intervals and interaction points but takes the minimum of two view distances, accepting one accurate view. Report min-view and both-view outcomes, spatial/temporal AP, person/store splits, minority actions and actual timestamps under nonuniform sampling to locate view-consistency effects. <a href="https://openaccess.thecvf.com/content/ICCV2025W/RetailVision/papers/Mazzini_RetailAction_Dataset_for_Multi-View_Spatio-Temporal_Localization_of_Human-Object_Interactions_in_ICCVW_2025_paper.pdf">RetailAction</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/liu26ci/liu26ci.pdf">CAST / CVR</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26je/wang26je.pdf">DirectMe / UCS-Bench</a></p>
+</li>
+<li><p><strong>Keep model verification and original-video support separate.</strong> VideoHV-Agent assigns VERIFIED through prompted roles. MovieRecapsQA's reference-free evaluation still uses recap facts/dialogue, and MetaphorVU uses reference explanations. Check original frames under matched questions and observation budgets; the human 118-question cohort and machine 8231-question corpus retain separate coverage. <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_Think_Then_Verify_A_Hypothesis-Verification_Multi-Agent_Framework_for_Long_Video_CVPR_2026_paper.pdf">VideoHV-Agent</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Shaar_MovieRecapsQA_A_Multimodal_Open-Ended_Video_Question-Answering_Benchmark_CVPR_2026_paper.pdf">MovieRecapsQA</a> · <a href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26f/li26f.pdf">MetaphorVU</a></p>
+</li>
+</ul>
+<h2 id="research-questions-and-test-conditions">Research questions and test conditions</h2>
+<table>
+<thead>
+<tr>
+<th>Research question</th>
+<th>Current distinction</th>
+<th>Related work</th>
+<th>Testable conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What does memory preserve?</td>
+<td>Temporal descriptions, object identity and cross-modal semantics carry different information; mistaken entity merges can affect multiple events.</td>
+<td>VideoAgent / M3-Agent</td>
+<td>Fix executors and memory budgets, remove identity/modalities/semantics separately, and measure cross-segment identity errors and answer changes.</td>
+</tr>
+<tr>
+<td>Where do role-based gains originate?</td>
+<td>Role capabilities, training supervision, revisited segments and model ensembles can each affect results.</td>
+<td>VideoMind</td>
+<td>Compare a single model under matched total tokens/calls. Fix localizers and verifiers separately, reporting accuracy, memory and latency.</td>
+</tr>
+<tr>
+<td>When should a system keep watching or reasoning?</td>
+<td>Output reasoning and video observation incur different costs that require joint evaluation.</td>
+<td>VideoAuto-R1 / VideoMind</td>
+<td>Plot accuracy against total costs by short actions and multihop reasoning, validating thresholds on held-out data.</td>
+</tr>
+<tr>
+<td>How do answer correctness and evidence correctness relate?</td>
+<td>Temporal intervals and pixel regions can fail independently; empty backgrounds can increase mask scores.</td>
+<td>VideoLoom</td>
+<td>Report answers, temporal IoU and foreground metrics together. Perturb key segments and test linked changes in answers and evidence.</td>
+</tr>
+<tr>
+<td>How well does open retrieval preserve initial clues?</td>
+<td>New web information can shift entity/event references, making search expansion an intervention to evaluate.</td>
+<td>VideoDR</td>
+<td>Track anchor retention and evidence sources, comparing fixed/rereadable video access under common budgets and measuring error propagation.</td>
+</tr>
+<tr>
+<td>Which modules support professional multiview tasks?</td>
+<td>Sports and retail tasks first require checkable events, identities and rules to define memory/collaboration needs.</td>
+<td>Integrated evaluation of professional multiview tasks</td>
+<td>Annotate synchronization and identity, hold out events/cameras, and distinguish occlusion, localization and rule-reasoning errors.</td>
+</tr>
+<tr>
+<td>Do compression gains arise from deletion or retrieval bias?</td>
+<td>Without TMR, StreamMeCo slightly improves robot results and reduces web results; temporal reweighting is a separate intervention.</td>
+<td>StreamMeCo / D-HSM</td>
+<td>Fix retained nodes and retrieved counts, cross compression with temporal bias, and stratify early/recent questions.</td>
+</tr>
+<tr>
+<td>When does relevant memory provide valid personal evidence?</td>
+<td>EgoMemory's cross-user substitution can underperform memory removal, identifying provenance matching as a condition.</td>
+<td>EgoMemory</td>
+<td>Control scenes/object types across same-user, different-user and memory-free settings, testing identity and temporal constraints.</td>
+</tr>
+<tr>
+<td>How do rewards affect frame requests and memory growth?</td>
+<td>Video-MTR gates local rewards by objectives; VideoMem uses intermediate labels and length penalties.</td>
+<td>Video-MTR / VideoMem</td>
+<td>Control input frames, total tokens and training-label access separately, recording accuracy, unhelpful acquisitions and memory length.</td>
+</tr>
+<tr>
+<td>How can skill transfer be separated from context expansion?</td>
+<td>VMSA's procedural skills vary with skill tokens, source tasks and successful-trajectory selection.</td>
+<td>VMSA / VideoScout</td>
+<td>Match source data, answer backbone, tokens and tools. Compare empty skills, original trajectories, random skills and induced skills on independent target tasks and final evidence.</td>
+</tr>
+<tr>
+<td>How can historical-memory dependence be tested?</td>
+<td>Evidence answerability, failure after evidence removal and pre-query visibility are distinct conditions; filtering is model-relative.</td>
+<td>MemInStream / VideoOdyssey / Video-Index</td>
+<td>Use additional validation models for evidence-only, text-only, post-EI and causal-prefix tests, separating multiple-choice set exact match from single-choice scoring.</td>
+</tr>
+<tr>
+<td>Which revisiting actions acquire new evidence?</td>
+<td>ReWatch-R1 simulates caption observations, LongVT crops video, and ParaVT returns parallel subagent summaries.</td>
+<td>ReWatch-R1 / LongVT / ParaVT</td>
+<td>Record decoded frames and tool returns. Match visual/text/tool budgets to compare simulated observations with actual revisiting.</td>
+</tr>
+<tr>
+<td>How does a bounded visual window affect total memory?</td>
+<td>ThinkStream bounds visual KV while accumulating textual tokens; TRACE includes historical reconstruction and output workloads.</td>
+<td>ThinkStream / TRACE</td>
+<td>Increase video duration and measure visual/text KV, reconstruction, post-query latency and answer quality separately.</td>
+</tr>
+<tr>
+<td>What does passing an evidence-reward check establish?</td>
+<td>Textual answerability, valid citations, index consistency and annotation overlap target different proxies.</td>
+<td>VideoP2R / RLER / VideoTrace-R1 / EARL</td>
+<td>Construct legal irrelevant frames, incorrect indexes and alternative evidence for the same question, evaluating format, support, sufficiency and necessity at fixed answer/length.</td>
+</tr>
+<tr>
+<td>Can correct first alerts arrive earlier at matched false-alarm budgets?</td>
+<td>Scene graphs, belief routing and risk windows use different observations/metrics; any-hit scores can obscure premature alerts.</td>
+<td>Response-G1 / TRACE-Emotion / PaSBench-Video</td>
+<td>Fix causal prefixes and modality arrival, scan thresholds, and compare first content-correct lead time, misses and calls at matched video-level false-alarm rates.</td>
+</tr>
+<tr>
+<td>Do compression gains arise from allocation or additional training?</td>
+<td>Pre-encoding frame selection, post-encoding token removal, layerwise KV and local resampling change different stages.</td>
+<td>CoFiE / HERMES / Video-in-the-Loop</td>
+<td>Match frames/tokens/cache on fixed backbones and compare at common end-to-end times, adding a two-by-two fine-tuning control and short-event retention tests.</td>
+</tr>
+<tr>
+<td>Which reward weights survive group normalization?</td>
+<td>Video-ToC reapplies need weights after normalization; VideoP2R and ALIVE change stage/behavior-unit advantages.</td>
+<td>Video-ToC / VideoP2R / ALIVE</td>
+<td>Recompute advantages on identical rollouts, compare reward scaling with post-normalization weighting, and control KL, length and zero-variance groups.</td>
+</tr>
+<tr>
+<td>How do per-frame, per-call and total-history budgets interact?</td>
+<td>MemStream retains historical keys, EviStream fixes writing per frame, StreamWeave keeps original archives, and StreamDLM bounds combined context.</td>
+<td>MemStream / EviStream / StreamWeave / StreamDLM</td>
+<td>Measure GPU/CPU/disk, visual/text KV, per-question rereading and end-to-end latency across duration under matched total resources.</td>
+</tr>
+<tr>
+<td>Which behaviors do proactive metrics reward?</td>
+<td>T-F1 matches target slots, PAUC-F inherits PAUC's baseline, and timestamp-wise Yes/No uses a different negative distribution.</td>
+<td>SPOT-Bench / BLIP-Live / StreamGaze / PaSBench-Video</td>
+<td>Apply duplicate, out-of-window and omitted outputs to the same trace, vary negative/window density, and report coverage, firing precision, first-correct timing and wall time.</td>
+</tr>
+<tr>
+<td>How does query-specific memory transfer to unknown future questions?</td>
+<td>Sekai knows its fixed event query, StreamRecall encodes unknown queries, and MERIT composes relations after question-independent construction.</td>
+<td>Sekai / StreamRecall / MERIT</td>
+<td>Use the same videos with advance, delayed and paraphrased queries, matching memory/rereading and testing evidence support, historical states and unrelated-task transfer.</td>
+</tr>
+<tr>
+<td>How does inspector independence affect evidence-supported answers?</td>
+<td>VideoSEAL gives current-evidence inspectors answering authority; Video-o3 masks some training attention; FFR teachers see training GT by default.</td>
+<td>VideoSEAL / Video-o3 / FFR</td>
+<td>Swap answering authority at fixed frames, turns and models. Insert incorrect planner explanations into fixed retrieval and evaluate answers, temporal hits, frame support and GT-free teachers.</td>
+</tr>
+<tr>
+<td>How much query speed comes from earlier preparation?</td>
+<td>NKR prepares data/adapters per video, AsyncMemFlow runs background memory, and DSCache reconstructs query-time caches.</td>
+<td>NKR / EOV-Bench / DSCache</td>
+<td>Measure construction, training, background GPU-seconds, waiting, query latency and total cost by duration/questions per video, deriving single-/multi-query break-even workloads.</td>
+</tr>
+<tr>
+<td>Does query delay measure forgetting of the same evidence?</td>
+<td>ProtoKV shifts original queries; EOV-Bench starts after complete evidence and runs delays independently, with eligibility changing at long delays.</td>
+<td>ProtoKV / EOV-Bench / video-SALMONN-S</td>
+<td>Fix evidence endpoints and matched cohorts, isolate prior-question exposure, control rereading, and plot evidence age separately from intervening observations.</td>
+</tr>
+<tr>
+<td>What changes during memory evolution?</td>
+<td>EvoMem updates textual skills, LINGUA reliability/reflection records, and BiFocal two LoRAs plus cross-question memories.</td>
+<td>EvoMem / LINGUA / BiFocal</td>
+<td>Freeze models, skills and records as separate factors; separate induction, validation and final questions, measuring regressions, cross-video transfer, selection costs and order sensitivity.</td>
+</tr>
+<tr>
+<td>Which professional capabilities can offline annotations establish?</td>
+<td>RVAS replays recorded observations, Holi-Spatial checks sampled scenes, and MedScope audits selected generated answers/evidence.</td>
+<td>RVAS / Holi-Spatial / MedScope</td>
+<td>Evaluate action-induced new observations, cross-view instance consistency, expert support and counterfactual evidence removal, reporting sample sizes and denominators for each.</td>
+</tr>
+<tr>
+<td>How well do information-gain rewards track useful information?</td>
+<td>Anom-π rewards action-location/hypothesis novelty, Video-BCI prior-answer entropy, and SCOPE LLM frame importance.</td>
+<td>Anom-π / Video-BCI / SCOPE</td>
+<td>Match videos, candidates, models and calls. Compare proxies with evidence-removal answer changes, testing repeated acquisition, random hypothesis changes and high-entropy errors.</td>
+</tr>
+<tr>
+<td>Does selecting fewer frames reduce complete visual computation?</td>
+<td>FrameOracle encodes candidates, VideoBrain ranks 128/256 candidates to return 4 frames, TAM varies resolution/duration, and SCOPE uses edge matching.</td>
+<td>FrameOracle / VideoBrain / TAM / SCOPE</td>
+<td>Count original decoding, candidate encoding, VLM frames/tokens, all GPU-seconds and transmission at fixed data/answerer, plotting cost-quality curves.</td>
+</tr>
+<tr>
+<td>Which objectives suit constructed traces and autonomous resampling?</td>
+<td>TaRO fits external-caption traces with AW-BC before GRPO, while FFR resamples repaired contexts.</td>
+<td>TaRO / FFR</td>
+<td>Fix teacher GT access, training questions and backbones; vary trace provenance/state conditions and count teacher generation, repair and training, testing teacher-free inference.</td>
+</tr>
+<tr>
+<td>How can identity, state and spatial relations be disentangled?</td>
+<td>CAST uses wrong-state/wrong-identity negatives, DirectMe renders world graphs under ego poses, and 3DPoV ranks cross-view patches.</td>
+<td>CAST / DirectMe / 3DPoV</td>
+<td>Shuffle time, substitute similar instances and perturb camera poses within matched multiview videos, reporting state/identity/geometry metrics under explicit true-history/point-cloud access.</td>
+</tr>
+<tr>
+<td>How does text-evaluation consistency relate to video facts?</td>
+<td>CG-CoE extracts events from predicted/reference text, MetaphorVU scores reference explanations, and AD-MIR separates anchors from intent.</td>
+<td>CG-CoE / MetaphorVU / AD-MIR</td>
+<td>Pair tone/length perturbations with factual reversals, measuring human event P/R, frame support, strict correctness and partial credit, and state text-judge access explicitly.</td>
+</tr>
+<tr>
+<td>What evidence survives compression before unknown queries?</td>
+<td>FlexMem encoding-based/fast retrieval and Scene-RAG audiovisual stores use different query access and preparation.</td>
+<td>FlexMem / SceneBench / MERIT / StreamRecall</td>
+<td>Fix unknown future questions, history duration, total banks and rereading. Report construction/fitting, retrieval, decoding and evidence recall as history grows.</td>
+</tr>
+<tr>
+<td>How does dual-view scoring expose single-view failures?</td>
+<td>RetailAction's min(d1,d2) requires one matching view, take represents 97.2%, and spatial/temporal best backbones differ.</td>
+<td>RetailAction / CAST / DirectMe</td>
+<td>Report min-view/both-view, occlusion and class-balanced AP under person/store splits, retaining actual timestamps after hand-motion sampling.</td>
+</tr>
+<tr>
+<td>Which facts support reference-free scoring?</td>
+<td>MovieRecapsQA uses recap/dialogue facts, while MetaphorVU and CG-CoE use explanation/event text judges.</td>
+<td>MovieRecapsQA / MetaphorVU / CG-CoE</td>
+<td>Construct recap omissions, dialogue conflicts, wording changes and factual reversals, separating text judgments, human frame support and localization at matched questions/input budgets.</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>
