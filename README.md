@@ -297,6 +297,9 @@ Entries retain their recorded first-submission, official-online or publication-m
 - **[2026-06 · publication month][CVBench] Beyond Single-View Sufficiency: CVBench for Cross-View Human Understanding** [CVPR 2026] [Paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_Beyond_Single-View_Sufficiency_CVBench_for_Cross-View_Human_Understanding_CVPR_2026_paper.pdf) · [PDF](https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_Beyond_Single-View_Sufficiency_CVBench_for_Cross-View_Human_Understanding_CVPR_2026_paper.pdf)
   Uses human screening for single-view insufficiency and cross-view answerability, evaluating identity, contact, occlusion, actions and temporal order with four synchronized views.
 
+- **[2026-03-25 · first submission][GameplayQA] GameplayQA: A Benchmarking Framework for Decision-Dense POV-Synced Multi-Video Understanding of 3D Virtual Agents** [ACL 2026 · Main conference] [Paper](https://aclanthology.org/2026.acl-long.1585/) · [PDF](https://arxiv.org/pdf/2603.24329) · [Code](https://github.com/HATS-ICT/GameplayQA) · [Dataset](https://huggingface.co/datasets/wangyz1999/GameplayQA) · [Project](https://hats-ict.github.io/gameplayqa/)
+  Labels states, actions and events of self, other agents and the world in gameplay video from nine games, then asks 2.4K multiple-choice questions at three cognitive levels. Three games provide synchronized multi-POV clips for cross-video questions.
+
 - **[2026-01-12 · first submission][VideoLoom] VideoLoom: A Video Large Language Model for Joint Spatial-Temporal Understanding** [arXiv] [Paper](https://arxiv.org/abs/2601.07290) · [PDF](https://arxiv.org/pdf/2601.07290v1) · [Code](https://github.com/JPShi12/VideoLoom/tree/89401f789823700bdee8107a3aea4090efe0a458)
   Uses LoomData and LoomBench to study joint temporal localization and spatial mask prediction.
 
